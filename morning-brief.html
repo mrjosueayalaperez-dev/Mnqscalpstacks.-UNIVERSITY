@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M&Q University — Morning Brief · Resumen de la Mañana</title>
+<style>
+:root{--indigo:#0A0A0A;--amber:#C9A227;--silver:#C8C2B0;--parch:#EDE6D6;--ink:#0A0A0A;--card:#141414}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--indigo);color:#f2f0e6}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.badge{background:var(--amber);color:#231a00;font-weight:700;text-align:center;padding:7px;border-radius:8px;font-size:13.5px;letter-spacing:.3px}
+header{display:flex;gap:14px;align-items:center;margin:14px 0 6px}
+h1{font-size:24px;margin:0;color:var(--parch)} .sub{color:var(--silver);font-size:14px;margin-top:3px}
+.langrow{display:flex;gap:8px;margin:10px 0}
+.langrow button{flex:1;padding:11px;border-radius:9px;border:2px solid var(--silver);background:transparent;color:#fff;font-size:15px;cursor:pointer}
+.langrow button[aria-pressed="true"]{background:var(--amber);color:#231a00;border-color:var(--amber);font-weight:700}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:12px 0;border:1px solid #3a3220}
+.card h2{margin:2px 0 8px;font-size:18.5px;color:var(--parch)}
+.card h3{margin:14px 0 6px;font-size:14px;letter-spacing:1px;color:var(--amber)}
+.small{font-size:13.5px;color:var(--silver);line-height:1.45}
+ul.points{font-size:15px;line-height:1.55;padding-left:20px}
+.example{background:#111111;border-left:4px solid var(--amber);padding:9px 12px;border-radius:6px;font-size:14.5px;line-height:1.5}
+.disc{font-size:13px;color:var(--silver);background:#111111;border:1px dashed #555;border-radius:10px;padding:11px;line-height:1.5;margin:12px 0}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px}
+footer{font-size:12.5px;color:var(--silver);text-align:center;padding:14px 6px 24px;line-height:1.5}
+a{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="backnav" style="display:flex;gap:1.2rem;margin:6px 0 10px;font-size:.85rem;flex-wrap:wrap">
+    <a href="index.html" data-i="navHome" style="color:#e8c15a">← M&amp;Q University Home</a>
+    <a href="phase-1/index.html" data-i="navPhase1" style="color:#e8c15a">Phase I · 8 Modules</a>
+    <a href="phase-1/es/index.html" data-i="navPhase1es" lang="es" hreflang="es" style="color:#e8c15a">Fase I en español</a>
+    <a href="morning-brief.html" data-i="navBrief" style="color:#e8c15a">Morning Brief</a>
+  </nav>
+  <div class="badge" data-i="badge">MORNING BRIEF — PILOT · FREE · EDUCATION ONLY</div>
+  <header>
+    <div>
+      <h1 data-i="title">Morning Brief</h1>
+      <div class="sub" data-i="tagline">A free daily preparation brief for M&amp;Q University students — in English and Spanish.</div>
+    </div>
+  </header>
+  <div class="langrow">
+    <button id="btnEn" aria-pressed="true">ENGLISH</button>
+    <button id="btnEs" aria-pressed="false">ESPAÑOL</button>
+  </div>
+  <p><a href="platform.html" data-i="backLink">← Back to the platform</a></p>
+
+  <div class="card">
+    <h2 data-i="announceTitle">The pilot begins Tuesday, December 1, 2026</h2>
+    <p data-i="announceBody">The Morning Brief pilot begins Tuesday, December 1, 2026 — a free daily preparation brief for students, in English and Spanish.</p>
+    <p class="small" data-i="announceTerms">A two-week pilot — ten weekday editions. Every edition is reviewed and approved before it publishes; an edition that is not approved does not publish. Pilot — publishing weekdays while we prove we can do this well.</p>
+  </div>
+
+  <div class="card" id="edition">
+    <h2 data-i="edTitle">Latest edition</h2>
+    <p class="small" data-i="sourceLine">Prepared from the sources named in each section. Market figures are prior-session reference values, not live data.</p>
+    <h3 data-i="factsTitle">FACTS</h3>
+    <ul class="points">
+      <li data-i="f1">Session status</li>
+      <li data-i="f2">Yesterday's session — high, low, close, and range</li>
+      <li data-i="f3">Reference levels to mark</li>
+      <li data-i="f4">Today's scheduled releases</li>
+    </ul>
+    <h3 data-i="notesTitle">PREPARATION NOTES</h3>
+    <ul class="points">
+      <li data-i="n1">One preparation lesson</li>
+      <li data-i="n2">Preparation checklist</li>
+    </ul>
+    <div class="example" data-i="emptyLine">No edition is published here yet. The first edition appears on Tuesday, December 1, 2026 — after review and approval.</div>
+  </div>
+
+  <div class="card">
+    <h2 data-i="noticeTitle">On a day with no approved edition, this page shows:</h2>
+    <p data-i="noticeBody">No brief today. The Morning Brief publishes only after review and approval, and today's edition was not approved in time. Preparing without a brief: review yesterday's session, mark your levels, and check today's scheduled news before the open. — M&amp;Q University</p>
+  </div>
+
+  <div class="disc" data-i="risk">Futures trading involves substantial risk of loss and is not suitable for all investors. This is education and structured practice, not financial advice. Nothing here promises profits or results. Practice in simulation first, and never trade money you cannot afford to lose. Past performance is not indicative of future results.</div>
+</div>
+<footer>M&amp;Q University · MNQ Scalp Stacks SO · <span data-i="foot">We don't chase burning candles. We trade the confirmation.</span><br>KNOWLEDGE IS THE LEGACY</footer>
+<script>
+const S={
+en:{navHome:"← M&Q University Home",navPhase1:"Phase I · 8 Modules",navPhase1es:"Fase I en español",navBrief:"Morning Brief",badge:"MORNING BRIEF — PILOT · FREE · EDUCATION ONLY",title:"Morning Brief",tagline:"A free daily preparation brief for M&Q University students — in English and Spanish.",backLink:"← Back to the platform",announceTitle:"The pilot begins Tuesday, December 1, 2026",announceBody:"The Morning Brief pilot begins Tuesday, December 1, 2026 — a free daily preparation brief for students, in English and Spanish.",announceTerms:"A two-week pilot — ten weekday editions. Every edition is reviewed and approved before it publishes; an edition that is not approved does not publish. Pilot — publishing weekdays while we prove we can do this well.",edTitle:"Latest edition",sourceLine:"Prepared from the sources named in each section. Market figures are prior-session reference values, not live data.",factsTitle:"FACTS",f1:"Session status",f2:"Yesterday's session — high, low, close, and range",f3:"Reference levels to mark",f4:"Today's scheduled releases",notesTitle:"PREPARATION NOTES",n1:"One preparation lesson",n2:"Preparation checklist",emptyLine:"No edition is published here yet. The first edition appears on Tuesday, December 1, 2026 — after review and approval.",noticeTitle:"On a day with no approved edition, this page shows:",noticeBody:"No brief today. The Morning Brief publishes only after review and approval, and today's edition was not approved in time. Preparing without a brief: review yesterday's session, mark your levels, and check today's scheduled news before the open. — M&Q University",risk:"Futures trading involves substantial risk of loss and is not suitable for all investors. This is education and structured practice, not financial advice. Nothing here promises profits or results. Practice in simulation first, and never trade money you cannot afford to lose. Past performance is not indicative of future results.",foot:"We don't chase burning candles. We trade the confirmation."},
+es:{navHome:"← Inicio de M&Q University",navPhase1:"Fase I · 8 módulos (en inglés)",navPhase1es:"Fase I en español",navBrief:"Resumen de la Mañana",badge:"RESUMEN DE LA MAÑANA — PILOTO · GRATIS · SOLO EDUCACIÓN",title:"Resumen de la Mañana",tagline:"Un resumen diario y gratuito de preparación para los estudiantes de M&Q University — en inglés y español.",backLink:"← Volver a la plataforma",announceTitle:"El piloto comienza el martes 1 de diciembre de 2026",announceBody:"El piloto del Resumen de la Mañana comienza el martes 1 de diciembre de 2026 — un resumen diario y gratuito de preparación para estudiantes, en inglés y español.",announceTerms:"Un piloto de dos semanas — diez ediciones en días de semana. Cada edición se revisa y se aprueba antes de publicarse; una edición que no se aprueba no se publica. Piloto — publicamos en días de semana mientras demostramos que podemos hacerlo bien.",edTitle:"Última edición",sourceLine:"Preparado a partir de las fuentes nombradas en cada sección. Las cifras del mercado son valores de referencia de la sesión anterior, no datos en vivo.",factsTitle:"HECHOS",f1:"Estado de la sesión",f2:"La sesión de ayer — máximo, mínimo, cierre y rango",f3:"Niveles de referencia para marcar",f4:"Publicaciones programadas de hoy",notesTitle:"NOTAS DE PREPARACIÓN",n1:"Una lección de preparación",n2:"Lista de preparación",emptyLine:"Todavía no se ha publicado ninguna edición aquí. La primera edición aparece el martes 1 de diciembre de 2026 — después de su revisión y aprobación.",noticeTitle:"El día que no hay una edición aprobada, esta página muestra:",noticeBody:"Hoy no hay resumen. El Resumen de la Mañana se publica solo después de su revisión y aprobación, y la edición de hoy no fue aprobada a tiempo. Para prepararte sin resumen: revisa la sesión de ayer, marca tus niveles y consulta las noticias programadas de hoy antes de la apertura. — M&Q University",risk:"Operar futuros implica un riesgo sustancial de pérdida y no es adecuado para todos los inversores. Esto es educación y práctica estructurada, no asesoría financiera. Nada aquí promete ganancias ni resultados. Practique primero en simulación y nunca opere con dinero que no pueda permitirse perder. El rendimiento pasado no es indicativo de resultados futuros.",foot:"No perseguimos velas encendidas. Operamos la confirmación."}
+};
+let lang="en";
+try{ const saved=localStorage.getItem("mqBriefLang"); if(saved==="es"||saved==="en") lang=saved; }catch(e){}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i"); if(S[lang][k]) el.textContent=S[lang][k];});
+  document.getElementById("btnEn").setAttribute("aria-pressed", lang==="en" ? "true" : "false");
+  document.getElementById("btnEs").setAttribute("aria-pressed", lang==="es" ? "true" : "false");
+}
+function setLang(l){ lang=l; try{ localStorage.setItem("mqBriefLang", l); }catch(e){} applyLang(); }
+document.getElementById("btnEn").addEventListener("click", ()=>setLang("en"));
+document.getElementById("btnEs").addEventListener("click", ()=>setLang("es"));
+applyLang();
+</script>
+</body>
+</html>
