@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
+<link rel="canonical" href="https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/teacher-studio.html">
 <title>M&amp;Q University — 3D Teacher Studio</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -211,6 +212,10 @@ footer .legacy{font-family:var(--mono);font-size:.85rem;color:var(--gold2);font-
     <a href="#curriculum" data-i="navCurr">Curriculum</a>
     <a href="#risk" data-i="navRisk">Risk Lab</a>
     <a href="#quiz" data-i="navQuiz">Knowledge Check</a>
+    <a href="learning-center.html" data-i="navLearning">Learning Center</a>
+    <a href="about.html" data-i="navAbout">About</a>
+    <a href="faq.html" data-i="navFaq">FAQ</a>
+    <a href="newsroom.html" data-i="navNews">Newsroom</a>
   </nav>
   <div class="spacer"></div>
   <button class="pillbtn on" id="voiceToggle" aria-pressed="true"><span data-i="voice">Voice on</span></button>
@@ -370,7 +375,7 @@ footer .legacy{font-family:var(--mono);font-size:.85rem;color:var(--gold2);font-
 <script>
 "use strict";
 var I18N = {
-en:{navCurr:"Curriculum",navRisk:"Risk Lab",navQuiz:"Knowledge Check",ticker:"MNQ FUTURES EDUCATION  ◆  SIMULATED CHARTS ONLY  ◆  NO BROKER CONNECTED  ◆  NO PROFIT PROMISES  ◆  KNOWLEDGE IS THE LEGACY",eyebrow:"FREE FUTURES EDUCATION · ENGLISH / ESPAÑOL",startLesson:"Start the lesson",openRisk:"Open the Risk Lab",statPhases:"Phases",statLessons:"Spoken lessons",statLang:"Bilingual",statCost:"Free education",instructorChip:"INSTRUCTOR",simChip:"SIMULATED CHART",currHead:"Curriculum",currSub:"Four phases. Master each one before you move to the next.",toolsHead:"Trader tools",toolsSub:"Plan the risk. Prove the knowledge. Then — and only then — practice.",voice:"Voice on",voiceOff:"Voice off",progress:"Your progress",teacherName:"Your M&Q Instructor",
+en:{navLearning:"Learning Center",navAbout:"About",navFaq:"FAQ",navNews:"Newsroom",navCurr:"Curriculum",navRisk:"Risk Lab",navQuiz:"Knowledge Check",ticker:"MNQ FUTURES EDUCATION  ◆  SIMULATED CHARTS ONLY  ◆  NO BROKER CONNECTED  ◆  NO PROFIT PROMISES  ◆  KNOWLEDGE IS THE LEGACY",eyebrow:"FREE FUTURES EDUCATION · ENGLISH / ESPAÑOL",startLesson:"Start the lesson",openRisk:"Open the Risk Lab",statPhases:"Phases",statLessons:"Spoken lessons",statLang:"Bilingual",statCost:"Free education",instructorChip:"INSTRUCTOR",simChip:"SIMULATED CHART",currHead:"Curriculum",currSub:"Four phases. Master each one before you move to the next.",toolsHead:"Trader tools",toolsSub:"Plan the risk. Prove the knowledge. Then — and only then — practice.",voice:"Voice on",voiceOff:"Voice off",progress:"Your progress",teacherName:"Your M&Q Instructor",
 teacherRole:"Futures education, step by step. Education before execution — discipline before profit.",
 ready:"Ready when you are",speaking:"Teaching…",listening:"Listening… speak now",
 voiceUnlock:"Tap to enable teacher voice",voiceReady:"Teacher voice ready — tap Speak lesson",
@@ -398,7 +403,7 @@ riskOk:function(r,c){return "✓ Within your cap: planned risk $"+r+" of $"+c+".
 riskOver:function(r,c){return "✕ Over your cap: planned risk $"+r+" exceeds $"+c+". Reduce size or skip the trade. Never widen the stop to make it fit."},
 riskBad:"Check your levels: for a long, stop must be below entry and target above; for a short, the reverse.",
 chips:["What is invalidation?","Explain the stop","Why wait?","What is an engulfing candle?"]},
-es:{navCurr:"Currículo",navRisk:"Laboratorio de Riesgo",navQuiz:"Verificación",ticker:"EDUCACIÓN EN FUTUROS MNQ  ◆  SOLO GRÁFICOS SIMULADOS  ◆  SIN BRÓKER CONECTADO  ◆  SIN PROMESAS DE GANANCIAS  ◆  EL CONOCIMIENTO ES EL LEGADO",eyebrow:"EDUCACIÓN GRATUITA DE FUTUROS · ENGLISH / ESPAÑOL",startLesson:"Comenzar la lección",openRisk:"Abrir el Laboratorio de Riesgo",statPhases:"Fases",statLessons:"Lecciones habladas",statLang:"Bilingüe",statCost:"Educación gratuita",instructorChip:"INSTRUCTOR",simChip:"GRÁFICO SIMULADO",currHead:"Currículo",currSub:"Cuatro fases. Domina cada una antes de pasar a la siguiente.",toolsHead:"Herramientas del trader",toolsSub:"Planifica el riesgo. Demuestra el conocimiento. Entonces — y solo entonces — practica.",voice:"Voz activada",voiceOff:"Voz desactivada",progress:"Tu progreso",teacherName:"Tu instructor de M&Q",
+es:{navLearning:"Centro de Aprendizaje",navAbout:"Acerca de",navFaq:"Preguntas frecuentes",navNews:"Noticias",navCurr:"Currículo",navRisk:"Laboratorio de Riesgo",navQuiz:"Verificación",ticker:"EDUCACIÓN EN FUTUROS MNQ  ◆  SOLO GRÁFICOS SIMULADOS  ◆  SIN BRÓKER CONECTADO  ◆  SIN PROMESAS DE GANANCIAS  ◆  EL CONOCIMIENTO ES EL LEGADO",eyebrow:"EDUCACIÓN GRATUITA DE FUTUROS · ENGLISH / ESPAÑOL",startLesson:"Comenzar la lección",openRisk:"Abrir el Laboratorio de Riesgo",statPhases:"Fases",statLessons:"Lecciones habladas",statLang:"Bilingüe",statCost:"Educación gratuita",instructorChip:"INSTRUCTOR",simChip:"GRÁFICO SIMULADO",currHead:"Currículo",currSub:"Cuatro fases. Domina cada una antes de pasar a la siguiente.",toolsHead:"Herramientas del trader",toolsSub:"Planifica el riesgo. Demuestra el conocimiento. Entonces — y solo entonces — practica.",voice:"Voz activada",voiceOff:"Voz desactivada",progress:"Tu progreso",teacherName:"Tu instructor de M&Q",
 teacherRole:"Educación de futuros, paso a paso. Educación antes de ejecución — disciplina antes de ganancias.",
 ready:"Listo cuando tú lo estés",speaking:"Enseñando…",listening:"Escuchando… habla ahora",
 voiceUnlock:"Toca para activar la voz del maestro",voiceReady:"Voz del maestro lista — toca Escuchar lección",

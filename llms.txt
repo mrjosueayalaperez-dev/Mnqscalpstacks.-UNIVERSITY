@@ -10,6 +10,27 @@
 - [Morning Brief](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/morning-brief.html)
 - [Newsroom](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/newsroom.html): Dated official announcements.
 - [FAQ](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/faq.html)
+- [Learning Center / Centro de Aprendizaje](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/learning-center.html): Integrated teacher preview.
+
+## Phase I lessons (free, simulated practice only)
+- [Phase I index (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/)
+- [Module: Futures Fundamentals (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-1-futures-fundamentals.html)
+- [Module: Candlesticks (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-2-candlesticks.html)
+- [Module: EMA (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-3-ema.html)
+- [Module: VWAP & RSI (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-4-vwap-rsi.html)
+- [Module: Market Structure (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-5-market-structure.html)
+- [Module: Risk Management (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-6-risk-management.html)
+- [Module: Psychology (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-7-psychology.html)
+- [Module: Simulation (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/module-8-simulation.html)
+- [Fase I índice (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/)
+- [Módulo: Fundamentos de Futuros (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-1-futures-fundamentals.html)
+- [Módulo: Velas Japonesas (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-2-candlesticks.html)
+- [Módulo: EMA (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-3-ema.html)
+- [Módulo: VWAP y RSI (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-4-vwap-rsi.html)
+- [Módulo: Estructura del Mercado (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-5-market-structure.html)
+- [Módulo: Gestión de Riesgo (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-6-risk-management.html)
+- [Módulo: Psicología (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-7-psychology.html)
+- [Módulo: Simulación (ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/es/module-8-simulation.html)
 
 ## Ecosystem status (December 2026)
 - M&Q University: live, free, EN/ES.
