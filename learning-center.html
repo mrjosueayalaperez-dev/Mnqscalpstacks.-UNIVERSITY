@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M&Q University — Integrated Teacher Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f2efe6;font-family:Georgia,serif;line-height:1.55}
+header{position:sticky;top:0;background:#0a0a0cee;border-bottom:1px solid #2a2a30;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;z-index:5}
+.brand{color:#d4af37;letter-spacing:.14em;font-family:ui-monospace,monospace;font-size:13px}nav a{color:#b9b4a4;margin-right:14px;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:20px 16px 70px}h1{font-size:clamp(28px,5vw,46px);margin:.3em 0}h2{color:#f0d27a}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#121216;border:1px solid #2a2a30;border-radius:12px;padding:16px;margin:14px 0}
+.teacher{width:100%;border-radius:12px;border:2px solid #d4af37;display:block}
+button{background:#d4af37;color:#111;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;margin:4px}
+button.ghost{background:transparent;color:#f0d27a;border:1px solid #d4af37}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select{background:#0a0a0c;color:#fff;border:1px solid #444;border-radius:8px;padding:10px;width:100%}
+.simwrap{display:grid;grid-template-columns:1fr 230px;gap:14px;align-items:start}@media(max-width:760px){.simwrap{grid-template-columns:1fr}.sidepic{position:sticky;bottom:8px;display:flex;gap:10px;align-items:center}.sidepic img{width:96px!important;height:96px!important}}
+.sidepic{position:sticky;top:76px;background:#17171c;border:1px solid #d4af37;border-radius:12px;padding:10px}
+.sidepic{text-align:center}.sidepic img{width:144px;height:144px;max-width:144px;border-radius:50%;object-fit:cover;object-position:top center;display:block;margin:0 auto;border:3px solid #d4af37}.guide{font-size:.95rem;color:#f0d27a;min-height:64px}
+canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px solid #333}
+.bar{height:12px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#d4af37}
+.small{color:#b9b4a4;font-size:.9rem}.chip{border-radius:99px;padding:7px 11px}
+.lesson{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #2a2a30;padding:9px 0;flex-wrap:wrap}
+</style></head><body>
+<header><div class="brand">M&amp;Q UNIVERSITY · PREVIEW — NOT PUBLISHED</div><nav aria-label="Preview">
+<a href="./">Home</a><a href="platform.html">Platform</a><a href="teacher-studio.html">Teacher Studio</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="newsroom.html">Newsroom</a><a href="#teacher">Teacher</a><a href="#simulator">Simulator</a><a href="#learning">Learning Center</a><a href="#ask">Ask</a>
+<button class="ghost" id="langBtn" aria-label="Cambiar a español">ES</button></nav></header>
+<main>
+<p class="small" data-en="Free bilingual futures education · Simulated charts only · No broker · No profit promises" data-es="Educación gratuita y bilingüe en futuros · Gráficos simulados · Sin bróker · Sin promesas de ganancias">Free bilingual futures education · Simulated charts only · No broker · No profit promises</p>
+<h1 data-en="Education before execution." data-es="Educación antes que ejecución.">Education before execution.</h1>
+<div class="grid" id="teacher">
+<section class="card"><img class="teacher" src="gv2-en.jpg" alt="Realistic 3D M&Q University teacher in navy suit and glasses">
+<p><b data-en="Your M&Q Instructor" data-es="Tu instructor M&Q">Your M&Q Instructor</b><br><span class="small" id="voiceNote">Voice: tap enable</span></p>
+<button id="unlock">🔊 <span data-en="Tap to enable teacher voice" data-es="Toca para activar la voz del maestro">Tap to enable teacher voice</span></button>
+<button class="ghost" id="stop">Stop</button>
+
+<button id="jumpSim" style="width:100%">▶ <span data-en="Teacher, take me to the simulator" data-es="Maestro, llévame al simulador">Teacher, take me to the simulator</span></button>
+</section>
+<section class="card"><h2 data-en="12 spoken lessons · 4 phases" data-es="12 lecciones habladas · 4 fases">12 spoken lessons · 4 phases</h2><div id="lessons"></div></section>
+</div>
+
+<section class="card" id="simulator" tabindex="-1"><h2 data-en="Simulator — teacher guides you" data-es="Simulador — el maestro te guía">Simulator — teacher guides you</h2>
+<p class="small" data-en="Simulated MNQ practice. Education only, not a signal, no real orders." data-es="Práctica simulada MNQ. Solo educación, no es señal, sin órdenes reales.">Simulated MNQ practice. Education only, not a signal, no real orders.</p>
+<div class="simwrap"><div>
+<canvas id="chart" width="720" height="380" role="img" aria-label="Simulated candlestick chart with range boundary, stop and target"></canvas>
+<div><button id="guideBtn">🎙 <span data-en="Guide me step by step" data-es="Guíame paso a paso">Guide me step by step</span></button>
+<button class="ghost" id="newChart" data-en="New simulated chart" data-es="Nuevo gráfico simulado">New simulated chart</button></div>
+<p><b data-en="Your call:" data-es="Tu decisión:">Your call:</b>
+<button data-call="confirm">Confirm</button><button data-call="wait">Wait</button><button data-call="reject">Reject</button></p>
+<p id="feedback" role="status" aria-live="polite"></p>
+<h3>Risk Lab</h3><div class="grid" style="grid-template-columns:1fr 1fr">
+<label>Entry<input id="entry" type="number" step="0.25" value="27442.50"></label><label>Stop<input id="stopP" type="number" step="0.25" value="27422.50"></label>
+<label>Target<input id="target" type="number" step="0.25" value="27482.50"></label><label>Max planned risk $<input id="cap" type="number" value="369"></label></div>
+<p id="riskOut" role="status"></p>
+</div>
+<aside class="sidepic" aria-label="Teacher side picture"><img src="gv2-en.jpg" alt="M&Q teacher guiding the simulator">
+<div><b data-en="Teacher beside you" data-es="El maestro a tu lado">Teacher beside you</b><p class="guide" id="guideText" aria-live="polite">Tap “Guide me” and I will walk the chart with you.</p></div></aside>
+</div></section>
+
+<section class="card" id="learning"><h2>Student Learning Center</h2>
+<p class="small" data-en="Browser-only progress (mqu.p1.v1 + teacher lessons). No account, no subscription, nothing leaves this device." data-es="Progreso solo en el navegador. Sin cuenta, sin suscripción, nada sale de este dispositivo.">Browser-only progress. No account, no subscription.</p>
+<div id="learningOut"></div>
+<button class="ghost" id="sampleBtn">Preview sample data (labeled)</button><button class="ghost" id="resetBtn">Reset my preview progress</button></section>
+
+<section class="card" id="ask"><h2 data-en="Ask the teacher — like Muse" data-es="Pregunta al maestro — como Muse">Ask the teacher — like Muse</h2>
+<div id="chips"></div><label class="small">Question<input id="q" placeholder="Why WAIT? / ¿Por qué esperar?"></label>
+<button id="askBtn">Ask</button><button class="ghost" id="micBtn">🎙 Mic</button>
+<p id="answer" role="status" aria-live="polite"></p></section>
+<p class="small"><b>Risk disclosure:</b> Futures involve substantial risk of loss. Education and simulation only — not financial advice, no profit promises. KNOWLEDGE IS THE LEGACY.</p>
+</main>
+<script>
+"use strict";let lang="en",sample=false,step=0,scenario="confirm";
+const LESSONS=[
+["Phase I","Education Before Execution","Educación antes que ejecución","Learn first. Practice in simulation before any real capital. Risk before reward, always.","Aprende primero. Practica en simulación antes de capital real. Riesgo antes que ganancia, siempre."],
+["Phase I","What MNQ Is","Qué es MNQ","MNQ is Micro E-mini Nasdaq-100. One contract moves two dollars per point. Small size lets you learn mechanics and risk.","MNQ es el Micro E-mini Nasdaq-100. Un contrato mueve dos dólares por punto."],
+["Phase I","Candlesticks","Velas japonesas","A candle shows open, high, low, close. The close tells who finished in control. Never chase a burning candle.","Una vela muestra apertura, máximo, mínimo y cierre. Nunca persigas una vela encendida."],
+["Phase II","EMA and VWAP","EMA y VWAP","EMA and VWAP are context, supporting only. They never give permission to trade by themselves.","EMA y VWAP son contexto, solo apoyo. Nunca dan permiso por sí solos."],
+["Phase II","RSI and Volume","RSI y volumen","RSI and volume support the picture. Divergence is a warning, not an automatic rejection or entry.","RSI y volumen apoyan el panorama. La divergencia es advertencia, no entrada automática."],
+["Phase II","Market Structure","Estructura del mercado","Mark the fifteen-minute range first. Boundaries matter. The middle of the range is usually WAIT.","Marca primero el rango de quince minutos. El centro normalmente es ESPERAR."],
+["Phase III","Confirmation or WAIT","Confirmación o ESPERAR","Boundary plus engulfing confirmation plus fifteen, five and one minute agreement. Missing one means WAIT. WAIT is success.","Límite más confirmación envolvente más acuerdo de temporalidades. Si falta uno, ESPERA."],
+["Phase III","Breakout, No Chasing","Ruptura, sin perseguir","A close beyond the boundary with alignment can be a breakout. Over-extended means WAIT. We do not chase.","Cierre fuera del límite con alineación puede ser ruptura. Sobreextendido es ESPERAR."],
+["Phase III","Risk Before Reward","Riesgo antes que ganancia","Paper rules: one MNQ, maximum planned risk three hundred sixty-nine dollars, six hundred daily paper limit. Never widen the stop.","Reglas en papel: un MNQ, riesgo máximo 369 dólares, límite diario 600. Nunca amplíes el stop."],
+["Phase IV","Stop, Target, Size","Stop, objetivo, tamaño","Plan entry, stop, target and size before entry. If planned risk breaks the cap, answer is no trade.","Planifica entrada, stop, objetivo y tamaño antes. Si rompe el límite, no hay operación."],
+["Phase IV","Simulation and Journal","Simulación y diario","Journal every decision, including WAIT. The journal is where discipline becomes evidence.","Registra cada decisión, incluso ESPERAR. El diario convierte disciplina en evidencia."],
+["Phase IV","Psychology and Legacy","Psicología y legado","Discipline before profit. Knowledge before ego. Knowledge is the legacy.","Disciplina antes que ganancia. Conocimiento antes que ego. El conocimiento es el legado."]];
+const $=id=>document.getElementById(id);
+function doneSet(){try{return new Set(JSON.parse(localStorage.getItem("mqu.teacher.preview.v1")||"[]"))}catch(e){return new Set()}}
+function saveDone(s){try{localStorage.setItem("mqu.teacher.preview.v1",JSON.stringify([...s]))}catch(e){}}
+function renderLessons(){const d=doneSet();$("lessons").innerHTML=LESSONS.map((l,i)=>`<div class="lesson"><span><b>${l[0]}</b> · ${lang==="es"?l[2]:l[1]} ${d.has(i)?"✓":""}</span><button data-lesson="${i}">▶ ${lang==="es"?"Escuchar":"Speak"}</button></div>`).join("");
+document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>{const i=+b.dataset.lesson;speak(lang==="es"?LESSONS[i][4]:LESSONS[i][3]);const s=doneSet();s.add(i);saveDone(s);renderLessons();renderLearning();});}
+function pickVoice(){const vs=speechSynthesis.getVoices();const male=["david","christopher","eric","jorge","raul","raúl","pablo","daniel","male","masculino"],female=["zira","aria","jenny","paulina","lucia","sabina","female","femenina","google español","google us english"];
+let best=null,bs=-1e9;vs.forEach(v=>{if(!v.lang.toLowerCase().startsWith(lang))return;let s=0,n=(v.name+" "+v.voiceURI).toLowerCase();male.forEach(h=>{if(n.includes(h))s+=90});female.forEach(h=>{if(n.includes(h))s-=110});if(s>bs){bs=s;best=v}});return best}
+function speak(text){if(!("speechSynthesis" in window)){$("voiceNote").textContent="No speech on this device — read the text.";return}
+speechSynthesis.cancel();const v=pickVoice();$("voiceNote").textContent="Voice: "+(v?v.name:"default")+" · pitch 0.78";
+text.split(/(?<=[.!?])\s+/).forEach(part=>{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="es"?"es-MX":"en-US";if(v)u.voice=v;u.pitch=.78;u.rate=lang==="es"?.86:.88;speechSynthesis.speak(u)});}
+$("unlock").onclick=()=>speak(lang==="es"?"Hola, soy tu maestro de M y Q University. El conocimiento es el legado.":"Hello, I am your M and Q University teacher. Knowledge is the legacy.");
+$("stop").onclick=()=>speechSynthesis.cancel();
+$("langBtn").onclick=()=>{lang=lang==="en"?"es":"en";document.documentElement.lang=lang;$("langBtn").textContent=lang==="en"?"ES":"EN";
+document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset[lang]);renderLessons();renderLearning();draw();};
+/* simulator */
+let candles=[];function gen(){candles=[];let p=27420;for(let i=0;i<28;i++){const o=p,c=o+(Math.random()-.42)*14;candles.push({o,h:Math.max(o,c)+Math.random()*5,l:Math.min(o,c)-Math.random()*5,c});p=c}
+scenario=["confirm","wait","reject"][Math.floor(Math.random()*3)];draw();}
+function draw(highlight=0){const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,720,380);if(!candles.length)return;
+const vals=candles.flatMap(k=>[k.h,k.l]),mn=Math.min(...vals)-8,mx=Math.max(...vals)+8,Y=v=>350-(v-mn)/(mx-mn)*320;
+x.strokeStyle=highlight===1?"#fff":"#d4af37";x.setLineDash([6,4]);[27482.5,27422.5].forEach(v=>{x.beginPath();x.moveTo(20,Y(v));x.lineTo(700,Y(v));x.stroke()});x.setLineDash([]);
+x.fillStyle="#f0d27a";x.fillText("Target / boundary 27482.50",24,Y(27482.5)-6);x.fillText("Stop / boundary 27422.50",24,Y(27422.5)+16);
+candles.forEach((k,i)=>{const px=35+i*23,up=k.c>=k.o;x.strokeStyle=x.fillStyle=up?"#2ecc71":"#e74c3c";x.beginPath();x.moveTo(px,Y(k.h));x.lineTo(px,Y(k.l));x.stroke();x.fillRect(px-7,Y(Math.max(k.o,k.c)),14,Math.max(2,Math.abs(Y(k.o)-Y(k.c))));});
+x.fillStyle="#fff";x.fillText("SIMULATED — education only",24,24);}
+const GUIDE={en:["First, breathe. We mark the fifteen-minute range boundaries before anything else.","Now confirmation: engulfing candle and timeframe agreement. Missing agreement means WAIT.","Plan risk before reward: entry, stop, target. One MNQ, two dollars per point, cap three sixty-nine paper.","Your call now: Confirm, Wait, or Reject. Disciplined WAIT is success. We do not chase burning candles."],
+es:["Primero, respira. Marcamos los límites del rango de quince minutos.","Ahora confirmación: vela envolvente y acuerdo de temporalidades. Sin acuerdo, ESPERA.","Planifica riesgo antes que ganancia: entrada, stop, objetivo. Un MNQ, dos dólares por punto.","Tu decisión: Confirmar, Esperar o Rechazar. ESPERAR con disciplina es éxito."]};
+function guide(){const t=GUIDE[lang][step%4];$("guideText").textContent=t;speak(t);draw(step%4===0?1:0);step++}
+$("guideBtn").onclick=guide;
+$("jumpSim").onclick=()=>{$("simulator").scrollIntoView({behavior:"smooth"});$("simulator").focus();step=0;setTimeout(guide,650);};
+$("newChart").onclick=()=>{gen();$("feedback").textContent=""};
+document.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>{const ok=b.dataset.call===scenario;
+const msg=ok?(lang==="es"?"Correcto. Disciplina primero. Registrado en tu diario de práctica.":"Correct. Discipline first. Journaled in your practice log."):
+(lang==="es"?`Revisa: la respuesta disciplinada era ${scenario.toUpperCase()}. Sin perseguir. Vuelve a la guía.`:`Review: the disciplined answer was ${scenario.toUpperCase()}. No chasing. Run the guide again.`);
+$("feedback").textContent=msg;$("guideText").textContent=msg;speak(msg);
+try{const j=JSON.parse(localStorage.getItem("mqu.sim.journal.v1")||"[]");j.push({at:new Date().toISOString(),call:b.dataset.call,answer:scenario,ok});localStorage.setItem("mqu.sim.journal.v1",JSON.stringify(j))}catch(e){}renderLearning();});
+function risk(){const e=+$("entry").value,s=+$("stopP").value,t=+$("target").value,cap=+$("cap").value;
+const rp=Math.abs(e-s),tp=Math.abs(t-e),risk$=rp*2,rew=tp*2,rr=rp?tp/rp:0,maxc=risk$?Math.floor(cap/risk$):0;
+$("riskOut").innerHTML=`Risk ${rp.toFixed(2)} pts = <b>$${risk$.toFixed(2)}</b> · Reward ${tp.toFixed(2)} pts = $${rew.toFixed(2)} · R:R ${rr.toFixed(2)} · Max contracts in $${cap} cap: <b>${maxc}</b> ${risk$>cap?"· <b>OVER CAP — NO TRADE</b>":""}`;}
+["entry","stopP","target","cap"].forEach(id=>$(id).oninput=risk);
+/* learning center */
+function renderLearning(){let p1={};try{p1=JSON.parse(localStorage.getItem("mqu.p1.v1")||"{}")}catch(e){}
+if(sample)p1={"module-1":{answers:{0:true,1:true,2:true,3:true,4:true},total:5},"module-2":{answers:{0:true,1:true,2:false},total:5},"module-6":{answers:{0:true},total:5}};
+const names=["Futures Fundamentals","Candlesticks","EMA","VWAP/RSI","Market Structure","Risk Management","Psychology","Simulation"];
+let complete=0,review=[],skills=[];
+const rows=names.map((n,i)=>{const m=p1["module-"+(i+1)]||{},a=m.answers||{},total=m.total||0,right=Object.values(a).filter(Boolean).length,marked=Object.keys(a).length;
+const done=total>0&&right===total;if(done){complete++;skills.push(n)}if(marked&&!done)review.push(n);
+return `<div class="lesson"><span>Module ${i+1} · ${n}</span><span>${done?"✓ Complete":marked?right+"/"+total+" · Review":"Not started"}</span></div>`}).join("");
+const td=sample?5:doneSet().size,next=names.find((n,i)=>{const m=p1["module-"+(i+1)]||{};return !(m.total&&Object.values(m.answers||{}).filter(Boolean).length===m.total)})||"Simulation practice";
+$("learningOut").innerHTML=`<p>Phase I: <b>${complete}/8 modules complete</b> · Teacher lessons: <b>${td}/12</b>${sample?" · <b>SAMPLE DATA</b>":""}</p>
+<div class="bar"><i style="width:${complete/8*100}%"></i></div>${rows}
+<p><b>Skills mastered:</b> ${skills.join(", ")||"—"}<br><b>Needs review:</b> ${review.join(", ")||"—"}<br><b>Next recommended:</b> ${next}</p>`;}
+$("sampleBtn").onclick=()=>{sample=!sample;renderLearning()};
+$("resetBtn").onclick=()=>{localStorage.removeItem("mqu.teacher.preview.v1");localStorage.removeItem("mqu.sim.journal.v1");renderLessons();renderLearning()};
+/* Q&A */
+const QA=[[/wait|esperar|chase|perseguir/, "WAIT is a position. No boundary, no confirmation, or over-extended means WAIT. We do not chase burning candles. / ESPERAR es una posición."],
+[/risk|riesgo|369|600/, "Paper rules: 1 MNQ, $369 max planned risk, $600 daily paper limit, preset stop/target, never widen the stop. Education rules, not advice for a real account."],
+[/vwap|ema|rsi/, "EMA, VWAP and RSI are supporting context only. They never override boundary, confirmation, timeframe agreement, or risk."],
+[/range|rango|boundary|límite/, "Mark the 15-minute range. Trade only at boundaries with confirmation, or a confirmed breakout with alignment. Middle of range = WAIT."],
+[/profit|ganancia|guarantee|live|broker/, "No profit promises, no live broker here. M&Q is free education and paper simulation only. Futures involve substantial risk."],
+[/free|gratis|cost/, "University education is free. No subscription in this preview. Knowledge is the legacy."]];
+function answer(q){const hit=QA.find(([re])=>re.test(q.toLowerCase()));return hit?hit[1]:"Good question. Start with boundary, confirmation, timeframe agreement, then risk. If one is missing, WAIT — and journal why. / Empieza con límite, confirmación, acuerdo y riesgo; si falta uno, ESPERA."}
+$("chips").innerHTML=["Why WAIT?","Risk $369?","VWAP/EMA?","¿Por qué esperar?","Is it free?"].map(c=>`<button class="ghost chip">${c}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("q").value=b.textContent;$("askBtn").click()});
+$("askBtn").onclick=()=>{const a=answer($("q").value);$("answer").textContent=a;speak(a)};
+$("micBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("answer").textContent="Mic not supported on this browser — type your question.";return}
+const r=new R();r.lang=lang==="es"?"es-MX":"en-US";r.onresult=e=>{$("q").value=e.results[0][0].transcript;$("askBtn").click()};r.start()};
+gen();risk();renderLessons();renderLearning();
+</script></body></html>
