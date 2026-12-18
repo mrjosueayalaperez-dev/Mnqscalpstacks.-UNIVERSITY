@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M&Q University — Integrated Teacher Preview</title>
+<title>M&Q University — Learning Center & Guided Simulator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f2efe6;font-family:Georgia,serif;line-height:1.55}
 header{position:sticky;top:0;background:#0a0a0cee;border-bottom:1px solid #2a2a30;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;z-index:5}
@@ -19,7 +19,7 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 .small{color:#b9b4a4;font-size:.9rem}.chip{border-radius:99px;padding:7px 11px}
 .lesson{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #2a2a30;padding:9px 0;flex-wrap:wrap}
 </style></head><body>
-<header><div class="brand">M&amp;Q UNIVERSITY · PREVIEW — NOT PUBLISHED</div><nav aria-label="Preview">
+<header><div class="brand">M&amp;Q UNIVERSITY · LEARNING CENTER</div><nav aria-label="University">
 <a href="./">Home</a><a href="platform.html">Platform</a><a href="teacher-studio.html">Teacher Studio</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="newsroom.html">Newsroom</a><a href="#teacher">Teacher</a><a href="#simulator">Simulator</a><a href="#learning">Learning Center</a><a href="#ask">Ask</a>
 <button class="ghost" id="langBtn" aria-label="Cambiar a español">ES</button></nav></header>
 <main>
@@ -57,9 +57,9 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 <section class="card" id="learning"><h2>Student Learning Center</h2>
 <p class="small" data-en="Browser-only progress (mqu.p1.v1 + teacher lessons). No account, no subscription, nothing leaves this device." data-es="Progreso solo en el navegador. Sin cuenta, sin suscripción, nada sale de este dispositivo.">Browser-only progress. No account, no subscription.</p>
 <div id="learningOut"></div>
-<button class="ghost" id="sampleBtn">Preview sample data (labeled)</button><button class="ghost" id="resetBtn">Reset my preview progress</button></section>
+<button class="ghost" id="sampleBtn">Preview sample data (labeled)</button><button class="ghost" id="resetBtn">Reset my progress</button></section>
 
-<section class="card" id="ask"><h2 data-en="Ask the teacher — like Muse" data-es="Pregunta al maestro — como Muse">Ask the teacher — like Muse</h2>
+<section class="card" id="ask"><h2 data-en="Ask the teacher (scripted fallback — live AI not connected)" data-es="Pregunta al maestro (modo guiado — IA en vivo no conectada)">Ask the teacher (scripted fallback — live AI not connected)</h2>
 <div id="chips"></div><label class="small">Question<input id="q" placeholder="Why WAIT? / ¿Por qué esperar?"></label>
 <button id="askBtn">Ask</button><button class="ghost" id="micBtn">🎙 Mic</button>
 <p id="answer" role="status" aria-live="polite"></p></section>
@@ -95,8 +95,17 @@ $("stop").onclick=()=>speechSynthesis.cancel();
 $("langBtn").onclick=()=>{lang=lang==="en"?"es":"en";document.documentElement.lang=lang;$("langBtn").textContent=lang==="en"?"ES":"EN";
 document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset[lang]);renderLessons();renderLearning();draw();};
 /* simulator */
-let candles=[];function gen(){candles=[];let p=27420;for(let i=0;i<28;i++){const o=p,c=o+(Math.random()-.42)*14;candles.push({o,h:Math.max(o,c)+Math.random()*5,l:Math.min(o,c)-Math.random()*5,c});p=c}
-scenario=["confirm","wait","reject"][Math.floor(Math.random()*3)];draw();}
+let candles=[],scenarioIdx=0;
+const SCENARIOS=[
+ {id:"wait",start:27438,drift:.55,vol:6,reason:"price is mid-range with no engulfing confirmation at either boundary",reasonEs:"el precio está en el centro del rango sin confirmación envolvente en ningún límite",explain:"Mid-range, no boundary confirmation: WAIT. The middle of the range is not an entry.",explainEs:"Centro del rango, sin confirmación en el límite: ESPERAR."},
+ {id:"confirm",start:27455,drift:1.15,vol:5,reason:"price closed beyond the upper boundary with an engulfing candle and timeframe alignment (simulated breakout exercise)",reasonEs:"el precio cerró fuera del límite superior con vela envolvente y alineación de temporalidades (ejercicio simulado de ruptura)",explain:"Close beyond the boundary + engulfing confirmation + alignment: CONFIRM is the disciplined educational answer. Simulated only, not a live signal.",explainEs:"Cierre fuera del límite + confirmación envolvente + alineación: CONFIRMAR es la respuesta educativa."},
+ {id:"reject",start:27486,drift:2.6,vol:9,reason:"price is over-extended far beyond the boundary; entering now would be chasing with planned risk beyond the exercise plan",reasonEs:"el precio está sobreextendido muy fuera del límite; entrar ahora sería perseguir",explain:"Over-extended beyond the boundary: REJECT. We do not chase burning candles.",explainEs:"Sobreextendido fuera del límite: RECHAZAR. No perseguimos velas encendidas."}];
+function seeded(seed){let x=seed;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648}}
+function gen(){const sc=SCENARIOS[scenarioIdx%SCENARIOS.length];scenario=sc.id;const rnd=seeded(1234+scenarioIdx*777);
+candles=[];let p=sc.start;for(let i=0;i<28;i++){const o=p,c=o+sc.drift+(rnd()-.5)*sc.vol;candles.push({o,h:Math.max(o,c)+rnd()*3,l:Math.min(o,c)-rnd()*3,c});p=c}
+draw();publishContext();}
+function publishContext(){const sc=SCENARIOS[scenarioIdx%SCENARIOS.length];const last=candles[candles.length-1];
+if(window.MQTeacher)MQTeacher.setContext({scenario:sc.id,reason:sc.reason,reasonEs:sc.reasonEs,rangeLow:27422.5,rangeHigh:27482.5,lastClose:last?+last.c.toFixed(2):null,simulated:true});}
 function draw(highlight=0){const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,720,380);if(!candles.length)return;
 const vals=candles.flatMap(k=>[k.h,k.l]),mn=Math.min(...vals)-8,mx=Math.max(...vals)+8,Y=v=>350-(v-mn)/(mx-mn)*320;
 x.strokeStyle=highlight===1?"#fff":"#d4af37";x.setLineDash([6,4]);[27482.5,27422.5].forEach(v=>{x.beginPath();x.moveTo(20,Y(v));x.lineTo(700,Y(v));x.stroke()});x.setLineDash([]);
@@ -108,15 +117,16 @@ es:["Primero, respira. Marcamos los límites del rango de quince minutos.","Ahor
 function guide(){const t=GUIDE[lang][step%4];$("guideText").textContent=t;speak(t);draw(step%4===0?1:0);step++}
 $("guideBtn").onclick=guide;
 $("jumpSim").onclick=()=>{$("simulator").scrollIntoView({behavior:"smooth"});$("simulator").focus();step=0;setTimeout(guide,650);};
-$("newChart").onclick=()=>{gen();$("feedback").textContent=""};
+$("newChart").onclick=()=>{scenarioIdx++;gen();$("feedback").textContent=lang==="es"?"Nuevo ejercicio simulado. Pregunta al maestro: ¿por qué estamos esperando?":"New simulated exercise. Ask the teacher: Why are we waiting here?"};
 document.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>{const ok=b.dataset.call===scenario;
-const msg=ok?(lang==="es"?"Correcto. Disciplina primero. Registrado en tu diario de práctica.":"Correct. Discipline first. Journaled in your practice log."):
-(lang==="es"?`Revisa: la respuesta disciplinada era ${scenario.toUpperCase()}. Sin perseguir. Vuelve a la guía.`:`Review: the disciplined answer was ${scenario.toUpperCase()}. No chasing. Run the guide again.`);
+const sc=SCENARIOS[scenarioIdx%SCENARIOS.length];const why=lang==="es"?sc.explainEs:sc.explain;
+const msg=(ok?(lang==="es"?"Correcto. ":"Correct. "):(lang==="es"?`Revisa: la respuesta disciplinada era ${scenario.toUpperCase()}. `:`Review: the disciplined answer was ${scenario.toUpperCase()}. `))+why+(lang==="es"?" Registrado en tu diario de práctica.":" Journaled in your practice log.");
 $("feedback").textContent=msg;$("guideText").textContent=msg;speak(msg);
 try{const j=JSON.parse(localStorage.getItem("mqu.sim.journal.v1")||"[]");j.push({at:new Date().toISOString(),call:b.dataset.call,answer:scenario,ok});localStorage.setItem("mqu.sim.journal.v1",JSON.stringify(j))}catch(e){}renderLearning();});
 function risk(){const e=+$("entry").value,s=+$("stopP").value,t=+$("target").value,cap=+$("cap").value;
-const rp=Math.abs(e-s),tp=Math.abs(t-e),risk$=rp*2,rew=tp*2,rr=rp?tp/rp:0,maxc=risk$?Math.floor(cap/risk$):0;
-$("riskOut").innerHTML=`Risk ${rp.toFixed(2)} pts = <b>$${risk$.toFixed(2)}</b> · Reward ${tp.toFixed(2)} pts = $${rew.toFixed(2)} · R:R ${rr.toFixed(2)} · Max contracts in $${cap} cap: <b>${maxc}</b> ${risk$>cap?"· <b>OVER CAP — NO TRADE</b>":""}`;}
+const rp=Math.abs(e-s),tp=Math.abs(t-e),risk$=rp*2,rew=tp*2,rr=rp?tp/rp:0;
+const invalid=!(e>0&&s>0&&t>0&&cap>0)||rp===0;
+$("riskOut").innerHTML=invalid?"<b>NO TRADE — invalid inputs.</b>":`1 MNQ educational size · Risk ${rp.toFixed(2)} pts = <b>$${risk$.toFixed(2)}</b> · Reward ${tp.toFixed(2)} pts = $${rew.toFixed(2)} · R:R ${rr.toFixed(2)} · Cap $${cap} ${risk$>cap?"· <b>OVER CAP — NO TRADE</b>":"· within cap"}<br><span class="small">Contract math only ($2/point/MNQ); fees and slippage excluded — real planned risk must include them. Education only.</span>`;}
 ["entry","stopP","target","cap"].forEach(id=>$(id).oninput=risk);
 /* learning center */
 function renderLearning(){let p1={};try{p1=JSON.parse(localStorage.getItem("mqu.p1.v1")||"{}")}catch(e){}
@@ -138,7 +148,7 @@ const QA=[[/wait|esperar|chase|perseguir/, "WAIT is a position. No boundary, no 
 [/vwap|ema|rsi/, "EMA, VWAP and RSI are supporting context only. They never override boundary, confirmation, timeframe agreement, or risk."],
 [/range|rango|boundary|límite/, "Mark the 15-minute range. Trade only at boundaries with confirmation, or a confirmed breakout with alignment. Middle of range = WAIT."],
 [/profit|ganancia|guarantee|live|broker/, "No profit promises, no live broker here. M&Q is free education and paper simulation only. Futures involve substantial risk."],
-[/free|gratis|cost/, "University education is free. No subscription in this preview. Knowledge is the legacy."]];
+[/free|gratis|cost/, "University education is free. No subscription. Knowledge is the legacy."]];
 function answer(q){const hit=QA.find(([re])=>re.test(q.toLowerCase()));return hit?hit[1]:"Good question. Start with boundary, confirmation, timeframe agreement, then risk. If one is missing, WAIT — and journal why. / Empieza con límite, confirmación, acuerdo y riesgo; si falta uno, ESPERA."}
 $("chips").innerHTML=["Why WAIT?","Risk $369?","VWAP/EMA?","¿Por qué esperar?","Is it free?"].map(c=>`<button class="ghost chip">${c}</button>`).join("");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("q").value=b.textContent;$("askBtn").click()});
@@ -146,4 +156,5 @@ $("askBtn").onclick=()=>{const a=answer($("q").value);$("answer").textContent=a;
 $("micBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("answer").textContent="Mic not supported on this browser — type your question.";return}
 const r=new R();r.lang=lang==="es"?"es-MX":"en-US";r.onresult=e=>{$("q").value=e.results[0][0].transcript;$("askBtn").click()};r.start()};
 gen();risk();renderLessons();renderLearning();
-</script></body></html>
+window.addEventListener("load",publishContext);
+</script><script src="assets/teacher-widget.js" defer></script></body></html>
