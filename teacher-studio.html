@@ -86,6 +86,8 @@ button{cursor:pointer}
 .eq i:nth-child(2){animation-delay:.12s}.eq i:nth-child(3){animation-delay:.24s}.eq i:nth-child(4){animation-delay:.06s}.eq i:nth-child(5){animation-delay:.3s}.eq i:nth-child(6){animation-delay:.18s}.eq i:nth-child(7){animation-delay:.36s}
 @keyframes eq{from{height:5px}to{height:21px}}
 .status{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.18em;color:var(--gold2);margin-top:9px;text-transform:uppercase}
+.voice-unlock{width:100%;margin-top:14px}
+.voice-note{font-family:var(--mono);font-size:.66rem;line-height:1.6;color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.eq i{animation:none!important}html{scroll-behavior:auto}}
 
 .board{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -255,6 +257,8 @@ footer .legacy{font-family:var(--mono);font-size:.85rem;color:var(--gold2);font-
         <p data-i="teacherRole">Futures education, step by step. Education before execution — discipline before profit.</p>
         <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="status" id="teacherStatus">Ready when you are</div>
+        <button class="btn gold voice-unlock" id="voiceUnlockBtn" type="button"><span data-i="voiceUnlock">Tap to enable teacher voice</span></button>
+        <div class="voice-note" id="voiceNote" aria-live="polite"></div>
       </div>
     </aside>
 
@@ -368,7 +372,13 @@ footer .legacy{font-family:var(--mono);font-size:.85rem;color:var(--gold2);font-
 var I18N = {
 en:{navCurr:"Curriculum",navRisk:"Risk Lab",navQuiz:"Knowledge Check",ticker:"MNQ FUTURES EDUCATION  ◆  SIMULATED CHARTS ONLY  ◆  NO BROKER CONNECTED  ◆  NO PROFIT PROMISES  ◆  KNOWLEDGE IS THE LEGACY",eyebrow:"FREE FUTURES EDUCATION · ENGLISH / ESPAÑOL",startLesson:"Start the lesson",openRisk:"Open the Risk Lab",statPhases:"Phases",statLessons:"Spoken lessons",statLang:"Bilingual",statCost:"Free education",instructorChip:"INSTRUCTOR",simChip:"SIMULATED CHART",currHead:"Curriculum",currSub:"Four phases. Master each one before you move to the next.",toolsHead:"Trader tools",toolsSub:"Plan the risk. Prove the knowledge. Then — and only then — practice.",voice:"Voice on",voiceOff:"Voice off",progress:"Your progress",teacherName:"Your M&Q Instructor",
 teacherRole:"Futures education, step by step. Education before execution — discipline before profit.",
-ready:"Ready when you are",speaking:"Teaching…",listening:"Listening… speak now",lgUp:"Bullish candle",lgDown:"Bearish candle",
+ready:"Ready when you are",speaking:"Teaching…",listening:"Listening… speak now",
+voiceUnlock:"Tap to enable teacher voice",voiceReady:"Teacher voice ready — tap Speak lesson",
+voiceTest:"Knowledge is the legacy. Welcome to M and Q University.",
+voiceNoteMale:function(n){return "Teacher voice: "+n+" (male)"},
+voiceNoteDefault:function(n){return "Teacher voice: "+n+" — no male voice found on this device, using the deepest available voice"},
+voiceNoteNone:"No speech voice found on this device yet — tap to enable the teacher voice and check media volume",
+voiceUnsupported:"Speech is not supported in this browser — every lesson remains readable on screen",lgUp:"Bullish candle",lgDown:"Bearish candle",
 lgEntry:"Entry / boundary",lgStop:"Stop · invalidation",lgTarget:"Target",play:"Play demonstration",speak:"Speak lesson",stopSpeak:"Stop voice",
 prev:"Back",next:"Next lesson",yourCall:"Your call, student",yourCallSub:"Study the chart, then decide like a disciplined trader. There is no order here — only judgment.",
 confirm:"Confirm",wait:"Wait",reject:"Reject",ask:"Ask",mic:"Speak",askPh:"Ask about stops, targets, candles, risk…",
@@ -390,7 +400,13 @@ riskBad:"Check your levels: for a long, stop must be below entry and target abov
 chips:["What is invalidation?","Explain the stop","Why wait?","What is an engulfing candle?"]},
 es:{navCurr:"Currículo",navRisk:"Laboratorio de Riesgo",navQuiz:"Verificación",ticker:"EDUCACIÓN EN FUTUROS MNQ  ◆  SOLO GRÁFICOS SIMULADOS  ◆  SIN BRÓKER CONECTADO  ◆  SIN PROMESAS DE GANANCIAS  ◆  EL CONOCIMIENTO ES EL LEGADO",eyebrow:"EDUCACIÓN GRATUITA DE FUTUROS · ENGLISH / ESPAÑOL",startLesson:"Comenzar la lección",openRisk:"Abrir el Laboratorio de Riesgo",statPhases:"Fases",statLessons:"Lecciones habladas",statLang:"Bilingüe",statCost:"Educación gratuita",instructorChip:"INSTRUCTOR",simChip:"GRÁFICO SIMULADO",currHead:"Currículo",currSub:"Cuatro fases. Domina cada una antes de pasar a la siguiente.",toolsHead:"Herramientas del trader",toolsSub:"Planifica el riesgo. Demuestra el conocimiento. Entonces — y solo entonces — practica.",voice:"Voz activada",voiceOff:"Voz desactivada",progress:"Tu progreso",teacherName:"Tu instructor de M&Q",
 teacherRole:"Educación de futuros, paso a paso. Educación antes de ejecución — disciplina antes de ganancias.",
-ready:"Listo cuando tú lo estés",speaking:"Enseñando…",listening:"Escuchando… habla ahora",lgUp:"Vela alcista",lgDown:"Vela bajista",
+ready:"Listo cuando tú lo estés",speaking:"Enseñando…",listening:"Escuchando… habla ahora",
+voiceUnlock:"Toca para activar la voz del maestro",voiceReady:"Voz del maestro lista — toca Escuchar lección",
+voiceTest:"El conocimiento es el legado. Bienvenido a M y Q Universidad.",
+voiceNoteMale:function(n){return "Voz del maestro: "+n+" (masculina)"},
+voiceNoteDefault:function(n){return "Voz del maestro: "+n+" — no se encontró una voz masculina en este dispositivo; usando la voz más grave disponible"},
+voiceNoteNone:"Aún no se encontró una voz en este dispositivo — toca para activar la voz del maestro y revisa el volumen multimedia",
+voiceUnsupported:"Este navegador no admite voz — cada lección se puede leer en pantalla",lgUp:"Vela alcista",lgDown:"Vela bajista",
 lgEntry:"Entrada / límite",lgStop:"Stop · invalidación",lgTarget:"Objetivo",play:"Ver demostración",speak:"Escuchar lección",stopSpeak:"Detener voz",
 prev:"Atrás",next:"Siguiente lección",yourCall:"Tu decisión, estudiante",yourCallSub:"Estudia el gráfico y decide como un trader disciplinado. Aquí no hay órdenes — solo criterio.",
 confirm:"Confirmar",wait:"Esperar",reject:"Rechazar",ask:"Preguntar",mic:"Hablar",askPh:"Pregunta sobre stops, objetivos, velas, riesgo…",
@@ -582,20 +598,175 @@ function playDemo(){
   chartProgress=0; animId=requestAnimationFrame(frame);
 }
 
-/* ---------- speech ---------- */
-function speak(text){
-  if(!voiceOn||!("speechSynthesis" in window))return;
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang=lang==="es"?"es-ES":"en-US"; u.rate=.96; u.pitch=1.02;
-  var voices=window.speechSynthesis.getVoices();
-  var v=voices.filter(function(vc){return vc.lang&&vc.lang.toLowerCase().indexOf(lang)==0})[0];
-  if(v)u.voice=v;
-  u.onstart=function(){$("teacherCard").classList.add("speaking");$("teacherStatus").textContent=t().speaking};
-  u.onend=u.onerror=function(){$("teacherCard").classList.remove("speaking");$("teacherStatus").textContent=t().ready};
-  window.speechSynthesis.speak(u);
+/* ---------- speech: male teacher voice, tap-to-unlock ---------- */
+/* speech-voice-pick:start */
+var MALE_VOICE_HINTS=["male","masculino","hombre","david","daniel","jorge","diego","carlos","juan","miguel","pablo","raul","raúl","enrique","alvaro","álvaro","christopher","eric","guy","ryan","james","george","thomas","tom","fred","alex","aaron","arthur","gordon","rishi","microsoft david","microsoft guy","microsoft christopher","microsoft eric","microsoft ryan","microsoft raul","google uk english male","english male","español masculino","espanol masculino"];
+var FEMALE_VOICE_HINTS=["female","femenino","femenina","mujer","zira","samantha","victoria","karen","moira","fiona","veena","aria","jenny","michelle","sara","susan","catherine","allison","ava","serena","kate","emma","joanna","ivy","kendra","kimberly","salli","sabina","helena","laura","monica","mónica","paulina","lucia","lucía","elvira","penelope","conchita","google uk english female","google us english","microsoft aria","microsoft jenny","microsoft sabina","microsoft helena"];
+function voiceHasHint(name,hints){
+  for(var i=0;i<hints.length;i++){
+    var h=hints[i].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    if(new RegExp("(^|[^a-záéíóúñ])"+h+"([^a-záéíóúñ]|$)","i").test(name))return true;
+  }
+  return false;
 }
-function stopSpeak(){if("speechSynthesis" in window)window.speechSynthesis.cancel();$("teacherCard").classList.remove("speaking");$("teacherStatus").textContent=t().ready}
+function scoreTeacherVoice(v,langCode){
+  if(!v||!v.lang)return -9999;
+  var vl=String(v.lang).toLowerCase().replace("_","-");
+  if(vl.indexOf(langCode)!==0)return -9999;
+  var name=((v.name||"")+" "+(v.voiceURI||"")).toLowerCase();
+  var score=40;
+  if(langCode==="en"&&vl==="en-us")score+=20;
+  if(langCode==="es"&&(vl==="es-us"||vl==="es-419"))score+=25;
+  if(langCode==="es"&&vl==="es-es")score+=10;
+  if(voiceHasHint(name,MALE_VOICE_HINTS))score+=90;
+  if(voiceHasHint(name,FEMALE_VOICE_HINTS))score-=110;
+  if(/google|microsoft|natural|neural/.test(name))score+=5;
+  if(v.localService)score+=4;
+  if(v.default)score+=1;
+  return score;
+}
+function pickTeacherVoice(langCode,voices){
+  var best=null,bestScore=-9999;
+  (voices||[]).forEach(function(v){
+    var sc=scoreTeacherVoice(v,langCode);
+    if(sc>bestScore){bestScore=sc;best=v}
+  });
+  if(!best||bestScore<=-9999)return null;
+  return {voice:best,score:bestScore,isMale:voiceHasHint(((best.name||"")+" "+(best.voiceURI||"")).toLowerCase(),MALE_VOICE_HINTS)&&!voiceHasHint(((best.name||"")+" "+(best.voiceURI||"")).toLowerCase(),FEMALE_VOICE_HINTS)};
+}
+function chunkSpeechText(text){
+  var clean=String(text||"").replace(/\s+/g," ").trim();
+  if(!clean)return [];
+  var sentences=clean.match(/[^.!?¡¿]+[.!?]+["')\]]*\s*|[^.!?¡¿]+$/g)||[clean];
+  var chunks=[];
+  sentences.forEach(function(sentence){
+    var rest=sentence.trim();
+    while(rest.length>150){
+      var cut=rest.lastIndexOf(", ",150);
+      if(cut<60)cut=rest.lastIndexOf(" ",150);
+      if(cut<40)cut=150;
+      chunks.push(rest.slice(0,cut+1).trim());
+      rest=rest.slice(cut+1).trim();
+    }
+    if(rest)chunks.push(rest);
+  });
+  return chunks.filter(Boolean);
+}
+/* speech-voice-pick:end */
+var voiceUnlocked=false,voicesCache=[],speechSeq=0,speechKeepAlive=null,currentSpeech=null;
+function refreshVoices(){
+  if(!("speechSynthesis" in window))return [];
+  try{voicesCache=window.speechSynthesis.getVoices()||[]}catch(e){voicesCache=[]}
+  updateVoiceNote();
+  return voicesCache;
+}
+function selectedTeacherVoice(){
+  var voices=voicesCache.length?voicesCache:refreshVoices();
+  return pickTeacherVoice(lang,voices);
+}
+function updateVoiceNote(){
+  var note=$("voiceNote");if(!note)return;
+  if(!("speechSynthesis" in window)){note.textContent=t().voiceUnsupported;return}
+  var picked=pickTeacherVoice(lang,voicesCache);
+  if(!picked){note.textContent=t().voiceNoteNone;return}
+  note.textContent=picked.isMale?t().voiceNoteMale(picked.voice.name):t().voiceNoteDefault(picked.voice.name);
+}
+function setVoiceUnlocked(on){
+  voiceUnlocked=!!on;
+  var btn=$("voiceUnlockBtn");
+  if(btn){var span=btn.querySelector("span");if(span)span.textContent=voiceUnlocked?t().voiceReady:t().voiceUnlock}
+}
+function clearSpeechTimers(){
+  if(speechKeepAlive){clearInterval(speechKeepAlive);speechKeepAlive=null}
+  if(currentSpeech&&currentSpeech.watchdog){clearTimeout(currentSpeech.watchdog);currentSpeech.watchdog=null}
+}
+function finishSpeech(seq){
+  if(seq!==speechSeq)return;
+  clearSpeechTimers();currentSpeech=null;
+  $("teacherCard").classList.remove("speaking");
+  $("teacherStatus").textContent=t().ready;
+}
+function speak(text,allowRetry){
+  if(!voiceOn)return false;
+  if(!("speechSynthesis" in window)){updateVoiceNote();return false}
+  var chunks=chunkSpeechText(text);
+  if(!chunks.length)return false;
+  var synth=window.speechSynthesis;
+  var wasSpeaking=synth.speaking||synth.pending;
+  var seq=++speechSeq;
+  clearSpeechTimers();
+  /* Android Chrome can swallow an utterance queued in the same tick as
+     cancel(); only cancel when something is actually speaking, then give
+     the engine a short beat before queueing the new lesson. */
+  if(wasSpeaking)synth.cancel();
+  var picked=selectedTeacherVoice();
+  var state={seq:seq,started:false,retried:allowRetry===false,watchdog:null};
+  currentSpeech=state;
+  var queue=function(usePickedVoice){
+    if(seq!==speechSeq)return;
+    chunks.forEach(function(chunk,idx){
+      var u=new SpeechSynthesisUtterance(chunk);
+      u.volume=1;u.rate=.95;
+      u.pitch=(usePickedVoice&&picked&&picked.isMale)?.9:.78;
+      if(usePickedVoice&&picked&&picked.voice){
+        u.voice=picked.voice;
+        u.lang=picked.voice.lang;
+      }else{
+        u.lang=lang==="es"?"es-ES":"en-US";
+      }
+      u.onstart=function(){
+        if(seq!==speechSeq)return;
+        state.started=true;setVoiceUnlocked(true);
+        $("teacherCard").classList.add("speaking");
+        $("teacherStatus").textContent=t().speaking;
+      };
+      u.onend=function(){if(idx===chunks.length-1)finishSpeech(seq)};
+      u.onerror=function(ev){
+        if(seq!==speechSeq)return;
+        var err=ev&&ev.error?String(ev.error):"";
+        if(err==="interrupted"||err==="canceled"||err==="cancelled")return;
+        if(!state.started&&!state.retried){
+          state.retried=true;synth.cancel();setTimeout(function(){queue(true)},70);return;
+        }
+        finishSpeech(seq);updateVoiceNote();
+      };
+      synth.speak(u);
+    });
+    /* Chrome can pause long speech; nudge it awake while speaking. */
+    speechKeepAlive=setInterval(function(){
+      if(seq!==speechSeq){clearSpeechTimers();return}
+      try{if(synth.paused)synth.resume()}catch(e){}
+    },8000);
+    /* Silent-failure watchdog: if nothing started, retry the same male
+       teacher voice once instead of staying mute or switching voices. */
+    state.watchdog=setTimeout(function(){
+      if(seq!==speechSeq||state.started||state.retried)return;
+      if(synth.speaking||synth.pending)return;
+      state.retried=true;queue(true);
+    },1400);
+  };
+  if(wasSpeaking)setTimeout(function(){queue(true)},70);
+  else queue(true);
+  return true;
+}
+function unlockVoice(){
+  voiceOn=true;
+  var toggle=$("voiceToggle");
+  if(toggle){toggle.classList.add("on");toggle.setAttribute("aria-pressed","true");var s=toggle.querySelector("span");if(s)s.textContent=t().voice}
+  refreshVoices();
+  /* Speak synchronously inside the tap: this is the user-gesture unlock
+     Android/Chrome require, and it proves the male voice out loud. */
+  var ok=speak(t().voiceTest);
+  if(ok)setVoiceUnlocked(true);
+  updateVoiceNote();
+  return ok;
+}
+function stopSpeak(){
+  speechSeq++;clearSpeechTimers();currentSpeech=null;
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  $("teacherCard").classList.remove("speaking");
+  $("teacherStatus").textContent=t().ready;
+}
 
 /* ---------- render ---------- */
 function renderPhases(){
@@ -643,13 +814,15 @@ function applyLang(){
   document.querySelectorAll("[data-i]").forEach(function(el){
     var k=el.getAttribute("data-i");
     if(k==="voice")el.textContent=voiceOn?t().voice:t().voiceOff;
+    else if(k==="voiceUnlock")el.textContent=voiceUnlocked?t().voiceReady:t().voiceUnlock;
     else if(t()[k])el.textContent=t()[k];
   });
   $("heroTitle").innerHTML=t().heroTitle;
   $("heroSub").textContent=t().heroSub;
   $("footText").textContent=t().foot;
   $("askInput").placeholder=t().askPh;
-  $("teacherStatus").textContent=t().ready;
+  if(!currentSpeech)$("teacherStatus").textContent=t().ready;
+  updateVoiceNote();
   $("langEn").className=lang==="en"?"on":"";
   $("langEs").className=lang==="es"?"on":"";
   var chips=$("chips");chips.innerHTML="";
@@ -663,20 +836,23 @@ function applyLang(){
 }
 
 /* ---------- interactions ---------- */
-$("langEn").onclick=function(){lang="en";stopSpeak();applyLang()};
-$("langEs").onclick=function(){lang="es";stopSpeak();applyLang()};
+$("langEn").onclick=function(){lang="en";stopSpeak();applyLang();refreshVoices();if(voiceUnlocked&&voiceOn)speak(t().voiceTest)};
+$("langEs").onclick=function(){lang="es";stopSpeak();applyLang();refreshVoices();if(voiceUnlocked&&voiceOn)speak(t().voiceTest)};
+$("voiceUnlockBtn").onclick=function(){unlockVoice()};
 $("voiceToggle").onclick=function(){
   voiceOn=!voiceOn;
   this.classList.toggle("on",voiceOn);
   this.setAttribute("aria-pressed",voiceOn);
   this.querySelector("span").textContent=voiceOn?t().voice:t().voiceOff;
-  if(!voiceOn)stopSpeak();
+  if(!voiceOn)stopSpeak();else refreshVoices();
 };
 $("playBtn").onclick=playDemo;
 $("speakBtn").onclick=function(){
-  if(window.speechSynthesis&&window.speechSynthesis.speaking){stopSpeak();return}
-  if(!voiceOn){voiceOn=true;$("voiceToggle").classList.add("on");$("voiceToggle").querySelector("span").textContent=t().voice}
-  speak(cur()[lang].t+". "+cur()[lang].b);
+  if(window.speechSynthesis&&(window.speechSynthesis.speaking||window.speechSynthesis.pending)&&currentSpeech){stopSpeak();return}
+  if(!voiceOn){voiceOn=true;$("voiceToggle").classList.add("on");$("voiceToggle").setAttribute("aria-pressed","true");$("voiceToggle").querySelector("span").textContent=t().voice}
+  refreshVoices();
+  /* One tap both unlocks audio and speaks the lesson, synchronously. */
+  if(speak(cur()[lang].t+". "+cur()[lang].b))setVoiceUnlocked(true);
 };
 $("nextBtn").onclick=function(){
   if(lesson<PHASES[phase].lessons.length-1)lesson++;
@@ -714,9 +890,10 @@ function ask(){
 $("askBtn").onclick=ask;
 $("askInput").addEventListener("keydown",function(e){if(e.key==="Enter")ask()});
 $("micBtn").onclick=function(){
+  stopSpeak();
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){$("lessonBody").textContent=t().micNo;speak(t().micNo);return}
-  var r=new SR();r.lang=lang==="es"?"es-ES":"en-US";r.interimResults=false;
+  var r=new SR();r.lang=lang==="es"?"es-US":"en-US";r.interimResults=false;
   $("teacherStatus").textContent=t().listening;
   $("teacherCard").classList.add("speaking");
   r.onresult=function(e){
@@ -799,7 +976,12 @@ $("quizNext").onclick=function(){
 $("quizRestart").onclick=function(){quizIdx=0;quizScore=0;quizAnswered=false;quizDone=false;renderQuiz()};
 
 window.addEventListener("resize",drawChart);
-if("speechSynthesis" in window)window.speechSynthesis.getVoices();
+if("speechSynthesis" in window){
+  refreshVoices();
+  if(typeof window.speechSynthesis.addEventListener==="function")window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+  else window.speechSynthesis.onvoiceschanged=refreshVoices;
+  setTimeout(refreshVoices,300);setTimeout(refreshVoices,1200);
+}
 applyLang();
 playDemo();
 </script>
