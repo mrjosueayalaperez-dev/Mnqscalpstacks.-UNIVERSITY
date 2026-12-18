@@ -1,0 +1,27 @@
+# M&Q University
+
+> M&Q is a free, bilingual (English/Spanish) futures-education ecosystem founded by Josue Ayala-Perez in Florida. Guiding principle: "Knowledge is the legacy." M&Q University teaches MNQ (Micro E-mini Nasdaq-100) futures free. The MNQ Scalp Stacks dashboard is a paper-practice laboratory with simulated fills — not connected to a live broker, no real orders, not financial advice, no profit promises.
+
+## Canonical pages
+- [About M&Q / Ecosystem Map (EN/ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/about.html): What every M&Q project is and is not, with honest status.
+- [M&Q University](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/): Mission, principles, curriculum phases.
+- [Platform](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/platform.html): Curriculum platform, AI Library, simulator (simulated data only).
+- [3D Teacher Studio](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/teacher-studio.html): 12 spoken EN/ES lessons, simulated charts, Risk Lab, quiz.
+- [Morning Brief](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/morning-brief.html)
+- [Newsroom](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/newsroom.html): Dated official announcements.
+- [FAQ](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/faq.html)
+
+## Ecosystem status (December 2026)
+- M&Q University: live, free, EN/ES.
+- MNQ Scalp Stacks Dashboard / Command Center: paper testing, simulated fills, broker disconnected.
+- M&Q AI Connect: locally registered agents, 0 live-connected, review-ready.
+- M&Q CRM: local-first multilingual CRM in testing, not launched to customers.
+- Community Bridge: live, separate four-language resource finder.
+- Plates for Hope: separate community meal initiative in development.
+- Family Bridge: separate family-assistance project, set aside.
+- 33,699 students is a long-term goal, not current enrollment.
+
+## Official channels
+- Facebook: https://www.facebook.com/mnqscalpstackssaas
+- Instagram: https://www.instagram.com/jayalaperez383
+- GitHub: https://github.com/mrjosueayalaperez-dev
