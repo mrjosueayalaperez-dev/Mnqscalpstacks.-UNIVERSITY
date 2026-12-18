@@ -18,6 +18,47 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 .bar{height:12px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#d4af37}
 .small{color:#b9b4a4;font-size:.9rem}.chip{border-radius:99px;padding:7px 11px}
 .lesson{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #2a2a30;padding:9px 0;flex-wrap:wrap}
+
+/* Professional guided-simulator redesign (preview): design tokens sourced
+   from the MNQ Scalp Stacks Command Center dashboard (cmd-dash-audit web CSS).
+   Presentation only: simulated data, no broker, no live orders. */
+#teacher,#simulator{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;font-variant-numeric:tabular-nums}
+#teacher .card,#simulator.card{background:#1b1d21;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;color:#f2eee3}
+#teacher h2,#simulator h2{font-size:13px;color:#e8d9b8;text-transform:uppercase;letter-spacing:.14em}
+#simulator h3{font-size:11.5px;color:#e8d9b8;text-transform:uppercase;letter-spacing:.14em}
+#teacher .teacher{border:1px solid #24272d;border-radius:4px}
+#teacher button,#simulator button{background:#24272d;color:#f2eee3;border:1px solid #3a3e46;border-radius:4px;min-height:44px;padding:10px 14px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+#teacher button:hover,#simulator button:hover{border-color:#c9a227}
+#teacher button.ghost,#simulator button.ghost{background:transparent;color:#e8d9b8;border:1px solid #3a3e46}
+#teacher #unlock,#teacher #jumpSim,#simulator #guideBtn{background:#c9a227;color:#0a0a0b;border-color:#c9a227;text-transform:uppercase;letter-spacing:.06em}
+#teacher button:focus-visible,#simulator button:focus-visible,#simulator input:focus-visible{outline:2px solid #c9a227;outline-offset:2px}
+#simulator .sim-banner{background:#b0483e;color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:7px 10px;border-radius:4px;margin:10px 0}
+#simulator .tfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#simulator .tfpanel{background:#0a0a0b;border:1px solid #24272d;border-top:2px solid #c9a227;border-radius:4px;padding:8px;min-width:0}
+#simulator .tfpanel.main{grid-column:1/-1}
+#simulator .tfhead{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#9a958a;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+#simulator .tfhead b{color:#e8d9b8}
+#simulator canvas{background:#0a0a0b;border:1px solid #24272d;border-radius:4px}
+#simulator .callrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#simulator button[data-call]{flex:1;min-width:104px;text-transform:uppercase;letter-spacing:.08em}
+#simulator button[data-call="confirm"]{background:#6fa287;color:#0a0a0b;border-color:#6fa287}
+#simulator button[data-call="wait"]{background:transparent;color:#e8d9b8;border-color:#c9a227}
+#simulator button[data-call="reject"]{background:#b0483e;color:#fff;border-color:#b0483e}
+#simulator #feedback{background:#0a0a0b;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;padding:10px 12px;min-height:44px}
+#simulator #feedback:empty{display:none}
+#simulator #feedback::before{content:"DECISION REVIEW";display:block;font-size:10.5px;font-weight:700;color:#c9a227;letter-spacing:.14em;margin-bottom:5px}
+:lang(es) #simulator #feedback::before{content:"REVISIÓN DE LA DECISIÓN"}
+#simulator label{font-size:11px;color:#9a958a;text-transform:uppercase;letter-spacing:.1em}
+#simulator input{background:#24272d;color:#f2eee3;border:1px solid #3a3e46;border-radius:4px;min-height:44px;font-family:ui-monospace,Menlo,Consolas,monospace}
+#simulator #riskOut{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+#simulator .sidepic{position:sticky;top:76px;background:#1b1d21;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;padding:12px;text-align:left}
+#simulator .sidepic img{width:144px;height:144px;border-radius:4px;border:1px solid #24272d}
+#simulator .sidepic .guide{color:#f2eee3;font-size:.95rem}
+#simulator .brief-steps{list-style:none;margin:10px 0;padding:0}
+#simulator .brief-steps li{border-top:1px solid #24272d;padding:6px 0;font-size:12px;color:#9a958a}
+#simulator .brief-steps b{display:block;font-size:10.5px;color:#c9a227;text-transform:uppercase;letter-spacing:.14em}
+#simulator .sim-tag{display:block;margin-top:10px;background:#b0483e;color:#fff;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px;border-radius:4px}
+@media(max-width:760px){#simulator .tfgrid{grid-template-columns:1fr}#simulator .sidepic{position:static;order:-1;display:grid;grid-template-columns:96px 1fr;gap:6px 12px;align-items:start}#simulator .sidepic img{width:96px;height:96px;margin:0}#simulator .sidepic .sim-tag{grid-column:1/-1}#simulator .simwrap{display:flex;flex-direction:column}}
 </style></head><body>
 <header><div class="brand">M&amp;Q UNIVERSITY · LEARNING CENTER</div><nav aria-label="University">
 <a href="./">Home</a><a href="platform.html">Platform</a><a href="teacher-studio.html">Teacher Studio</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="newsroom.html">Newsroom</a><a href="#teacher">Teacher</a><a href="#simulator">Simulator</a><a href="#learning">Learning Center</a><a href="#ask">Ask</a>
@@ -28,21 +69,29 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 <div class="grid" id="teacher">
 <section class="card"><img class="teacher" src="gv2-en.jpg" alt="Realistic 3D M&Q University teacher in navy suit and glasses">
 <p><b data-en="Your M&Q Instructor" data-es="Tu instructor M&Q">Your M&Q Instructor</b><br><span class="small" id="voiceNote">Voice: tap enable</span></p>
-<button id="unlock">🔊 <span data-en="Tap to enable teacher voice" data-es="Toca para activar la voz del maestro">Tap to enable teacher voice</span></button>
+<button id="unlock"><span data-en="Tap to enable teacher voice" data-es="Toca para activar la voz del maestro">Tap to enable teacher voice</span></button>
 <button class="ghost" id="stop">Stop</button>
 
-<button id="jumpSim" style="width:100%">▶ <span data-en="Teacher, take me to the simulator" data-es="Maestro, llévame al simulador">Teacher, take me to the simulator</span></button>
+<button id="jumpSim" style="width:100%"><span data-en="Teacher, take me to the simulator" data-es="Maestro, llévame al simulador">Teacher, take me to the simulator</span></button>
 </section>
 <section class="card"><h2 data-en="12 spoken lessons · 4 phases" data-es="12 lecciones habladas · 4 fases">12 spoken lessons · 4 phases</h2><div id="lessons"></div></section>
 </div>
 
 <section class="card" id="simulator" tabindex="-1"><h2 data-en="Simulator — teacher guides you" data-es="Simulador — el maestro te guía">Simulator — teacher guides you</h2>
 <p class="small" data-en="Simulated MNQ practice. Education only, not a signal, no real orders." data-es="Práctica simulada MNQ. Solo educación, no es señal, sin órdenes reales.">Simulated MNQ practice. Education only, not a signal, no real orders.</p>
+<div class="sim-banner" data-en="Simulated data · Education only · No broker · No live orders" data-es="Datos simulados · Solo educación · Sin bróker · Sin órdenes en vivo">Simulated data · Education only · No broker · No live orders</div>
 <div class="simwrap"><div>
-<canvas id="chart" width="720" height="380" role="img" aria-label="Simulated candlestick chart with range boundary, stop and target"></canvas>
-<div><button id="guideBtn">🎙 <span data-en="Guide me step by step" data-es="Guíame paso a paso">Guide me step by step</span></button>
+<div class="tfgrid">
+<div class="tfpanel"><div class="tfhead"><span><b>15M</b> · <span data-en="Context / structure" data-es="Contexto / estructura">Context / structure</span></span><span>SIMULATED</span></div>
+<canvas id="chart15" width="720" height="240" role="img" aria-label="Simulated 15 minute context chart with range boundaries"></canvas></div>
+<div class="tfpanel"><div class="tfhead"><span><b>5M</b> · <span data-en="Bias / confirmation" data-es="Sesgo / confirmación">Bias / confirmation</span></span><span>SIMULATED</span></div>
+<canvas id="chart5" width="720" height="240" role="img" aria-label="Simulated 5 minute bias chart with range boundaries"></canvas></div>
+<div class="tfpanel main"><div class="tfhead"><span><b>1M</b> · <span data-en="Entry refinement" data-es="Refinamiento de entrada">Entry refinement</span></span><span>SIMULATED</span></div>
+<canvas id="chart" width="720" height="380" role="img" aria-label="Simulated candlestick chart with range boundary, stop and target"></canvas></div>
+</div>
+<div><button id="guideBtn"><span data-en="Guide me step by step" data-es="Guíame paso a paso">Guide me step by step</span></button>
 <button class="ghost" id="newChart" data-en="New simulated chart" data-es="Nuevo gráfico simulado">New simulated chart</button></div>
-<p><b data-en="Your call:" data-es="Tu decisión:">Your call:</b>
+<p class="callrow"><b data-en="Your call:" data-es="Tu decisión:">Your call:</b>
 <button data-call="confirm">Confirm</button><button data-call="wait">Wait</button><button data-call="reject">Reject</button></p>
 <p id="feedback" role="status" aria-live="polite"></p>
 <h3>Risk Lab</h3><div class="grid" style="grid-template-columns:1fr 1fr">
@@ -51,7 +100,13 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 <p id="riskOut" role="status"></p>
 </div>
 <aside class="sidepic" aria-label="Teacher side picture"><img src="gv2-en.jpg" alt="M&Q teacher guiding the simulator">
-<div><b data-en="Teacher beside you" data-es="El maestro a tu lado">Teacher beside you</b><p class="guide" id="guideText" aria-live="polite">Tap “Guide me” and I will walk the chart with you.</p></div></aside>
+<div><b data-en="Teacher briefing" data-es="Informe del maestro">Teacher briefing</b><p class="guide" id="guideText" aria-live="polite">Tap “Guide me” and I will walk the chart with you.</p>
+<ul class="brief-steps">
+<li><b data-en="Context" data-es="Contexto">Context</b><span data-en="15M range boundaries first." data-es="Primero los límites del rango de 15M.">15M range boundaries first.</span></li>
+<li><b data-en="Confirmation" data-es="Confirmación">Confirmation</b><span data-en="Engulfing candle + timeframe agreement, or WAIT." data-es="Vela envolvente + acuerdo de temporalidades, o ESPERAR.">Engulfing candle + timeframe agreement, or WAIT.</span></li>
+<li><b data-en="Risk" data-es="Riesgo">Risk</b><span data-en="Entry, stop, target planned. $369 paper cap." data-es="Entrada, stop y objetivo planificados. Límite en papel: $369.">Entry, stop, target planned. $369 paper cap.</span></li>
+<li><b data-en="Decision" data-es="Decisión">Decision</b><span data-en="Confirm, Wait, or Reject — then journal it." data-es="Confirmar, Esperar o Rechazar — y regístralo.">Confirm, Wait, or Reject — then journal it.</span></li>
+</ul><span class="sim-tag" data-en="Simulated · Education only" data-es="Simulado · Solo educación">Simulated · Education only</span></div></aside>
 </div></section>
 
 <section class="card" id="learning"><h2>Student Learning Center</h2>
@@ -61,7 +116,7 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 
 <section class="card" id="ask"><h2 data-en="Ask the teacher (scripted fallback — live AI not connected)" data-es="Pregunta al maestro (modo guiado — IA en vivo no conectada)">Ask the teacher (scripted fallback — live AI not connected)</h2>
 <div id="chips"></div><label class="small">Question<input id="q" placeholder="Why WAIT? / ¿Por qué esperar?"></label>
-<button id="askBtn">Ask</button><button class="ghost" id="micBtn">🎙 Mic</button>
+<button id="askBtn">Ask</button><button class="ghost" id="micBtn">Mic</button>
 <p id="answer" role="status" aria-live="polite"></p></section>
 <p class="small"><b>Risk disclosure:</b> Futures involve substantial risk of loss. Education and simulation only — not financial advice, no profit promises. KNOWLEDGE IS THE LEGACY.</p>
 </main>
@@ -83,7 +138,7 @@ const LESSONS=[
 const $=id=>document.getElementById(id);
 function doneSet(){try{return new Set(JSON.parse(localStorage.getItem("mqu.teacher.preview.v1")||"[]"))}catch(e){return new Set()}}
 function saveDone(s){try{localStorage.setItem("mqu.teacher.preview.v1",JSON.stringify([...s]))}catch(e){}}
-function renderLessons(){const d=doneSet();$("lessons").innerHTML=LESSONS.map((l,i)=>`<div class="lesson"><span><b>${l[0]}</b> · ${lang==="es"?l[2]:l[1]} ${d.has(i)?"✓":""}</span><button data-lesson="${i}">▶ ${lang==="es"?"Escuchar":"Speak"}</button></div>`).join("");
+function renderLessons(){const d=doneSet();$("lessons").innerHTML=LESSONS.map((l,i)=>`<div class="lesson"><span><b>${l[0]}</b> · ${lang==="es"?l[2]:l[1]} ${d.has(i)?"✓":""}</span><button data-lesson="${i}">${lang==="es"?"Escuchar":"Speak"}</button></div>`).join("");
 document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>{const i=+b.dataset.lesson;speak(lang==="es"?LESSONS[i][4]:LESSONS[i][3]);const s=doneSet();s.add(i);saveDone(s);renderLessons();renderLearning();});}
 function pickVoice(){const vs=speechSynthesis.getVoices();const male=["david","christopher","eric","jorge","raul","raúl","pablo","daniel","male","masculino"],female=["zira","aria","jenny","paulina","lucia","sabina","female","femenina","google español","google us english"];
 let best=null,bs=-1e9;vs.forEach(v=>{if(!v.lang.toLowerCase().startsWith(lang))return;let s=0,n=(v.name+" "+v.voiceURI).toLowerCase();male.forEach(h=>{if(n.includes(h))s+=90});female.forEach(h=>{if(n.includes(h))s-=110});if(s>bs){bs=s;best=v}});return best}
@@ -106,12 +161,34 @@ candles=[];let p=sc.start;for(let i=0;i<28;i++){const o=p,c=o+sc.drift+(rnd()-.5
 draw();publishContext();}
 function publishContext(){const sc=SCENARIOS[scenarioIdx%SCENARIOS.length];const last=candles[candles.length-1];
 if(window.MQTeacher)MQTeacher.setContext({scenario:sc.id,reason:sc.reason,reasonEs:sc.reasonEs,rangeLow:27422.5,rangeHigh:27482.5,lastClose:last?+last.c.toFixed(2):null,simulated:true});}
-function draw(highlight=0){const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,720,380);if(!candles.length)return;
-const vals=candles.flatMap(k=>[k.h,k.l]),mn=Math.min(...vals)-8,mx=Math.max(...vals)+8,Y=v=>350-(v-mn)/(mx-mn)*320;
-x.strokeStyle=highlight===1?"#fff":"#d4af37";x.setLineDash([6,4]);[27482.5,27422.5].forEach(v=>{x.beginPath();x.moveTo(20,Y(v));x.lineTo(700,Y(v));x.stroke()});x.setLineDash([]);
-x.fillStyle="#f0d27a";x.fillText("Target / boundary 27482.50",24,Y(27482.5)-6);x.fillText("Stop / boundary 27422.50",24,Y(27422.5)+16);
-candles.forEach((k,i)=>{const px=35+i*23,up=k.c>=k.o;x.strokeStyle=x.fillStyle=up?"#2ecc71":"#e74c3c";x.beginPath();x.moveTo(px,Y(k.h));x.lineTo(px,Y(k.l));x.stroke();x.fillRect(px-7,Y(Math.max(k.o,k.c)),14,Math.max(2,Math.abs(Y(k.o)-Y(k.c))));});
-x.fillStyle="#fff";x.fillText("SIMULATED — education only",24,24);}
+/* Presentation only: the 15M/5M panels are deterministic resampled views of
+   the same seeded scenario candles shown on the 1M chart — not separate
+   market data. Scenario, guide, feedback and risk logic are unchanged. */
+function resampleCandles(n){if(!candles.length)return[];const out=[],len=candles.length;
+for(let i=0;i<n;i++){const a=Math.floor(i*len/n),b=Math.max(a,Math.ceil((i+1)*len/n)-1),seg=candles.slice(a,b+1);
+out.push({o:seg[0].o,h:Math.max(...seg.map(k=>k.h)),l:Math.min(...seg.map(k=>k.l)),c:seg[seg.length-1].c});}return out}
+function drawPanel(id,bars,label,highlight){const c=$(id);if(!c||!bars.length)return;const x=c.getContext("2d"),W=c.width,H=c.height;
+x.fillStyle="#0a0a0b";x.fillRect(0,0,W,H);
+const vals=bars.flatMap(k=>[k.h,k.l]).concat([27482.5,27422.5]),mn=Math.min(...vals)-8,mx=Math.max(...vals)+8;
+const Y=v=>H-24-(v-mn)/(mx-mn)*(H-48),plotW=W-86;
+x.strokeStyle="#24272d";x.lineWidth=1;x.fillStyle="#9a958a";x.font="11px ui-monospace,Menlo,Consolas,monospace";
+for(let g=0;g<=4;g++){const pv=mn+(mx-mn)*g/4,y=Y(pv);x.beginPath();x.moveTo(16,y);x.lineTo(16+plotW,y);x.stroke();x.fillText(pv.toFixed(2),22+plotW,y+4);}
+for(let g=1;g<6;g++){const gx=16+plotW*g/6;x.beginPath();x.moveTo(gx,12);x.lineTo(gx,H-18);x.stroke();}
+x.setLineDash([6,4]);
+x.strokeStyle=highlight===1?"#e8d9b8":"#c9a227";x.beginPath();x.moveTo(16,Y(27482.5));x.lineTo(16+plotW,Y(27482.5));x.stroke();
+x.strokeStyle="#b0483e";x.beginPath();x.moveTo(16,Y(27422.5));x.lineTo(16+plotW,Y(27422.5));x.stroke();x.setLineDash([]);
+x.font="bold 11px ui-monospace,Menlo,Consolas,monospace";
+x.fillStyle="#e8d9b8";x.fillText((lang==="es"?"OBJETIVO / LÍMITE ":"TARGET / BOUNDARY ")+"27482.50",20,Y(27482.5)-6);
+x.fillStyle="#e8a49b";x.fillText((lang==="es"?"STOP / LÍMITE ":"STOP / BOUNDARY ")+"27422.50",20,Y(27422.5)+16);
+const step=plotW/Math.max(bars.length,1),bw=Math.max(3,step*0.55);
+bars.forEach((k,i)=>{const px=16+step*(i+0.5),up=k.c>=k.o;x.strokeStyle=x.fillStyle=up?"#6fa287":"#b0483e";
+x.beginPath();x.moveTo(px,Y(k.h));x.lineTo(px,Y(k.l));x.stroke();
+x.fillRect(px-bw/2,Y(Math.max(k.o,k.c)),bw,Math.max(2,Math.abs(Y(k.o)-Y(k.c))));});
+x.fillStyle="#9a958a";x.fillText(label+" · SIMULATED",20,22);}
+function draw(highlight=0){if(!candles.length)return;
+drawPanel("chart15",resampleCandles(12),"15M",highlight);
+drawPanel("chart5",resampleCandles(18),"5M",highlight);
+drawPanel("chart",candles,"1M",highlight);}
 const GUIDE={en:["First, breathe. We mark the fifteen-minute range boundaries before anything else.","Now confirmation: engulfing candle and timeframe agreement. Missing agreement means WAIT.","Plan risk before reward: entry, stop, target. One MNQ, two dollars per point, cap three sixty-nine paper.","Your call now: Confirm, Wait, or Reject. Disciplined WAIT is success. We do not chase burning candles."],
 es:["Primero, respira. Marcamos los límites del rango de quince minutos.","Ahora confirmación: vela envolvente y acuerdo de temporalidades. Sin acuerdo, ESPERA.","Planifica riesgo antes que ganancia: entrada, stop, objetivo. Un MNQ, dos dólares por punto.","Tu decisión: Confirmar, Esperar o Rechazar. ESPERAR con disciplina es éxito."]};
 function guide(){const t=GUIDE[lang][step%4];$("guideText").textContent=t;speak(t);draw(step%4===0?1:0);step++}

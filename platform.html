@@ -60,49 +60,88 @@ a{color:var(--amber)}
 /* ===== Trading Simulator styles — every rule scoped under #mqSim so the standalone
    simulator's global selectors (header, button, table, .card, .row…) cannot restyle
    the platform around it. Values are the standalone simulator's own. ===== */
-#mqSim{--panel:#1e1e42;--panel2:#1a1a1a;--grey:#9a9486;--green:#3fb97f;--red:#e4572e;--cyan:#57c7d4;background:#0D0D0D;color:#EDE6D6;font-family:Verdana,Geneva,sans-serif;font-size:14px;line-height:1.45;border-radius:10px;padding:8px 6px 4px}
+/* Professional simulator redesign (preview): design tokens sourced from the
+   MNQ Scalp Stacks Command Center dashboard (cmd-dash-audit web CSS) so the
+   University simulator matches the Command Center family. Presentation only:
+   simulated data, no broker, no live orders. */
+#mqSim{--black:#0a0a0b;--graphite:#1b1d21;--graphite-2:#24272d;--gold:#c9a227;--gold-soft:#e8d9b8;--ivory:#f2eee3;--muted:#9a958a;--danger:#b0483e;--success:#6fa287;--panel:#1b1d21;--panel2:#24272d;--grey:#9a958a;--green:#6fa287;--red:#b0483e;--cyan:#e8d9b8;background:#0a0a0b;color:#f2eee3;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;font-size:14px;line-height:1.45;border:1px solid #24272d;border-radius:4px;padding:0 0 4px;font-variant-numeric:tabular-nums}
 #mqSim *{box-sizing:border-box;margin:0;padding:0}
-#mqSim header{display:block;margin:0;padding:14px 16px 8px;text-align:center}
-#mqSim header h1{font-size:21px;color:#C9A227;letter-spacing:1px;margin:0}
-#mqSim header .sub{color:#C8C2B0;font-size:12px;margin-top:2px}
-#mqSim .sim-banner{background:#3a1420;border:1px solid var(--red);color:#ffb59d;text-align:center;font-weight:bold;padding:7px 10px;margin:10px 12px;border-radius:8px;font-size:13px}
-#mqSim .wrap{max-width:1280px;margin:0 auto;padding:0 12px 30px}
-#mqSim .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
-#mqSim select,#mqSim button,#mqSim input[type=number],#mqSim input[type=text]{background:var(--panel2);color:#EDE6D6;border:1px solid var(--grey);border-radius:6px;padding:7px 9px;font-size:14px;font-family:inherit}
-#mqSim button{cursor:pointer;font-weight:bold}
-#mqSim button:hover{border-color:#C9A227}
-#mqSim button.primary{background:#C9A227;color:#0D0D0D;border-color:#C9A227}
-#mqSim button.buy{background:var(--green);color:#0d241a;border-color:var(--green)}
-#mqSim button.sell{background:var(--red);color:#2b0f06;border-color:var(--red)}
-#mqSim .charts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:900px){#mqSim .charts{grid-template-columns:1fr}}
-#mqSim .chart-card{background:var(--panel);border:1px solid #2a2a2a;border-radius:10px;padding:8px;margin:0}
-#mqSim .chart-card h3{font-size:13px;color:#C8C2B0;display:flex;justify-content:space-between;margin:0}
-#mqSim .chart-card h3 .px{color:#C9A227}
-#mqSim canvas{width:100%;height:250px;display:block;background:#101028;border-radius:6px}
+#mqSim header{display:block;margin:0;padding:12px 16px 10px;text-align:left;background:#1b1d21;border-bottom:2px solid #c9a227}
+#mqSim header h1{font-size:15px;color:#f2eee3;letter-spacing:.14em;margin:0;text-transform:uppercase}
+#mqSim header .sub{color:#9a958a;font-size:12px;margin-top:3px}
+#mqSim .sim-banner{position:sticky;top:0;z-index:6;background:#b0483e;color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;margin:0;border-radius:0;font-size:12px}
+#mqSim .wrap{max-width:1280px;margin:0 auto;padding:0 12px 24px}
+#mqSim .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start;margin:0 -12px 10px;padding:10px 12px;background:#1b1d21;border-bottom:1px solid #24272d}
+#mqSim .controls label,#mqSim label{font-size:11px;color:#9a958a;text-transform:uppercase;letter-spacing:.1em}
+#mqSim select,#mqSim button,#mqSim input[type=number],#mqSim input[type=text]{background:#24272d;color:#f2eee3;border:1px solid #3a3e46;border-radius:4px;padding:8px 10px;font-size:14px;font-family:inherit;min-height:44px;font-variant-numeric:tabular-nums}
+#mqSim button{cursor:pointer;font-weight:700;letter-spacing:.04em}
+#mqSim button:hover{border-color:#c9a227}
+#mqSim button:focus-visible,#mqSim select:focus-visible,#mqSim input:focus-visible{outline:2px solid #c9a227;outline-offset:2px}
+#mqSim button:disabled{opacity:.45;cursor:not-allowed}
+#mqSim button.primary{background:#c9a227;color:#0a0a0b;border-color:#c9a227}
+#mqSim button.buy{background:#6fa287;color:#0a0a0b;border-color:#6fa287;flex:1;min-width:120px;text-transform:uppercase;letter-spacing:.08em}
+#mqSim button.sell{background:#b0483e;color:#fff;border-color:#b0483e;flex:1;min-width:120px;text-transform:uppercase;letter-spacing:.08em}
+#mqSim #btnClose{flex:1;min-width:120px}
+#mqSim #clock{font-family:ui-monospace,Menlo,Consolas,monospace;color:#c9a227;font-size:17px;font-weight:700}
+#mqSim .terminal-grid{display:grid;grid-template-columns:minmax(0,1fr) 228px;gap:10px;align-items:start}
+#mqSim .charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+#mqSim .charts .chart-card:last-child{grid-column:1/-1}
+#mqSim .chart-card{background:#1b1d21;border:1px solid #24272d;border-top:2px solid #c9a227;border-radius:4px;padding:8px;margin:0;min-width:0}
+#mqSim .chart-card h3{font-size:11px;color:#9a958a;display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.1em}
+#mqSim .chart-card h3 .px{color:#e8d9b8;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:0}
+#mqSim canvas{width:100%;height:250px;display:block;background:#0a0a0b;border:1px solid #24272d;border-radius:4px}
 #mqSim canvas.rsi{height:90px}
+#mqSim .teacher-rail{position:sticky;top:44px;background:#1b1d21;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;padding:12px}
+#mqSim .teacher-rail img{width:144px;height:144px;max-width:100%;border-radius:4px;object-fit:cover;object-position:top center;display:block;margin:0 auto 10px;border:1px solid #24272d}
+#mqSim .teacher-rail h2{font-size:11px;color:#e8d9b8;text-transform:uppercase;letter-spacing:.14em;margin:0 0 8px}
+#mqSim .brief-step{border-top:1px solid #24272d;padding:7px 0;font-size:12.5px;color:#f2eee3}
+#mqSim .brief-step b{display:block;font-size:10.5px;color:#c9a227;text-transform:uppercase;letter-spacing:.14em;margin-bottom:2px}
+#mqSim .teacher-rail .sim-tag{display:block;margin-top:10px;background:#b0483e;color:#fff;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px;border-radius:4px}
 #mqSim .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-@media(max-width:900px){#mqSim .grid2{grid-template-columns:1fr}}
-#mqSim .card{background:var(--panel);border:1px solid #2a2a2a;border-radius:10px;padding:12px;margin:0}
-#mqSim .card h2{font-size:15px;color:#C9A227;margin:0 0 8px}
+#mqSim .card{background:#1b1d21;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;padding:12px;margin:0;min-width:0}
+#mqSim .card h2{font-size:11.5px;color:#e8d9b8;margin:0 0 10px;text-transform:uppercase;letter-spacing:.14em}
 #mqSim .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
 #mqSim .row>*{flex:none;min-width:0}
-#mqSim label{font-size:13px;color:#C8C2B0}
-#mqSim input[type=number]{width:90px}
-#mqSim .big{font-size:17px;font-weight:bold;color:#EDE6D6}
-#mqSim .warn{color:#ffb59d;font-weight:bold}
-#mqSim .ok{color:var(--green);font-weight:bold}
-#mqSim .muted{color:var(--grey);font-size:12px}
-#mqSim .gate{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px}
-#mqSim .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-#mqSim .pill.on{background:var(--green);color:#0d241a}
-#mqSim .pill.off{background:#2a2a2a;color:#C8C2B0}
-#mqSim .pill.warnp{background:var(--red);color:#fff}
-#mqSim table{width:100%;border-collapse:collapse;font-size:12.5px}
-#mqSim th,#mqSim td{border-bottom:1px solid #2a2a2a;padding:5px 6px;text-align:left;vertical-align:top}
-#mqSim th{color:#C8C2B0}
-#mqSim footer{max-width:1280px;margin:0 auto;padding:0 12px 26px;color:var(--grey);font-size:12px;text-align:center}
-#mqSim .pos-card{border:1px dashed #C9A227;border-radius:8px;padding:8px;margin-top:8px}
+#mqSim input[type=number]{width:96px;font-family:ui-monospace,Menlo,Consolas,monospace}
+#mqSim .big{font-size:16px;font-weight:700;color:#f2eee3;font-family:ui-monospace,Menlo,Consolas,monospace}
+#mqSim .warn{color:#e8a49b;font-weight:700}
+#mqSim .ok{color:#6fa287;font-weight:700}
+#mqSim .muted{color:#9a958a;font-size:12px}
+#mqSim .gate{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13.5px;min-height:32px}
+#mqSim .pill{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
+#mqSim .pill.on{background:#6fa287;color:#0a0a0b}
+#mqSim .pill.off{background:#24272d;color:#9a958a}
+#mqSim .pill.warnp{background:#b0483e;color:#fff}
+#mqSim table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+#mqSim th,#mqSim td{border-bottom:1px solid #24272d;padding:6px;text-align:left;vertical-align:top}
+#mqSim th{color:#9a958a;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em}
+#mqSim footer{max-width:1280px;margin:0 auto;padding:0 12px 20px;color:#9a958a;font-size:12px;text-align:left}
+#mqSim .pos-card{border:1px solid #c9a227;border-radius:4px;padding:8px;margin-top:8px}
+#mqSim #posOut{border-top:1px solid #24272d;padding-top:8px;margin-top:8px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){#mqSim .grid2{grid-template-columns:1fr}}
+@media(max-width:760px){#mqSim .terminal-grid{grid-template-columns:1fr}#mqSim .charts{grid-template-columns:1fr}#mqSim .teacher-rail{position:static;display:grid;grid-template-columns:96px 1fr;gap:6px 12px;align-items:start}#mqSim .teacher-rail img{width:96px;height:96px;margin:0;grid-row:span 6}#mqSim .teacher-rail .sim-tag{grid-column:1/-1}}
+@media(max-width:430px){#mqSim .controls select{flex:1 1 100%}#mqSim button.buy,#mqSim button.sell,#mqSim #btnClose{flex:1 1 100%}}
+/* Practice ticket + simulator card + three-chart teacher demo: same Command
+   Center tokens, scoped so the rest of the platform is untouched. */
+#practiceCard,#simCard{background:#1b1d21;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;font-variant-numeric:tabular-nums}
+#practiceCard h2,#simCard>h2{font-size:13px;color:#e8d9b8;text-transform:uppercase;letter-spacing:.14em}
+#practiceCard label{font-size:11px!important;color:#9a958a;text-transform:uppercase;letter-spacing:.1em}
+#practiceCard select,#practiceCard input{background:#24272d;color:#f2eee3;border:1px solid #3a3e46;border-radius:4px;min-height:44px;font-family:ui-monospace,Menlo,Consolas,monospace}
+#practiceCard .bigbtn,#simCard .bigbtn{border-radius:4px;min-height:48px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+#practiceCard .bigbtn.amber{background:#c9a227;color:#0a0a0b}
+#simCard .bigbtn.alt{background:#24272d;color:#e8d9b8;border:1px solid #3a3e46}
+#simFeedback,#simActive{font-variant-numeric:tabular-nums}
+#tcDemo{background:#0a0a0b;border:1px solid #24272d;border-radius:4px;padding:12px;font-variant-numeric:tabular-nums}
+#tcDemo .chipbtn{border-radius:4px;background:#24272d;color:#f2eee3;border:1px solid #3a3e46;min-height:44px}
+#tcDemo .example{background:#1b1d21;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px;color:#f2eee3}
+#tcDemo .example::before{content:"TEACHER BRIEFING";display:block;font-size:10.5px;font-weight:700;color:#c9a227;letter-spacing:.14em;margin-bottom:5px}
+:lang(es) #tcDemo .example::before{content:"INFORME DEL MAESTRO"}
+/* Teacher explanation panel: structured briefing, no bobbing animation. */
+#speech{background:#1b1d21;color:#f2eee3;border:1px solid #24272d;border-left:4px solid #c9a227;border-radius:4px}
+#speech::before{content:"TEACHER BRIEFING · CONTEXT / CONFIRMATION / RISK / DECISION";display:block;font-size:10.5px;font-weight:700;color:#c9a227;letter-spacing:.14em;margin-bottom:7px}
+:lang(es) #speech::before{content:"INFORME DEL MAESTRO · CONTEXTO / CONFIRMACIÓN / RIESGO / DECISIÓN"}
+#avatarBox.speaking #profAvatar{animation:none}
+#profAvatar{border-radius:4px!important;border:1px solid #24272d}
 </style>
 </head>
 <body>
@@ -196,7 +235,7 @@ a{color:var(--amber)}
   </div>
 
   <div class="card" id="practiceCard">
-    <h2>🎯 <span data-i="pracTitle">Practice — simulated trades with your instructor</span></h2>
+    <h2><span data-i="pracTitle">Practice — simulated trades with your instructor</span></h2>
     <p class="small" data-i="pracIntro">Build a practice trade on paper first: instrument, strategy, direction, entry, stop, target. MNQ Professor checks your math and your rules — then the simulated price walks, candle by candle. Prices here are SYNTHETIC practice data, generated on this page. Nothing is a real quote, and no real order can ever be placed.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
       <label style="font-size:14px"><span data-i="fInstrument">Instrument</span>
@@ -217,14 +256,14 @@ a{color:var(--amber)}
         <input type="number" id="pfBudget" value="100" min="0" step="1" style="width:100%;padding:10px;font-size:15px;margin:4px 0"></label>
     </div>
     <div id="pfChecks" style="margin-top:6px"></div>
-    <button class="bigbtn amber" id="pfCreate">✎ <span data-i="createTrade">Create the practice trade</span></button>
+    <button class="bigbtn amber" id="pfCreate"><span data-i="createTrade">Create the practice trade</span></button>
     <div id="simMsg"></div>
     <div id="simActive"></div>
     <div id="simFeedback"></div>
   </div>
 
   <div class="card" id="simCard">
-    <h2>🖥️ <span id="simTitleTxt">Trading Simulator — the full simulator, right here</span></h2>
+    <h2><span id="simTitleTxt">Trading Simulator — the full simulator, right here</span></h2>
     <p class="small" id="simIntroTxt">This is the complete M&amp;Q University Trading Simulator, built into this page — three synchronized charts (15m / 5m / 1m) plus RSI 14, replay controls, bracket orders with the risk calculator, the Six Gates self-check, the Strategy B panel, and the student journal with WAIT logging. Simulated data only — no real quotes, no real money, no live orders. Learn in the lessons above, then practice here without leaving the classroom.</p>
     <div id="mqSim">
 <header>
@@ -244,20 +283,31 @@ a{color:var(--amber)}
     </select>
     <label data-i18n="scenario" for="scenario">Scenario</label>
     <select id="scenario"></select>
-    <button id="btnPlay" class="primary">▶ <span data-i18n="play">Play</span></button>
-    <button id="btnStep">⏭ <span data-i18n="step">Step</span></button>
-    <button id="btnBack">⏮ <span data-i18n="back">Back</span></button>
-    <button id="btnReset">↺ <span data-i18n="reset">Reset</span></button>
+    <button id="btnPlay" class="primary"><span data-i18n="play">Play</span></button>
+    <button id="btnStep"><span data-i18n="step">Step</span></button>
+    <button id="btnBack"><span data-i18n="back">Back</span></button>
+    <button id="btnReset"><span data-i18n="reset">Reset</span></button>
     <label data-i18n="speed" for="speed">Speed</label>
     <select id="speed"><option value="900">1x</option><option value="450">2x</option><option value="200">4x</option></select>
     <span class="big" id="clock">09:30</span>
     <span class="muted" id="candleCount"></span>
   </div>
 
+  <div class="terminal-grid">
   <div class="charts">
     <div class="chart-card"><h3><span>15M · <span data-i18n="confirmation">CONFIRMATION / CONTEXT</span></span><span class="px" id="px15"></span></h3><canvas id="cv15" width="640" height="250"></canvas><h3 style="margin-top:6px"><span>RSI 14 · 15M</span><span class="px" id="rsiVal15"></span></h3><canvas id="cvRsi15" class="rsi" width="640" height="90"></canvas></div>
     <div class="chart-card"><h3><span>5M · <span data-i18n="bias">DIRECTIONAL BIAS</span></span><span class="px" id="px5"></span></h3><canvas id="cv5" width="640" height="250"></canvas><h3 style="margin-top:6px"><span>RSI 14 · 5M</span><span class="px" id="rsiVal5"></span></h3><canvas id="cvRsi5" class="rsi" width="640" height="90"></canvas></div>
     <div class="chart-card"><h3><span>1M · <span data-i18n="entry">ENTRY REFINEMENT</span></span><span class="px" id="px1"></span></h3><canvas id="cv1" width="640" height="250"></canvas><h3 style="margin-top:6px"><span>RSI 14 · 1M</span><span class="px" id="rsiVal1"></span></h3><canvas id="cvRsi1" class="rsi" width="640" height="90"></canvas></div>
+    </div>
+  <aside class="teacher-rail" aria-label="Teacher briefing">
+    <img src="gv2-en.jpg" alt="M&Q teacher briefing beside the simulated charts">
+    <h2 data-i18n="briefTitle">Teacher briefing</h2>
+    <div class="brief-step"><b data-i18n="briefContextL">Context</b><span data-i18n="briefContext">15M sets direction and structure. Mark the range boundaries first.</span></div>
+    <div class="brief-step"><b data-i18n="briefConfirmL">Confirmation</b><span data-i18n="briefConfirm">5M confirms the setup; 1M refines the entry. Missing agreement means WAIT.</span></div>
+    <div class="brief-step"><b data-i18n="briefRiskL">Risk</b><span data-i18n="briefRisk">Plan entry, stop, target and size before entry. Never widen the stop.</span></div>
+    <div class="brief-step"><b data-i18n="briefDecisionL">Decision</b><span data-i18n="briefDecision">Confirm, wait, or reject — then journal the decision, including every WAIT.</span></div>
+    <span class="sim-tag" data-i18n="briefSim">Simulated · Education only</span>
+  </aside>
   </div>
 
   <div class="grid2">
@@ -272,8 +322,8 @@ a{color:var(--amber)}
       <div class="row"><span data-i18n="perContract">Per-contract risk if stopped:</span> <span class="big" id="perContract">—</span></div>
       <div class="row"><span data-i18n="contracts">Contracts:</span> <span class="big" id="qtyOut">—</span> <span id="waitOut" class="warn"></span></div>
       <div class="row">
-        <button class="buy" id="btnBuy">▲ <span data-i18n="buy">BUY (sim)</span></button>
-        <button class="sell" id="btnSell">▼ <span data-i18n="sell">SELL (sim)</span></button>
+        <button class="buy" id="btnBuy"><span data-i18n="buy">BUY (sim)</span></button>
+        <button class="sell" id="btnSell"><span data-i18n="sell">SELL (sim)</span></button>
         <button id="btnClose"><span data-i18n="close">Close position</span></button>
       </div>
       <div id="posOut" class="muted" data-i18n="nopos">No open position.</div>
@@ -341,7 +391,7 @@ a{color:var(--amber)}
       <div class="cell"><div class="n" id="dAdh">—</div><span data-i="dashAdherence">rule-following</span></div>
     </div>
     <p class="small" data-i="sessNote">Your progress, practice trades, and journal are saved in this browser, on this device only — nothing is sent to any server, and there are no accounts; clearing the browser's site data erases them. Progress on another device would need an account system, which the University has not approved.</p>
-    <a class="bigbtn amber" style="text-align:center;text-decoration:none" href="#simCard">🎯 <span data-i="simLink">Practice in the M&amp;Q University Trading Simulator (free)</span></a>
+    <a class="bigbtn amber" style="text-align:center;text-decoration:none" href="#simCard"><span data-i="simLink">Practice in the M&amp;Q University Trading Simulator (free)</span></a>
   </div>
 
   <div class="card">
@@ -519,8 +569,8 @@ function tcGen(seed,start,segs){ const rnd=tcRand(seed); const out=[]; let p=sta
   segs.forEach(function(sg){ for(let i=0;i<sg[0];i++){ const o=p; const c=Math.round((o+sg[1]+(rnd()-0.5)*2*sg[2])*4)/4; const h=Math.round((Math.max(o,c)+rnd()*sg[2]*0.7)*4)/4; const l=Math.round((Math.min(o,c)-rnd()*sg[2]*0.7)*4)/4; const v=Math.round(700+(h-l)*260+((out.length*37)%5)*60); out.push({o:o,h:h,l:l,c:c,v:v}); p=c; } });
   return out; }
 function tcAgg(cs,f){ const out=[]; for(let i=0;i<cs.length;i+=f){ const g=cs.slice(i,i+f); let h=-1e18,l=1e18,vv=0; g.forEach(function(x){ h=Math.max(h,x.h); l=Math.min(l,x.l); vv+=(x.v||0); }); out.push({o:g[0].o,h:h,l:l,c:g[g.length-1].c,v:vv}); } return out; }
-const TCD={en:{sim:"EDUCATIONAL SIMULATION — SYNTHETIC CANDLES · THE SAME MNQ SESSION ON ALL THREE CHARTS · NOT LIVE DATA",play:"▶ Play",pause:"⏸ Pause",replay:"↺ Replay",back:"◀ Step back",next:"Step ▶",step:"Step",of:"of",entry:"ENTRY (sim)",wait:"WAIT",ceil:"CEILING",floor:"FLOOR",expand:"Expand",close:"✕ Close",closeL:"Close",evTitle:"Evidence check — do the lines support ONE directional idea?",supUp:"supports UP",supDown:"supports DOWN",mixed:"MIXED",agreeUp:"AGREE — on all three timeframes the lines support the same UP idea. Agreement is evidence, not an entry: the planned location, retest, confirmation candle and risk check are still required.",agreeDown:"AGREE — on all three timeframes the lines support the same DOWN idea. Agreement is evidence, not an entry: the planned location, retest, confirmation candle and risk check are still required.",disagree:"DISAGREE → WAIT. The lines do not support one idea right now. That is an answer, not a problem to argue with.",vwapNote:"How to read the lines — VWAP (red) is session-based and identical on all three charts: from the first minute of this session, VWAP = Σ(typical price × volume) ÷ Σ(volume), with typical price = (high + low + close) ÷ 3, calculated on the 1-minute data. Each 5m and 15m candle plots that same VWAP at its close — one line, one definition, three zoom levels. EMA21 (white) is each timeframe's own 21-candle moving average of closes. RSI14 sits in the panel below each price chart, with the 30 / 50 / 70 levels labeled. All three indicators are calculated from the synthetic candles shown, warmed up on earlier synthetic history so the EMA21 and RSI14 values are valid from the first displayed candle.",roles:{"15":"15M · DIRECTION & STRUCTURE","5":"5M · SETUP CONFIRMATION","1":"1M · ENTRY TRIGGER & REFINEMENT"}},
-es:{sim:"SIMULACIÓN EDUCATIVA — VELAS SINTÉTICAS · LA MISMA SESIÓN DE MNQ EN LOS TRES GRÁFICOS · NO SON DATOS EN VIVO",play:"▶ Reproducir",pause:"⏸ Pausa",replay:"↺ Repetir",back:"◀ Paso atrás",next:"Paso ▶",step:"Paso",of:"de",entry:"ENTRADA (sim)",wait:"WAIT",ceil:"TECHO",floor:"PISO",expand:"Ampliar",close:"✕ Cerrar",closeL:"Cerrar",evTitle:"Revisión de evidencia — ¿las líneas apoyan UNA sola idea direccional?",supUp:"apoya ARRIBA",supDown:"apoya ABAJO",mixed:"MIXTO",agreeUp:"DE ACUERDO — en los tres marcos las líneas apoyan la misma idea ALCISTA. Estar de acuerdo es evidencia, no una entrada: aún se requieren la ubicación planeada, el retesto, la vela de confirmación y la revisión del riesgo.",agreeDown:"DE ACUERDO — en los tres marcos las líneas apoyan la misma idea BAJISTA. Estar de acuerdo es evidencia, no una entrada: aún se requieren la ubicación planeada, el retesto, la vela de confirmación y la revisión del riesgo.",disagree:"EN DESACUERDO → WAIT. Las líneas no apoyan una sola idea ahora mismo. Eso es una respuesta, no un problema con el que discutir.",vwapNote:"Cómo leer las líneas — el VWAP (rojo) es de sesión e idéntico en los tres gráficos: desde el primer minuto de esta sesión, VWAP = Σ(precio típico × volumen) ÷ Σ(volumen), con precio típico = (máximo + mínimo + cierre) ÷ 3, calculado con los datos de 1 minuto. Cada vela de 5m y 15m dibuja ese mismo VWAP en su cierre — una línea, una definición, tres niveles de zoom. La EMA21 (blanca) es la media móvil de 21 velas de cierres de cada marco. El RSI14 está en el panel debajo de cada gráfico de precio, con los niveles 30 / 50 / 70 marcados. Los tres indicadores se calculan de las velas sintéticas mostradas, con calentamiento en historial sintético previo para que los valores de EMA21 y RSI14 sean válidos desde la primera vela mostrada.",roles:{"15":"15M · DIRECCIÓN Y ESTRUCTURA","5":"5M · CONFIRMACIÓN DE LA CONFIGURACIÓN","1":"1M · GATILLO Y REFINAMIENTO DE ENTRADA"}}};
+const TCD={en:{sim:"EDUCATIONAL SIMULATION — SYNTHETIC CANDLES · THE SAME MNQ SESSION ON ALL THREE CHARTS · NOT LIVE DATA",play:"Play",pause:"Pause",replay:"Replay",back:"Step back",next:"Step",step:"Step",of:"of",entry:"ENTRY (sim)",wait:"WAIT",ceil:"CEILING",floor:"FLOOR",expand:"Expand",close:"Close",closeL:"Close",evTitle:"Evidence check — do the lines support ONE directional idea?",supUp:"supports UP",supDown:"supports DOWN",mixed:"MIXED",agreeUp:"AGREE — on all three timeframes the lines support the same UP idea. Agreement is evidence, not an entry: the planned location, retest, confirmation candle and risk check are still required.",agreeDown:"AGREE — on all three timeframes the lines support the same DOWN idea. Agreement is evidence, not an entry: the planned location, retest, confirmation candle and risk check are still required.",disagree:"DISAGREE → WAIT. The lines do not support one idea right now. That is an answer, not a problem to argue with.",vwapNote:"How to read the lines — VWAP (red) is session-based and identical on all three charts: from the first minute of this session, VWAP = Σ(typical price × volume) ÷ Σ(volume), with typical price = (high + low + close) ÷ 3, calculated on the 1-minute data. Each 5m and 15m candle plots that same VWAP at its close — one line, one definition, three zoom levels. EMA21 (white) is each timeframe's own 21-candle moving average of closes. RSI14 sits in the panel below each price chart, with the 30 / 50 / 70 levels labeled. All three indicators are calculated from the synthetic candles shown, warmed up on earlier synthetic history so the EMA21 and RSI14 values are valid from the first displayed candle.",roles:{"15":"15M · DIRECTION & STRUCTURE","5":"5M · SETUP CONFIRMATION","1":"1M · ENTRY TRIGGER & REFINEMENT"}},
+es:{sim:"SIMULACIÓN EDUCATIVA — VELAS SINTÉTICAS · LA MISMA SESIÓN DE MNQ EN LOS TRES GRÁFICOS · NO SON DATOS EN VIVO",play:"Reproducir",pause:"Pausa",replay:"Repetir",back:"Paso atrás",next:"Paso",step:"Paso",of:"de",entry:"ENTRADA (sim)",wait:"WAIT",ceil:"TECHO",floor:"PISO",expand:"Ampliar",close:"Cerrar",closeL:"Cerrar",evTitle:"Revisión de evidencia — ¿las líneas apoyan UNA sola idea direccional?",supUp:"apoya ARRIBA",supDown:"apoya ABAJO",mixed:"MIXTO",agreeUp:"DE ACUERDO — en los tres marcos las líneas apoyan la misma idea ALCISTA. Estar de acuerdo es evidencia, no una entrada: aún se requieren la ubicación planeada, el retesto, la vela de confirmación y la revisión del riesgo.",agreeDown:"DE ACUERDO — en los tres marcos las líneas apoyan la misma idea BAJISTA. Estar de acuerdo es evidencia, no una entrada: aún se requieren la ubicación planeada, el retesto, la vela de confirmación y la revisión del riesgo.",disagree:"EN DESACUERDO → WAIT. Las líneas no apoyan una sola idea ahora mismo. Eso es una respuesta, no un problema con el que discutir.",vwapNote:"Cómo leer las líneas — el VWAP (rojo) es de sesión e idéntico en los tres gráficos: desde el primer minuto de esta sesión, VWAP = Σ(precio típico × volumen) ÷ Σ(volumen), con precio típico = (máximo + mínimo + cierre) ÷ 3, calculado con los datos de 1 minuto. Cada vela de 5m y 15m dibuja ese mismo VWAP en su cierre — una línea, una definición, tres niveles de zoom. La EMA21 (blanca) es la media móvil de 21 velas de cierres de cada marco. El RSI14 está en el panel debajo de cada gráfico de precio, con los niveles 30 / 50 / 70 marcados. Los tres indicadores se calculan de las velas sintéticas mostradas, con calentamiento en historial sintético previo para que los valores de EMA21 y RSI14 sean válidos desde la primera vela mostrada.",roles:{"15":"15M · DIRECCIÓN Y ESTRUCTURA","5":"5M · CONFIRMACIÓN DE LA CONFIGURACIÓN","1":"1M · GATILLO Y REFINAMIENTO DE ENTRADA"}}};
 const TC_HH={en:"higher high",es:"máximo más alto"},TC_HL={en:"higher low",es:"mínimo más alto"},TC_LH={en:"lower high",es:"máximo más bajo"},TC_LL={en:"lower low",es:"mínimo más bajo"};
 const TC_SCEN=[
 {name:{en:"A · Uptrend — all three agree",es:"A · Alcista — los tres de acuerdo"},data:tcGen(11,29700,[[30,1.15,2.6],[12,-0.7,2.2],[33,1.25,2.6]]),steps:[
@@ -601,26 +651,27 @@ function tcSVG(cs,off,anns,rangeHL,ind,big){
   const Y=function(p){ return 10+(hi-p)/(hi-lo)*(PH-24); }, iw=W/Math.max(vis.length,1);
   const RY=function(v){ return PH+GAP+7+(100-v)/100*(RH-16); };
   let s="";
-  s+='<rect x="0" y="'+(PH+GAP)+'" width="'+W+'" height="'+RH+'" fill="#10101f"/>';
-  [70,50,30].forEach(function(lv){ s+='<line x1="0" y1="'+RY(lv)+'" x2="'+W+'" y2="'+RY(lv)+'" stroke="#555555" stroke-width="0.8" stroke-dasharray="4 3"/><text x="3" y="'+(RY(lv)-2.5)+'" fill="#C8C2B0" font-size="'+fsS+'">'+lv+'</text>'; });
-  s+='<text x="'+(W-3)+'" y="'+(PH+GAP+fsS+3)+'" fill="#9a9486" font-size="'+fsS+'" text-anchor="end">RSI14</text>';
-  if(rangeHL){ s+='<line x1="0" y1="'+Y(rangeHL.hi)+'" x2="'+W+'" y2="'+Y(rangeHL.hi)+'" stroke="#e08a8a" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="0" y1="'+Y(rangeHL.lo)+'" x2="'+W+'" y2="'+Y(rangeHL.lo)+'" stroke="#8fe08a" stroke-width="1.4" stroke-dasharray="5 4"/><text x="4" y="'+(Y(rangeHL.hi)-3)+'" fill="#e08a8a" font-size="'+fsS+'">'+TCD[lang].ceil+'</text><text x="4" y="'+(Y(rangeHL.lo)+11)+'" fill="#8fe08a" font-size="'+fsS+'">'+TCD[lang].floor+'</text>'; }
-  vis.forEach(function(c,i){ const x=iw*i+iw/2, bw=Math.max(3,iw*0.55), col=c.c>=c.o?"#3fb97f":"#e4572e";
+  s+='<rect x="0" y="'+(PH+GAP)+'" width="'+W+'" height="'+RH+'" fill="#1b1d21"/>';
+  [70,50,30].forEach(function(lv){ s+='<line x1="0" y1="'+RY(lv)+'" x2="'+W+'" y2="'+RY(lv)+'" stroke="#24272d" stroke-width="0.8" stroke-dasharray="4 3"/><text x="3" y="'+(RY(lv)-2.5)+'" fill="#9a958a" font-size="'+fsS+'">'+lv+'</text>'; });
+  s+='<text x="'+(W-3)+'" y="'+(PH+GAP+fsS+3)+'" fill="#9a958a" font-size="'+fsS+'" text-anchor="end">RSI14</text>';
+  s+='<text x="'+(W-4)+'" y="13" fill="#9a958a" font-size="'+fsS+'" font-weight="700" text-anchor="end">SIMULATED</text>';
+  if(rangeHL){ s+='<line x1="0" y1="'+Y(rangeHL.hi)+'" x2="'+W+'" y2="'+Y(rangeHL.hi)+'" stroke="#b0483e" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="0" y1="'+Y(rangeHL.lo)+'" x2="'+W+'" y2="'+Y(rangeHL.lo)+'" stroke="#6fa287" stroke-width="1.4" stroke-dasharray="5 4"/><text x="4" y="'+(Y(rangeHL.hi)-3)+'" fill="#e8a49b" font-size="'+fsS+'">'+TCD[lang].ceil+'</text><text x="4" y="'+(Y(rangeHL.lo)+11)+'" fill="#6fa287" font-size="'+fsS+'">'+TCD[lang].floor+'</text>'; }
+  vis.forEach(function(c,i){ const x=iw*i+iw/2, bw=Math.max(3,iw*0.55), col=c.c>=c.o?"#6fa287":"#b0483e";
     s+='<line x1="'+x+'" y1="'+Y(c.h)+'" x2="'+x+'" y2="'+Y(c.l)+'" stroke="'+col+'" stroke-width="'+(big?2.2:1.6)+'"/><rect x="'+(x-bw/2)+'" y="'+Y(Math.max(c.o,c.c))+'" width="'+bw+'" height="'+Math.max(1.5,Math.abs(Y(c.o)-Y(c.c)))+'" fill="'+col+'"/>'; });
-  s+=tcPath(iv.vwap,iw,Y,"#ff3838",big?2.8:1.9);
-  s+=tcPath(iv.ema,iw,Y,"#ffffff",big?2.8:1.9);
-  s+=tcPath(iv.rsi,iw,RY,"#C9A227",big?2.8:1.8);
+  s+=tcPath(iv.vwap,iw,Y,"#ef5350",big?2.8:1.9);
+  s+=tcPath(iv.ema,iw,Y,"#f2eee3",big?2.8:1.9);
+  s+=tcPath(iv.rsi,iw,RY,"#c9a227",big?2.8:1.8);
   const lw2= big? 30:20, lx2= big? 118:76;
-  s+='<line x1="6" y1="13" x2="'+(6+lw2)+'" y2="13" stroke="#ff3838" stroke-width="3"/><text x="'+(10+lw2)+'" y="'+(13+fsS*0.4)+'" fill="#ff6b6b" font-size="'+fsS+'" font-weight="700">VWAP</text>';
-  s+='<line x1="'+lx2+'" y1="13" x2="'+(lx2+lw2)+'" y2="13" stroke="#ffffff" stroke-width="3"/><text x="'+(lx2+lw2+4)+'" y="'+(13+fsS*0.4)+'" fill="#ffffff" font-size="'+fsS+'" font-weight="700">EMA21</text>';
+  s+='<line x1="6" y1="13" x2="'+(6+lw2)+'" y2="13" stroke="#ef5350" stroke-width="3"/><text x="'+(10+lw2)+'" y="'+(13+fsS*0.4)+'" fill="#ef5350" font-size="'+fsS+'" font-weight="700">VWAP</text>';
+  s+='<line x1="'+lx2+'" y1="13" x2="'+(lx2+lw2)+'" y2="13" stroke="#f2eee3" stroke-width="3"/><text x="'+(lx2+lw2+4)+'" y="'+(13+fsS*0.4)+'" fill="#f2eee3" font-size="'+fsS+'" font-weight="700">EMA21</text>';
   (anns||[]).forEach(function(a){ const gi=(a.idx==="last")? cs.length-1 : a.idx; if(gi===undefined||gi<off||gi>=cs.length) return; const c=cs[gi], x=iw*(gi-off)+iw/2, li=gi-off;
-    if(a.kind==="entry"){ s+='<circle cx="'+x+'" cy="'+Y(c.c)+'" r="'+(big?11:7.5)+'" fill="none" stroke="#C9A227" stroke-width="2.4"/><text x="'+x+'" y="'+(Y(c.h)-9)+'" fill="#C9A227" font-size="'+fsL+'" font-weight="700" text-anchor="middle">'+TCD[lang].entry+'</text>'; }
-    else if(a.kind==="wait"){ s+='<rect x="'+(W/2-38)+'" y="'+(PH/2-14)+'" width="76" height="28" rx="7" fill="#402020" stroke="#e08a8a" stroke-width="1.6"/><text x="'+(W/2)+'" y="'+(PH/2+5)+'" fill="#ffb3b3" font-size="'+(big?17:13.5)+'" font-weight="700" text-anchor="middle">'+TCD[lang].wait+'</text>'; }
-    else if(a.kind==="vwap"){ const v=iv.vwap[li]; if(v===null||v===undefined) return; const y=Y(v); s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6:4.2)+'" fill="#ff3838" stroke="#fff" stroke-width="1.2"/><text x="'+x+'" y="'+(y-9)+'" fill="#ff6b6b" font-size="'+fsL+'" font-weight="700" text-anchor="middle">VWAP '+tcFmt(v)+'</text>'; }
-    else if(a.kind==="ema"){ const v=iv.ema[li]; if(v===null||v===undefined) return; const y=Y(v); s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6:4.2)+'" fill="#ffffff" stroke="#0A0A0A" stroke-width="1.2"/><text x="'+x+'" y="'+(y+fsL+7)+'" fill="#ffffff" font-size="'+fsL+'" font-weight="700" text-anchor="middle">EMA21 '+tcFmt(v)+'</text>'; }
-    else if(a.kind==="rsi"){ const v=iv.rsi[li]; if(v===null||v===undefined) return; const y=RY(v); s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6:4.2)+'" fill="#C9A227" stroke="#0A0A0A" stroke-width="1.2"/><text x="'+x+'" y="'+(y-8)+'" fill="#C9A227" font-size="'+fsL+'" font-weight="700" text-anchor="middle">RSI '+tcFmt(v)+'</text>'; }
-    else { const cy=a.pos==="above"? Y(c.h):Y(c.l), ty=a.pos==="above"? cy-7:cy+13; s+='<circle cx="'+x+'" cy="'+cy+'" r="3.4" fill="#C9A227"/><text x="'+x+'" y="'+ty+'" fill="#C9A227" font-size="'+fsL+'" text-anchor="middle">'+esc(a.label[lang])+'</text>'; } });
-  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;'+(big? "":"max-width:680px;margin:0 auto;")+'background:#0D0D0D;border-radius:8px;display:block" role="img" aria-label="'+(lang==="es"?"Gráfico simulado con VWAP, EMA21 y RSI14":"simulated chart with VWAP, EMA21 and RSI14")+'">'+s+'</svg>';
+    if(a.kind==="entry"){ s+='<circle cx="'+x+'" cy="'+Y(c.c)+'" r="'+(big?11:7.5)+'" fill="none" stroke="#c9a227" stroke-width="2.4"/><text x="'+x+'" y="'+(Y(c.h)-9)+'" fill="#c9a227" font-size="'+fsL+'" font-weight="700" text-anchor="middle">'+TCD[lang].entry+'</text>'; }
+    else if(a.kind==="wait"){ s+='<rect x="'+(W/2-38)+'" y="'+(PH/2-14)+'" width="76" height="28" rx="4" fill="#1b1d21" stroke="#b0483e" stroke-width="1.6"/><text x="'+(W/2)+'" y="'+(PH/2+5)+'" fill="#e8a49b" font-size="'+(big?17:13.5)+'" font-weight="700" text-anchor="middle">'+TCD[lang].wait+'</text>'; }
+    else if(a.kind==="vwap"){ const v=iv.vwap[li]; if(v===null||v===undefined) return; const y=Y(v); s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6:4.2)+'" fill="#ef5350" stroke="#fff" stroke-width="1.2"/><text x="'+x+'" y="'+(y-9)+'" fill="#ef5350" font-size="'+fsL+'" font-weight="700" text-anchor="middle">VWAP '+tcFmt(v)+'</text>'; }
+    else if(a.kind==="ema"){ const v=iv.ema[li]; if(v===null||v===undefined) return; const y=Y(v); s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6:4.2)+'" fill="#f2eee3" stroke="#0A0A0A" stroke-width="1.2"/><text x="'+x+'" y="'+(y+fsL+7)+'" fill="#f2eee3" font-size="'+fsL+'" font-weight="700" text-anchor="middle">EMA21 '+tcFmt(v)+'</text>'; }
+    else if(a.kind==="rsi"){ const v=iv.rsi[li]; if(v===null||v===undefined) return; const y=RY(v); s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6:4.2)+'" fill="#c9a227" stroke="#0A0A0A" stroke-width="1.2"/><text x="'+x+'" y="'+(y-8)+'" fill="#c9a227" font-size="'+fsL+'" font-weight="700" text-anchor="middle">RSI '+tcFmt(v)+'</text>'; }
+    else { const cy=a.pos==="above"? Y(c.h):Y(c.l), ty=a.pos==="above"? cy-7:cy+13; s+='<circle cx="'+x+'" cy="'+cy+'" r="3.4" fill="#c9a227"/><text x="'+x+'" y="'+ty+'" fill="#c9a227" font-size="'+fsL+'" text-anchor="middle">'+esc(a.label[lang])+'</text>'; } });
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;'+(big? "":"max-width:680px;margin:0 auto;")+'background:#0a0a0b;border:1px solid #24272d;border-radius:4px;display:block" role="img" aria-label="'+(lang==="es"?"Gráfico simulado con VWAP, EMA21 y RSI14":"simulated chart with VWAP, EMA21 and RSI14")+'">'+s+'</svg>';
 }
 function tcRender(){
   const box=$("tcDemo"); if(!box) return;
@@ -631,8 +682,8 @@ function tcRender(){
   let rangeHL=null;
   if(st.range && data["15"].bars.length){ let hh=-1e18,ll=1e18; data["15"].bars.forEach(function(c){ hh=Math.max(hh,c.h); ll=Math.min(ll,c.l); }); rangeHL={hi:hh,lo:ll}; }
   tcState.charts={};
-  let h='<div class="row" style="margin:4px 0 8px">'+TC_SCEN.map(function(s2,i){ return '<button class="chipbtn" data-tcsc="'+i+'" style="'+(i===tcState.scen?'background:#C9A227;color:#231a00;border-color:#C9A227;font-weight:700;':'')+'font-size:13px;padding:8px 6px">'+esc(s2.name[lang])+'</button>'; }).join("")+'</div>';
-  h+='<p class="small" style="color:#C9A227;font-weight:700;margin:2px 0 6px">'+esc(TCD[lang].sim)+'</p>';
+  let h='<div class="row" style="margin:4px 0 8px">'+TC_SCEN.map(function(s2,i){ return '<button class="chipbtn" data-tcsc="'+i+'" style="'+(i===tcState.scen?'background:#C9A227;color:#231a00;border-color:#c9a227;font-weight:700;':'')+'font-size:13px;padding:8px 6px">'+esc(s2.name[lang])+'</button>'; }).join("")+'</div>';
+  h+='<p class="small" style="color:#c9a227;font-weight:700;margin:2px 0 6px">'+esc(TCD[lang].sim)+'</p>';
   const dirs={};
   ["15","5","1"].forEach(function(tf){
     const d=data[tf], bars=d.bars, off= tf==="1"? Math.max(0,bars.length-25):0;
@@ -640,22 +691,22 @@ function tcRender(){
     dirs[tf]= (cl>vw && cl>em)? "up" : (cl<vw && cl<em)? "down" : "mixed";
     const rhl= tf==="15"? rangeHL:null;
     tcState.charts[tf]={bars:bars,off:off,anns:anns(+tf),rangeHL:rhl,ind:d,role:TCD[lang].roles[tf],read:{cl:cl,vw:vw,em:em,rs:rs}};
-    h+='<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:12.5px;color:#C8C2B0;font-weight:700">'+TCD[lang].roles[tf]+'</div><button class="chipbtn" data-tcexp="'+tf+'" style="flex:0 0 auto;padding:5px 10px;font-size:12px">⤢ '+TCD[lang].expand+'</button></div>'
-      +'<div style="font-size:12.5px;color:#EDE6D6;margin:2px 0 4px">'+(lang==="es"?"Cierre":"Close")+' '+tcFmt(cl)+' · <span style="color:#ff6b6b;font-weight:700">VWAP '+tcFmt(vw)+'</span> · <span style="font-weight:700">EMA21 '+tcFmt(em)+'</span> · <span style="color:#C9A227;font-weight:700">RSI14 '+tcFmt(rs)+'</span></div>'
+    h+='<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:12.5px;color:#9a958a;font-weight:700">'+TCD[lang].roles[tf]+'</div><button class="chipbtn" data-tcexp="'+tf+'" style="flex:0 0 auto;padding:5px 10px;font-size:12px">'+TCD[lang].expand+'</button></div>'
+      +'<div style="font-size:12.5px;color:#f2eee3;margin:2px 0 4px">'+(lang==="es"?"Cierre":"Close")+' '+tcFmt(cl)+' · <span style="color:#ff6b6b;font-weight:700">VWAP '+tcFmt(vw)+'</span> · <span style="font-weight:700">EMA21 '+tcFmt(em)+'</span> · <span style="color:#c9a227;font-weight:700">RSI14 '+tcFmt(rs)+'</span></div>'
       +tcSVG(bars,off,anns(+tf),rhl,d,false)+'</div>';
   });
-  const chip=function(tf){ const d=dirs[tf], r=tcState.charts[tf].read; const col= d==="up"? "#8fe08a": d==="down"? "#ffb3b3":"#C9A227"; const lbl= d==="up"? TCD[lang].supUp : d==="down"? TCD[lang].supDown : TCD[lang].mixed; return '<span style="display:inline-block;background:#111111;border:1.5px solid '+col+';color:'+col+';border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:700;margin:0 6px 6px 0">'+tf+'m · '+lbl+' · RSI '+tcFmt(r.rs)+'</span>'; };
+  const chip=function(tf){ const d=dirs[tf], r=tcState.charts[tf].read; const col= d==="up"? "#8fe08a": d==="down"? "#ffb3b3":"#c9a227"; const lbl= d==="up"? TCD[lang].supUp : d==="down"? TCD[lang].supDown : TCD[lang].mixed; return '<span style="display:inline-block;background:#24272d;border:1px solid '+col+';color:'+col+';border-radius:4px;padding:5px 9px;font-size:12.5px;font-weight:700;margin:0 6px 6px 0">'+tf+'m · '+lbl+' · RSI '+tcFmt(r.rs)+'</span>'; };
   const allUp= dirs["15"]==="up"&&dirs["5"]==="up"&&dirs["1"]==="up", allDown= dirs["15"]==="down"&&dirs["5"]==="down"&&dirs["1"]==="down";
   const verdict= allUp? TCD[lang].agreeUp : allDown? TCD[lang].agreeDown : TCD[lang].disagree;
-  const vcol= (allUp||allDown)? "#3f7a3a":"#c0392b";
-  h+='<div style="background:#111111;border:1.5px solid #3a3220;border-radius:10px;padding:10px 12px;margin:10px 0"><div style="font-size:13px;color:#EDE6D6;font-weight:700;margin-bottom:6px">'+esc(TCD[lang].evTitle)+'</div>'+chip("15")+chip("5")+chip("1")+'<div style="font-size:14px;line-height:1.5;border-left:4px solid '+vcol+';padding:6px 10px;background:#0D0D0D;border-radius:6px">'+esc(verdict)+'</div></div>';
+  const vcol= (allUp||allDown)? "#6fa287":"#b0483e";
+  h+='<div style="background:#24272d;border:1px solid #3a3220;border-radius:10px;padding:10px 12px;margin:10px 0"><div style="font-size:13px;color:#f2eee3;font-weight:700;margin-bottom:6px">'+esc(TCD[lang].evTitle)+'</div>'+chip("15")+chip("5")+chip("1")+'<div style="font-size:14px;line-height:1.5;border-left:4px solid '+vcol+';padding:6px 10px;background:#0a0a0b;border-radius:4px">'+esc(verdict)+'</div></div>';
   h+='<p class="small" style="line-height:1.5">'+esc(TCD[lang].vwapNote)+'</p>';
-  h+='<div class="example" style="border-left-color:#3f7a3a"><strong>'+TCD[lang].step+' '+(tcState.step+1)+' '+TCD[lang].of+' '+sc.steps.length+':</strong> '+esc(st.cap[lang])+'</div>';
+  h+='<div class="example" style="border-left-color:#c9a227"><strong>'+TCD[lang].step+' '+(tcState.step+1)+' '+TCD[lang].of+' '+sc.steps.length+':</strong> '+esc(st.cap[lang])+'</div>';
   h+='<div class="row" style="margin-top:8px"><button class="chipbtn" id="tcReplay">'+TCD[lang].replay+'</button><button class="chipbtn" id="tcBack"'+(tcState.step===0?' disabled style="opacity:.45"':'')+'>'+TCD[lang].back+'</button><button class="chipbtn" id="tcPlayBtn">'+(tcState.timer? TCD[lang].pause:TCD[lang].play)+'</button><button class="chipbtn" id="tcNext"'+(tcState.step>=sc.steps.length-1?' disabled style="opacity:.45"':'')+'>'+TCD[lang].next+'</button></div>';
-  h+='<div id="tcOverlay" style="display:none;position:fixed;inset:0;background:rgba(10,10,10,.96);z-index:80;overflow:auto;padding:14px"><div style="max-width:900px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><strong id="tcOvTitle" style="color:#EDE6D6;font-size:16px"></strong><button class="chipbtn" id="tcOvClose" style="flex:0 0 auto;padding:8px 14px">'+TCD[lang].close+'</button></div><div id="tcOvRead" style="font-size:14px;color:#EDE6D6;margin-bottom:6px"></div><div id="tcOvBody"></div><p class="small" style="margin-top:8px">'+esc(TCD[lang].sim)+'</p></div></div>';
+  h+='<div id="tcOverlay" style="display:none;position:fixed;inset:0;background:rgba(10,10,11,.97);z-index:80;overflow:auto;padding:14px"><div style="max-width:900px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><strong id="tcOvTitle" style="color:#f2eee3;font-size:16px"></strong><button class="chipbtn" id="tcOvClose" style="flex:0 0 auto;padding:8px 14px">'+TCD[lang].close+'</button></div><div id="tcOvRead" style="font-size:14px;color:#f2eee3;margin-bottom:6px"></div><div id="tcOvBody"></div><p class="small" style="margin-top:8px">'+esc(TCD[lang].sim)+'</p></div></div>';
   box.innerHTML=h;
   box.querySelectorAll("[data-tcsc]").forEach(function(b){ b.onclick=function(){ tcStop(); tcState.scen=+b.getAttribute("data-tcsc"); tcState.step=0; tcRender(); speak(TC_SCEN[tcState.scen].steps[0].cap[lang]); }; });
-  box.querySelectorAll("[data-tcexp]").forEach(function(b){ b.onclick=function(){ const tf=b.getAttribute("data-tcexp"), ch=tcState.charts[tf]; if(!ch) return; $("tcOvTitle").textContent=ch.role; $("tcOvRead").innerHTML=(lang==="es"?"Cierre":"Close")+' '+tcFmt(ch.read.cl)+' · <span style="color:#ff6b6b;font-weight:700">VWAP '+tcFmt(ch.read.vw)+'</span> · <span style="font-weight:700">EMA21 '+tcFmt(ch.read.em)+'</span> · <span style="color:#C9A227;font-weight:700">RSI14 '+tcFmt(ch.read.rs)+'</span>'; $("tcOvBody").innerHTML=tcSVG(ch.bars,ch.off,ch.anns,ch.rangeHL,ch.ind,true); $("tcOverlay").style.display="block"; }; });
+  box.querySelectorAll("[data-tcexp]").forEach(function(b){ b.onclick=function(){ const tf=b.getAttribute("data-tcexp"), ch=tcState.charts[tf]; if(!ch) return; $("tcOvTitle").textContent=ch.role; $("tcOvRead").innerHTML=(lang==="es"?"Cierre":"Close")+' '+tcFmt(ch.read.cl)+' · <span style="color:#ff6b6b;font-weight:700">VWAP '+tcFmt(ch.read.vw)+'</span> · <span style="font-weight:700">EMA21 '+tcFmt(ch.read.em)+'</span> · <span style="color:#c9a227;font-weight:700">RSI14 '+tcFmt(ch.read.rs)+'</span>'; $("tcOvBody").innerHTML=tcSVG(ch.bars,ch.off,ch.anns,ch.rangeHL,ch.ind,true); $("tcOverlay").style.display="block"; }; });
   $("tcOvClose").onclick=function(){ $("tcOverlay").style.display="none"; };
   $("tcReplay").onclick=function(){ tcStop(); tcState.step=0; tcRender(); speak(sc.steps[0].cap[lang]); };
   $("tcBack").onclick=function(){ if(tcState.step>0){ tcStop(); tcState.step--; tcRender(); speak(sc.steps[tcState.step].cap[lang]); } };
@@ -945,13 +996,13 @@ function renderFeedback(){
   const box=$("simFeedback"); if(!box) return;
   if(!MQD.lastFb){ box.innerHTML=""; return; }
   const {rec,fb}=MQD.lastFb;
-  const color=fb.verdict==="well-planned"? "#3f7a3a" : fb.verdict==="rule-violation"? "#c0392b" : "#7a4a12";
+  const color=fb.verdict==="well-planned"? "#6fa287" : fb.verdict==="rule-violation"? "#b0483e" : "#c9a227";
   box.innerHTML=`<div class="example" style="border-left-color:${color}"><strong>${esc(S[lang].fbHead)} — ${esc(S[lang].verdicts[fb.verdict])}</strong><br>${rec.instrument} ${rec.direction} · ${esc(S[lang].statusNames[rec.status])} · P&L ${money(fb.pnl)} · ${esc(S[lang].feesNote)}<ul style="margin:8px 0;padding-left:20px">${fb.checks.map(c=>`<li>${c.pass?"✓":"✗"} ${esc(S[lang].ruleF)}: ${esc(c.rule[lang])}</li>`).join("")}</ul>${esc(S[lang][fb.noteKey])}</div>`;
 }
 function renderJournal(){
   const box=$("journalList"); if(!box) return;
   if(!MQD.trades.length){ box.innerHTML=`<p class="small">${esc(S[lang].journalEmpty)}</p>`; return; }
-  box.innerHTML=MQD.trades.slice().reverse().map(r=>{ const fb=feedbackFor(r); return `<div class="example" style="margin:7px 0"><strong>${r.instrument} ${r.direction} ×${r.contracts}</strong> · ${r.entryPrice} → ${r.exitPrice} · ${esc(S[lang].statusNames[r.status])} · P&L <strong>${money(r.pnlDollars)}</strong> · ${lang==="es"?"Riesgo":"Risk"} ${money(r.riskDollars)} · R:R ${r.rr}<br><span style="color:${fb.verdict==="well-planned"?"#8fe08a":"#ffb3b3"}">${esc(S[lang].verdicts[fb.verdict])}</span> · SIMULATION</div>`; }).join("");
+  box.innerHTML=MQD.trades.slice().reverse().map(r=>{ const fb=feedbackFor(r); return `<div class="example" style="margin:7px 0"><strong>${r.instrument} ${r.direction} ×${r.contracts}</strong> · ${r.entryPrice} → ${r.exitPrice} · ${esc(S[lang].statusNames[r.status])} · P&L <strong>${money(r.pnlDollars)}</strong> · ${lang==="es"?"Riesgo":"Risk"} ${money(r.riskDollars)} · R:R ${r.rr}<br><span style="color:${fb.verdict==="well-planned"?"#6fa287":"#e8a49b"}">${esc(S[lang].verdicts[fb.verdict])}</span> · SIMULATION</div>`; }).join("");
 }
 function renderBoard(){
   const box=$("boardList"); if(!box) return;
@@ -1092,8 +1143,8 @@ function rangeInfo(completed15, price, edgePts, minRangePts){
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 const I18N={
- en:{title:"M&Q UNIVERSITY — TRADING SIMULATOR",subtitle:"Structured practice with simulated market data. Education only — not financial advice.",banner:"SIMULATOR — SIMULATED DATA · NOT REAL MARKET DATA · NO REAL MONEY · NO LIVE ORDERS",instrument:"Instrument",scenario:"Scenario",play:"Play",pause:"Pause",step:"Step",back:"Back",reset:"Reset",speed:"Speed",confirmation:"DIRECTION / STRUCTURE",bias:"SETUP CONFIRMATION",entry:"ENTRY TRIGGER / REFINEMENT",ticket:"SIMULATED ORDER TICKET",risk:"Risk budget $",stop:"Stop (pts)",target:"Target (pts)",costs:"Sizing uses placeholder costs: 0.5 pt slippage + commission ($1.50 micro / $4.50 full-size). Placeholders pending founder approval — not your broker's rates.",perContract:"Per-contract risk if stopped:",contracts:"Contracts:",nopos:"No open position.",buy:"BUY (sim)",sell:"SELL (sim)",close:"Close position",gates:"SIX GATES SELF-CHECK",gatesReady:"Gates ready:",gatesNote:"Alignment and Risk read automatically. ES/MNQ divergence is a warning that needs extra confirmation — never an automatic rejection.",sbTitle:"OUTER RANGE EXTREMES (MQU-SB-001 v1.0)",edge:"Edge zone (pts)",minRange:"Min range (pts)",pendingNote:"Edge-zone and minimum-range values are PROPOSED settings pending founder approval — adjustable practice inputs, not approved rules. The approved rules are: boundaries only, engulfing confirmation, no mid-range entries, risk defined before entry.",journal:"STUDENT JOURNAL",journalNote:"Saved in this browser, on this device only — nothing is sent to any server. The University journal of record is the trade journal further down this page. A disciplined WAIT is a successful decision: journal those too.",addNote:"Add note to last trade",logWait:"Log a WAIT",clearJournal:"Clear journal",jTime:"Time",jTrade:"Trade",jResult:"Result (sim)",jNotes:"Mistake → Lesson",riskLine:"Futures trading involves substantial risk of loss and is not suitable for all investors. This is education and structured practice, not financial advice. Past performance is not indicative of future results.",simOnly:"Simulated data only — no brokerage connection, no live orders, no real money.",scenarios:["Range Day — Strategy B practice","Trend Day — Strategy A practice","Opening Drive → Range — discipline practice"],wait:"WAIT — risk exceeds budget at this stop.",open:"OPEN",closed:"CLOSED",manual:"manual",stopHit:"stop",targetHit:"target",waitText:"WAIT — no entry (discipline)",candleLbl:"1m candle",simTag:"SIMULATED",mistPh:"Mistake / error",lessonPh:"Lesson learned",divWarn:"⚠ DIVERGENT — extra confirmation",sbRangeL:"Range (completed 15m):",sbWidth:"width",sbPosP:"price position",sbZoneL:"Zone:",sbEngL:"5m engulfing:",engBull:"BULLISH ENGULFING (5m, completed)",engBear:"BEARISH ENGULFING (5m, completed)",engNone:"none",sbNotEst:"Range not established yet — fewer than 8 completed 15m candles.",sbVBelow:"Range width is below your minimum — no Strategy B setup.",sbVMid:"MID-RANGE — NO TRADE ZONE. A disciplined WAIT is a successful decision.",sbVUpper:"At the UPPER boundary. Short setups only with engulfing confirmation + defined risk.",sbVLower:"At the LOWER boundary. Long setups only with engulfing confirmation + defined risk.",sbVNear:"Near a boundary but outside your edge zone — wait for the edge or the confirmation.",zoneUpper:"UPPER EDGE",zoneLower:"LOWER EDGE",zoneMid:"MIDDLE",zoneNear:"NEAR EDGE"},
- es:{title:"M&Q UNIVERSITY — SIMULADOR DE TRADING",subtitle:"Práctica estructurada con datos de mercado simulados. Solo educación — no es asesoría financiera.",banner:"SIMULADOR — DATOS SIMULADOS · NO SON DATOS REALES · SIN DINERO REAL · SIN ÓRDENES EN VIVO",instrument:"Instrumento",scenario:"Escenario",play:"Reproducir",pause:"Pausa",step:"Paso",back:"Atrás",reset:"Reiniciar",speed:"Velocidad",confirmation:"DIRECCIÓN / ESTRUCTURA",bias:"CONFIRMACIÓN DE LA CONFIGURACIÓN",entry:"GATILLO / REFINAMIENTO DE ENTRADA",ticket:"BOLETO DE ORDEN SIMULADA",risk:"Presupuesto de riesgo $",stop:"Stop (puntos)",target:"Objetivo (pts)",costs:"El tamaño usa costos de marcador: 0.5 pt de deslizamiento + comisión ($1.50 micro / $4.50 completo). Marcadores pendientes de aprobación del fundador — no son las tarifas de su bróker.",perContract:"Riesgo por contrato si salta el stop:",contracts:"Contratos:",nopos:"Sin posición abierta.",buy:"COMPRAR (sim)",sell:"VENDER (sim)",close:"Cerrar posición",gates:"AUTOEVALUACIÓN — SEIS PUERTAS",gatesReady:"Puertas listas:",gatesNote:"Alineación y Riesgo se leen automáticamente. La divergencia ES/MNQ es una advertencia que necesita confirmación extra — nunca un rechazo automático.",sbTitle:"EXTREMOS DEL RANGO EXTERIOR (MQU-SB-001 v1.0)",edge:"Zona de borde (pts)",minRange:"Rango mínimo (pts)",pendingNote:"Los valores de zona de borde y rango mínimo son ajustes PROPUESTOS pendientes de aprobación del fundador — entradas de práctica ajustables, no reglas aprobadas. Las reglas aprobadas son: solo en los bordes, confirmación de envolvente, sin entradas en el centro, riesgo definido antes de entrar.",journal:"DIARIO DEL ESTUDIANTE",journalNote:"Se guarda en este navegador, solo en este dispositivo — nada se envía a ningún servidor. El diario oficial de la Universidad es el diario de operaciones que está más abajo en esta página. Una ESPERA disciplinada es una decisión exitosa: regístrela también.",addNote:"Añadir nota a la última operación",logWait:"Registrar una ESPERA",clearJournal:"Borrar diario",jTime:"Hora",jTrade:"Operación",jResult:"Resultado (sim)",jNotes:"Error → Lección",riskLine:"El trading de futuros implica un riesgo sustancial de pérdida y no es adecuado para todos los inversionistas. Esto es educación y práctica estructurada, no asesoría financiera. El rendimiento pasado no es indicativo de resultados futuros.",simOnly:"Solo datos simulados — sin conexión a bróker, sin órdenes en vivo, sin dinero real.",scenarios:["Día de rango — práctica Estrategia B","Día de tendencia — práctica Estrategia A","Impulso de apertura → rango — práctica de disciplina"],wait:"ESPERA — el riesgo supera el presupuesto con este stop.",open:"ABIERTA",closed:"CERRADA",manual:"manual",stopHit:"stop",targetHit:"objetivo",waitText:"ESPERA — sin entrada (disciplina)",candleLbl:"vela de 1m",simTag:"SIMULADO",mistPh:"Error / equivocación",lessonPh:"Lección aprendida",divWarn:"⚠ DIVERGENTE — confirmación extra",sbRangeL:"Rango (15m completadas):",sbWidth:"ancho",sbPosP:"posición del precio",sbZoneL:"Zona:",sbEngL:"envolvente 5m:",engBull:"ENVOLVENTE ALCISTA (5m, completada)",engBear:"ENVOLVENTE BAJISTA (5m, completada)",engNone:"ninguna",sbNotEst:"Rango aún no establecido — menos de 8 velas de 15m completadas.",sbVBelow:"El ancho del rango está por debajo de su mínimo — no hay configuración de Estrategia B.",sbVMid:"CENTRO DEL RANGO — ZONA PROHIBIDA. Una ESPERA disciplinada es una decisión exitosa.",sbVUpper:"En el límite SUPERIOR. Cortos solo con confirmación envolvente + riesgo definido.",sbVLower:"En el límite INFERIOR. Largos solo con confirmación envolvente + riesgo definido.",sbVNear:"Cerca de un límite pero fuera de su zona de borde — espere el borde o la confirmación.",zoneUpper:"BORDE SUPERIOR",zoneLower:"BORDE INFERIOR",zoneMid:"CENTRO",zoneNear:"CERCA DEL BORDE"}
+ en:{briefTitle:"Teacher briefing",briefContextL:"Context",briefContext:"15M sets direction and structure. Mark the range boundaries first.",briefConfirmL:"Confirmation",briefConfirm:"5M confirms the setup; 1M refines the entry. Missing agreement means WAIT.",briefRiskL:"Risk",briefRisk:"Plan entry, stop, target and size before entry. Never widen the stop.",briefDecisionL:"Decision",briefDecision:"Confirm, wait, or reject — then journal the decision, including every WAIT.",briefSim:"Simulated · Education only",title:"M&Q UNIVERSITY — TRADING SIMULATOR",subtitle:"Structured practice with simulated market data. Education only — not financial advice.",banner:"SIMULATOR — SIMULATED DATA · NOT REAL MARKET DATA · NO REAL MONEY · NO LIVE ORDERS",instrument:"Instrument",scenario:"Scenario",play:"Play",pause:"Pause",step:"Step",back:"Back",reset:"Reset",speed:"Speed",confirmation:"DIRECTION / STRUCTURE",bias:"SETUP CONFIRMATION",entry:"ENTRY TRIGGER / REFINEMENT",ticket:"SIMULATED ORDER TICKET",risk:"Risk budget $",stop:"Stop (pts)",target:"Target (pts)",costs:"Sizing uses placeholder costs: 0.5 pt slippage + commission ($1.50 micro / $4.50 full-size). Placeholders pending founder approval — not your broker's rates.",perContract:"Per-contract risk if stopped:",contracts:"Contracts:",nopos:"No open position.",buy:"BUY (sim)",sell:"SELL (sim)",close:"Close position",gates:"SIX GATES SELF-CHECK",gatesReady:"Gates ready:",gatesNote:"Alignment and Risk read automatically. ES/MNQ divergence is a warning that needs extra confirmation — never an automatic rejection.",sbTitle:"OUTER RANGE EXTREMES (MQU-SB-001 v1.0)",edge:"Edge zone (pts)",minRange:"Min range (pts)",pendingNote:"Edge-zone and minimum-range values are PROPOSED settings pending founder approval — adjustable practice inputs, not approved rules. The approved rules are: boundaries only, engulfing confirmation, no mid-range entries, risk defined before entry.",journal:"STUDENT JOURNAL",journalNote:"Saved in this browser, on this device only — nothing is sent to any server. The University journal of record is the trade journal further down this page. A disciplined WAIT is a successful decision: journal those too.",addNote:"Add note to last trade",logWait:"Log a WAIT",clearJournal:"Clear journal",jTime:"Time",jTrade:"Trade",jResult:"Result (sim)",jNotes:"Mistake → Lesson",riskLine:"Futures trading involves substantial risk of loss and is not suitable for all investors. This is education and structured practice, not financial advice. Past performance is not indicative of future results.",simOnly:"Simulated data only — no brokerage connection, no live orders, no real money.",scenarios:["Range Day — Strategy B practice","Trend Day — Strategy A practice","Opening Drive → Range — discipline practice"],wait:"WAIT — risk exceeds budget at this stop.",open:"OPEN",closed:"CLOSED",manual:"manual",stopHit:"stop",targetHit:"target",waitText:"WAIT — no entry (discipline)",candleLbl:"1m candle",simTag:"SIMULATED",mistPh:"Mistake / error",lessonPh:"Lesson learned",divWarn:"⚠ DIVERGENT — extra confirmation",sbRangeL:"Range (completed 15m):",sbWidth:"width",sbPosP:"price position",sbZoneL:"Zone:",sbEngL:"5m engulfing:",engBull:"BULLISH ENGULFING (5m, completed)",engBear:"BEARISH ENGULFING (5m, completed)",engNone:"none",sbNotEst:"Range not established yet — fewer than 8 completed 15m candles.",sbVBelow:"Range width is below your minimum — no Strategy B setup.",sbVMid:"MID-RANGE — NO TRADE ZONE. A disciplined WAIT is a successful decision.",sbVUpper:"At the UPPER boundary. Short setups only with engulfing confirmation + defined risk.",sbVLower:"At the LOWER boundary. Long setups only with engulfing confirmation + defined risk.",sbVNear:"Near a boundary but outside your edge zone — wait for the edge or the confirmation.",zoneUpper:"UPPER EDGE",zoneLower:"LOWER EDGE",zoneMid:"MIDDLE",zoneNear:"NEAR EDGE"},
+ es:{briefTitle:"Informe del maestro",briefContextL:"Contexto",briefContext:"El gráfico de 15M marca dirección y estructura. Primero marca los límites del rango.",briefConfirmL:"Confirmación",briefConfirm:"El de 5M confirma la configuración; el de 1M refina la entrada. Sin acuerdo, ESPERAR.",briefRiskL:"Riesgo",briefRisk:"Planifica entrada, stop, objetivo y tamaño antes de entrar. Nunca amplíes el stop.",briefDecisionL:"Decisión",briefDecision:"Confirmar, esperar o rechazar — y registra la decisión, incluido cada ESPERAR.",briefSim:"Simulado · Solo educación",title:"M&Q UNIVERSITY — SIMULADOR DE TRADING",subtitle:"Práctica estructurada con datos de mercado simulados. Solo educación — no es asesoría financiera.",banner:"SIMULADOR — DATOS SIMULADOS · NO SON DATOS REALES · SIN DINERO REAL · SIN ÓRDENES EN VIVO",instrument:"Instrumento",scenario:"Escenario",play:"Reproducir",pause:"Pausa",step:"Paso",back:"Atrás",reset:"Reiniciar",speed:"Velocidad",confirmation:"DIRECCIÓN / ESTRUCTURA",bias:"CONFIRMACIÓN DE LA CONFIGURACIÓN",entry:"GATILLO / REFINAMIENTO DE ENTRADA",ticket:"BOLETO DE ORDEN SIMULADA",risk:"Presupuesto de riesgo $",stop:"Stop (puntos)",target:"Objetivo (pts)",costs:"El tamaño usa costos de marcador: 0.5 pt de deslizamiento + comisión ($1.50 micro / $4.50 completo). Marcadores pendientes de aprobación del fundador — no son las tarifas de su bróker.",perContract:"Riesgo por contrato si salta el stop:",contracts:"Contratos:",nopos:"Sin posición abierta.",buy:"COMPRAR (sim)",sell:"VENDER (sim)",close:"Cerrar posición",gates:"AUTOEVALUACIÓN — SEIS PUERTAS",gatesReady:"Puertas listas:",gatesNote:"Alineación y Riesgo se leen automáticamente. La divergencia ES/MNQ es una advertencia que necesita confirmación extra — nunca un rechazo automático.",sbTitle:"EXTREMOS DEL RANGO EXTERIOR (MQU-SB-001 v1.0)",edge:"Zona de borde (pts)",minRange:"Rango mínimo (pts)",pendingNote:"Los valores de zona de borde y rango mínimo son ajustes PROPUESTOS pendientes de aprobación del fundador — entradas de práctica ajustables, no reglas aprobadas. Las reglas aprobadas son: solo en los bordes, confirmación de envolvente, sin entradas en el centro, riesgo definido antes de entrar.",journal:"DIARIO DEL ESTUDIANTE",journalNote:"Se guarda en este navegador, solo en este dispositivo — nada se envía a ningún servidor. El diario oficial de la Universidad es el diario de operaciones que está más abajo en esta página. Una ESPERA disciplinada es una decisión exitosa: regístrela también.",addNote:"Añadir nota a la última operación",logWait:"Registrar una ESPERA",clearJournal:"Borrar diario",jTime:"Hora",jTrade:"Operación",jResult:"Resultado (sim)",jNotes:"Error → Lección",riskLine:"El trading de futuros implica un riesgo sustancial de pérdida y no es adecuado para todos los inversionistas. Esto es educación y práctica estructurada, no asesoría financiera. El rendimiento pasado no es indicativo de resultados futuros.",simOnly:"Solo datos simulados — sin conexión a bróker, sin órdenes en vivo, sin dinero real.",scenarios:["Día de rango — práctica Estrategia B","Día de tendencia — práctica Estrategia A","Impulso de apertura → rango — práctica de disciplina"],wait:"ESPERA — el riesgo supera el presupuesto con este stop.",open:"ABIERTA",closed:"CERRADA",manual:"manual",stopHit:"stop",targetHit:"objetivo",waitText:"ESPERA — sin entrada (disciplina)",candleLbl:"vela de 1m",simTag:"SIMULADO",mistPh:"Error / equivocación",lessonPh:"Lección aprendida",divWarn:"⚠ DIVERGENTE — confirmación extra",sbRangeL:"Rango (15m completadas):",sbWidth:"ancho",sbPosP:"posición del precio",sbZoneL:"Zona:",sbEngL:"envolvente 5m:",engBull:"ENVOLVENTE ALCISTA (5m, completada)",engBear:"ENVOLVENTE BAJISTA (5m, completada)",engNone:"ninguna",sbNotEst:"Rango aún no establecido — menos de 8 velas de 15m completadas.",sbVBelow:"El ancho del rango está por debajo de su mínimo — no hay configuración de Estrategia B.",sbVMid:"CENTRO DEL RANGO — ZONA PROHIBIDA. Una ESPERA disciplinada es una decisión exitosa.",sbVUpper:"En el límite SUPERIOR. Cortos solo con confirmación envolvente + riesgo definido.",sbVLower:"En el límite INFERIOR. Largos solo con confirmación envolvente + riesgo definido.",sbVNear:"Cerca de un límite pero fuera de su zona de borde — espere el borde o la confirmación.",zoneUpper:"BORDE SUPERIOR",zoneLower:"BORDE INFERIOR",zoneMid:"CENTRO",zoneNear:"CERCA DEL BORDE"}
 };
 let LANG='en';
 const T=()=>I18N[LANG];
@@ -1123,22 +1174,30 @@ function drawChart(cv, candles, maxBars, pos, vwFull){
   const pad=(hi-lo)*0.08||1; hi+=pad; lo-=pad;
   const X=i=> 8 + i*((Wd-70)/Math.max(show.length-1,1));
   const Y=p=> 6 + (hi-p)/((hi-lo)||1)*(Ht-12);
-  ctx.strokeStyle='#1f1f1f'; ctx.fillStyle='#9a9486'; ctx.font='10px Verdana'; ctx.lineWidth=1;
+  ctx.fillStyle='#0a0a0b'; ctx.fillRect(0,0,Wd,Ht);
+  ctx.strokeStyle='#24272d'; ctx.fillStyle='#9a958a'; ctx.font='10px ui-monospace,Menlo,Consolas,monospace'; ctx.lineWidth=1;
   for(let g=0; g<=4; g++){ const p=lo+(hi-lo)*g/4, y=Y(p); ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(Wd-62,y); ctx.stroke(); ctx.fillText(fmt(p,2), Wd-58, y+3); }
+  for(let g=1; g<6; g++){ const x=(Wd-62)*g/6; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,Ht); ctx.stroke(); }
   const bw=Math.max(2,(Wd-70)/show.length*0.62);
-  show.forEach((c,i)=>{ const x=X(i); ctx.strokeStyle= c.c>=c.o? '#3fb97f':'#e4572e'; ctx.fillStyle=ctx.strokeStyle;
+  show.forEach((c,i)=>{ const x=X(i); ctx.strokeStyle= c.c>=c.o? '#6fa287':'#b0483e'; ctx.fillStyle=ctx.strokeStyle;
     ctx.beginPath(); ctx.moveTo(x,Y(c.h)); ctx.lineTo(x,Y(c.l)); ctx.stroke();
     ctx.fillRect(x-bw/2, Y(Math.max(c.o,c.c)), bw, Math.max(1, Math.abs(Y(c.o)-Y(c.c)))); });
-  ctx.lineWidth=1.6; ctx.strokeStyle='#ffffff'; ctx.beginPath();
+  ctx.lineWidth=1.6; ctx.strokeStyle='#f2eee3'; ctx.beginPath();
   ema.forEach((v,i)=>{ i? ctx.lineTo(X(i),Y(v)) : ctx.moveTo(X(i),Y(v)); }); ctx.stroke();
-  ctx.strokeStyle='#e4572e'; ctx.beginPath();
+  ctx.strokeStyle='#ef5350'; ctx.beginPath();
   vw.forEach((v,i)=>{ i? ctx.lineTo(X(i),Y(v)) : ctx.moveTo(X(i),Y(v)); }); ctx.stroke();
   if(pos){ ctx.setLineDash([5,4]); ctx.lineWidth=1.4;
-    ctx.strokeStyle='#EDE6D6'; ctx.beginPath(); ctx.moveTo(0,Y(pos.entry)); ctx.lineTo(Wd-62,Y(pos.entry)); ctx.stroke();
-    ctx.strokeStyle='#e4572e'; ctx.beginPath(); ctx.moveTo(0,Y(pos.sl)); ctx.lineTo(Wd-62,Y(pos.sl)); ctx.stroke();
-    ctx.strokeStyle='#3fb97f'; ctx.beginPath(); ctx.moveTo(0,Y(pos.tp)); ctx.lineTo(Wd-62,Y(pos.tp)); ctx.stroke(); ctx.setLineDash([]); }
-  ctx.fillStyle='#ffffff'; ctx.font='10px Verdana'; ctx.fillText('EMA21', 8, 14);
-  ctx.fillStyle='#e4572e'; ctx.fillText('VWAP', 52, 14);
+    ctx.strokeStyle='#e8d9b8'; ctx.beginPath(); ctx.moveTo(0,Y(pos.entry)); ctx.lineTo(Wd-62,Y(pos.entry)); ctx.stroke();
+    ctx.strokeStyle='#b0483e'; ctx.beginPath(); ctx.moveTo(0,Y(pos.sl)); ctx.lineTo(Wd-62,Y(pos.sl)); ctx.stroke();
+    ctx.strokeStyle='#6fa287'; ctx.beginPath(); ctx.moveTo(0,Y(pos.tp)); ctx.lineTo(Wd-62,Y(pos.tp)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font='bold 10px ui-monospace,Menlo,Consolas,monospace';
+    ctx.fillStyle='#e8d9b8'; ctx.fillText('ENTRY '+fmt(pos.entry), 8, Y(pos.entry)-4);
+    ctx.fillStyle='#e8a49b'; ctx.fillText('STOP '+fmt(pos.sl), 8, Y(pos.sl)-4);
+    ctx.fillStyle='#6fa287'; ctx.fillText('TARGET '+fmt(pos.tp), 8, Y(pos.tp)-4); }
+  ctx.font='bold 10px ui-monospace,Menlo,Consolas,monospace';
+  ctx.fillStyle='#f2eee3'; ctx.fillText('EMA21', 8, 14);
+  ctx.fillStyle='#ef5350'; ctx.fillText('VWAP', 52, 14);
+  ctx.fillStyle='#9a958a'; ctx.fillText('SIMULATED', Wd-138, 14);
 }
 function drawRsi(){
   /* One RSI14 panel under EACH price chart, calculated from that timeframe's
@@ -1149,8 +1208,8 @@ function drawRsi(){
     ctx.clearRect(0,0,Wd,Ht);
     const closes=aggregate(vis(),cfg[0]).map(c=>c.c), r=rsiSeries(closes,14);
     const show=r.slice(-60);
-    ctx.strokeStyle='#1f1f1f'; ctx.lineWidth=1; [30,50,70].forEach(lv=>{ const y=6+(100-lv)/100*(Ht-12); ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(Wd,y); ctx.stroke(); ctx.fillStyle='#9a9486'; ctx.font='10px Verdana'; ctx.fillText(lv,4,y-2); });
-    ctx.strokeStyle='#C9A227'; ctx.lineWidth=1.6; ctx.beginPath(); let started=false;
+    ctx.fillStyle='#0a0a0b'; ctx.fillRect(0,0,Wd,Ht); ctx.strokeStyle='#24272d'; ctx.lineWidth=1; [30,50,70].forEach(lv=>{ const y=6+(100-lv)/100*(Ht-12); ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(Wd,y); ctx.stroke(); ctx.fillStyle='#9a958a'; ctx.font='10px ui-monospace,Menlo,Consolas,monospace'; ctx.fillText(lv,4,y-2); });
+    ctx.strokeStyle='#c9a227'; ctx.lineWidth=1.6; ctx.beginPath(); let started=false;
     show.forEach((v,i)=>{ if(v===null) return; const x=8+i*((Wd-16)/Math.max(show.length-1,1)), y=6+(100-v)/100*(Ht-12); started? ctx.lineTo(x,y):ctx.moveTo(x,y); started=true; });
     ctx.stroke();
     const last=r[r.length-1]; const el=$(cfg[2]); if(el) el.textContent = (last===null||last===undefined)? 'RSI —':'RSI '+fmt(last,1);
@@ -1270,8 +1329,8 @@ function render(){
   $('candleCount').textContent=T().candleLbl+' '+state.t+' / '+series().length+' · '+T().simTag;
   renderTicket(); renderGates(); renderSB();
 }
-function pause(){ state.playing=false; if(state.timer){ clearInterval(state.timer); state.timer=null; } $('btnPlay').innerHTML='▶ <span data-i18n="play">'+T().play+'</span>'; }
-function play(){ if(state.playing) return pause(); state.playing=true; $('btnPlay').innerHTML='⏸ <span data-i18n="pause">'+T().pause+'</span>';
+function pause(){ state.playing=false; if(state.timer){ clearInterval(state.timer); state.timer=null; } $('btnPlay').innerHTML='<span data-i18n="play">'+T().play+'</span>'; }
+function play(){ if(state.playing) return pause(); state.playing=true; $('btnPlay').innerHTML='<span data-i18n="pause">'+T().pause+'</span>';
   state.timer=setInterval(advance, parseInt($('speed').value)); }
 function loadScenario(){
   state.scn=SCENARIOS[parseInt($('scenario').value)||0];
