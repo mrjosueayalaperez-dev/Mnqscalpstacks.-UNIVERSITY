@@ -104,7 +104,7 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 <p id="feedback" role="status" aria-live="polite"></p>
 <h3>Risk Lab</h3><div class="grid" style="grid-template-columns:1fr 1fr">
 <label>Entry<input id="entry" type="number" step="0.25" value="27442.50"></label><label>Stop<input id="stopP" type="number" step="0.25" value="27422.50"></label>
-<label>Target<input id="target" type="number" step="0.25" value="27482.50"></label><label>Max planned risk $<input id="cap" type="number" value="369"></label></div>
+<label>Target<input id="target" type="number" step="0.25" value="27482.50"></label><label>Max planned risk $ (hard cap)<input id="cap" type="number" value="369" min="369" max="369" readonly aria-readonly="true"></label><label>Est. fees + slippage $<input id="fees" type="number" step="0.5" min="0" value="4"></label></div>
 <p id="riskOut" role="status"></p>
 </div>
 <aside class="sidepic" aria-label="Teacher side picture"><img src="gv2-en.jpg" alt="M&Q teacher guiding the simulator">
@@ -215,11 +215,13 @@ const sc=SCENARIOS[scenarioIdx%SCENARIOS.length];const why=lang==="es"?sc.explai
 const msg=(ok?(lang==="es"?"Correcto. ":"Correct. "):(lang==="es"?`Revisa: la respuesta disciplinada era ${scenario.toUpperCase()}. `:`Review: the disciplined answer was ${scenario.toUpperCase()}. `))+why+(lang==="es"?" Registrado en tu diario de práctica.":" Journaled in your practice log.");
 $("feedback").textContent=msg;$("guideText").textContent=msg;speak(msg);
 try{const j=JSON.parse(localStorage.getItem("mqu.sim.journal.v1")||"[]");j.push({at:new Date().toISOString(),call:b.dataset.call,answer:scenario,ok});localStorage.setItem("mqu.sim.journal.v1",JSON.stringify(j))}catch(e){}renderLearning();});
-function risk(){const e=+$("entry").value,s=+$("stopP").value,t=+$("target").value,cap=+$("cap").value;
-const rp=Math.abs(e-s),tp=Math.abs(t-e),risk$=rp*2,rew=tp*2,rr=rp?tp/rp:0;
-const invalid=!(e>0&&s>0&&t>0&&cap>0)||rp===0;
-$("riskOut").innerHTML=invalid?"<b>NO TRADE — invalid inputs.</b>":`1 MNQ educational size · Risk ${rp.toFixed(2)} pts = <b>$${risk$.toFixed(2)}</b> · Reward ${tp.toFixed(2)} pts = $${rew.toFixed(2)} · R:R ${rr.toFixed(2)} · Cap $${cap} ${risk$>cap?"· <b>OVER CAP — NO TRADE</b>":"· within cap"}<br><span class="small">Contract math only ($2/point/MNQ); fees and slippage excluded — real planned risk must include them. Education only.</span>`;}
-["entry","stopP","target","cap"].forEach(id=>$(id).oninput=risk);
+function risk(){const e=+$("entry").value,s=+$("stopP").value,t=+$("target").value,cap=369;
+if($("cap").value!=="369")$("cap").value="369";
+const feesRaw=parseFloat(($("fees")||{}).value),fees=feesRaw>=0?feesRaw:0;
+const rp=Math.abs(e-s),tp=Math.abs(t-e),risk$=rp*2+fees,rew=tp*2-fees,rr=risk$>0?rew/risk$:0;
+const invalid=!(e>0&&s>0&&t>0)||rp===0||tp===0;
+$("riskOut").innerHTML=invalid?"<b>NO TRADE — invalid inputs.</b>":(lang==="es"?`Tamaño educativo: exactamente 1 MNQ · Riesgo ${rp.toFixed(2)} pts + $${fees.toFixed(2)} comisiones/deslizamiento = <b>$${risk$.toFixed(2)}</b> · Recompensa neta $${rew.toFixed(2)} · R:R ${rr.toFixed(2)} · Límite duro $${cap} ${risk$>cap?"· <b>SOBRE EL LÍMITE — NO OPERAR</b>":"· dentro del límite"}<br><span class="small">Riesgo planificado incluye comisiones y deslizamiento estimados ($2/punto/MNQ). Nunca amplíes el stop para ajustarlo. Solo educación.</span>`:`Educational size: exactly 1 MNQ · Risk ${rp.toFixed(2)} pts + $${fees.toFixed(2)} fees/slippage = <b>$${risk$.toFixed(2)}</b> · Net reward $${rew.toFixed(2)} · R:R ${rr.toFixed(2)} · Hard cap $${cap} ${risk$>cap?"· <b>OVER CAP — NO TRADE</b>":"· within cap"}<br><span class="small">Planned risk includes estimated fees and slippage ($2/point/MNQ). Never widen the stop to fit. Education only.</span>`);}
+["entry","stopP","target","cap","fees"].forEach(id=>$(id).oninput=risk);
 /* learning center */
 function renderLearning(){let p1={};try{p1=JSON.parse(localStorage.getItem("mqu.p1.v1")||"{}")}catch(e){}
 if(sample)p1={"module-1":{answers:{0:true,1:true,2:true,3:true,4:true},total:5},"module-2":{answers:{0:true,1:true,2:false},total:5},"module-6":{answers:{0:true},total:5}};
