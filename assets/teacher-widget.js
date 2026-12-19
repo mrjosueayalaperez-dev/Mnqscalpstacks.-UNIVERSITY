@@ -13,6 +13,12 @@
    (education). Trader Intelligence lives separately in the Command Center
    dashboard slot (paper, operator viewing) — students practice in
    simulation here; the teacher never trades and never gives signals.
+   Permissions: education-only. The teacher has no access to any student
+   journal, operator controls, or trading/account systems, and cannot
+   place trades. Source: answers are drawn from the published M&Q
+   University Phase I curriculum (module cited in the answer).
+   Availability: if live intelligence/context is unknown or unavailable,
+   the teacher labels it unavailable and never fabricates an answer.
    Free education · simulation only · no broker · no profit promises. */
 (function () {
   "use strict";
@@ -141,8 +147,8 @@
     }
     if (/(live ai|ia en vivo|are you ai|eres ia|connect|conectad|api key|clave api|chatgpt|real ai)/.test(q)) {
       return { text: es ?
-        "Honestidad primero: hoy funciono en modo guiado (scripted fallback), sin IA conversacional en vivo y sin claves en tu navegador. Cuando se apruebe la inteligencia en vivo, correrá del lado del servidor — M&Q AI Connect carga el trabajo de los agentes y yo soy solo tu interfaz. Si Connect no está disponible, te lo diré; nunca inventaré resultados de agentes." :
-        "Honesty first: today I run in scripted fallback mode, with no live conversational AI and no keys in your browser. When live intelligence is approved, it will run server-side — M&Q AI Connect carries the agent workload and I am only your interface. If Connect is unavailable I will say so; I will never fabricate agent results." };
+        "Honestidad primero: hoy funciono en modo guiado (scripted fallback), sin IA conversacional en vivo y sin claves en tu navegador. Cuando se apruebe la inteligencia en vivo, correrá del lado del servidor — M&Q AI Connect carga el trabajo de los agentes y yo soy solo tu interfaz. Si Connect no está disponible o algo es desconocido, te lo diré y lo etiquetaré como no disponible; nunca inventaré resultados de agentes. Soy solo educación: sin acceso a tu diario, controles del operador ni sistemas de trading. Fuente: currículo publicado de la Fase I de M&Q University." :
+        "Honesty first: today I run in scripted fallback mode, with no live conversational AI and no keys in your browser. When live intelligence is approved, it will run server-side — M&Q AI Connect carries the agent workload and I am only your interface. If Connect is unavailable or something is unknown, I will say so and label it unavailable; I will never fabricate agent results. I am education-only: no access to your journal, operator controls, or trading systems. Source: the published M&Q University Phase I curriculum." };
     }
     if (/(two intelligences|dos inteligencias|trader intelligence|inteligencia trader|teacher intelligence|inteligencia docente|dashboard|command center|panel de control|agents|agentes)/.test(q)) {
       return { text: twoIntelligences(es), action: wantsGo ? "goto-trader" : null, href: "training-mode.html#p-real-dashboard" };
