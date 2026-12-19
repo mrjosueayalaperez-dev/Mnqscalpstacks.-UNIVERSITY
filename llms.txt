@@ -11,6 +11,7 @@
 - [Newsroom](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/newsroom.html): Dated official announcements.
 - [FAQ](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/faq.html)
 - [Learning Center / Centro de Aprendizaje](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/learning-center.html): Integrated teacher preview.
+- [Command Center Training Mode / Modo de Entrenamiento](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/training-mode.html): Simulated Command Center classroom — guided tour, 15m/5m/1m simulated charts, floating teacher EN/ES, Confirm/Wait/Reject practice, Risk Lab ($369/trade, $600/day, 1 MNQ). Simulation only: no broker, no Apex, no real orders, no production controls, no profit promises. The separate real Command Center dashboard (paper) is linked from the page for founder/operator viewing only; students practice in simulation only. M&Q AI Connect is not live-connected (0 live); teacher answers use a labeled scripted fallback.
 
 ## Phase I lessons (free, simulated practice only)
 - [Phase I index (EN)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/phase-1/)
