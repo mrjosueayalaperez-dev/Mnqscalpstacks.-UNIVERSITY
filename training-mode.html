@@ -109,6 +109,14 @@ button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visibl
  #p-sim{scroll-margin-bottom:320px}
 }
 </style>
+
+<style>
+/* M&Q teacher idle movement: subtle side-to-side sway, like a person on a video call. */
+@keyframes mqTeacherSway{0%,100%{transform:translate(-3px,0) rotate(-1.1deg) scale(1.03)}50%{transform:translate(3px,-2px) rotate(1.1deg) scale(1.03)}}
+#avatar{transform-origin:50% 85%;animation:mqTeacherSway 7s ease-in-out infinite;will-change:transform}
+#avatar.speaking{animation:pulse 1.1s ease-in-out infinite,mqTeacherSway 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#avatar{animation:none!important;transform:none}}
+</style>
 </head>
 <body>
 <div class="banner"><span data-en="🎓 TRAINING MODE — SIMULATION ONLY" data-es="🎓 MODO ENTRENAMIENTO — SOLO SIMULACIÓN">🎓 TRAINING MODE — SIMULATION ONLY</span>
