@@ -59,7 +59,15 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 #simulator .brief-steps b{display:block;font-size:10.5px;color:#c9a227;text-transform:uppercase;letter-spacing:.14em}
 #simulator .sim-tag{display:block;margin-top:10px;background:#b0483e;color:#fff;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px;border-radius:4px}
 @media(max-width:760px){#simulator .tfgrid{grid-template-columns:1fr}#simulator .sidepic{position:static;order:-1;display:grid;grid-template-columns:96px 1fr;gap:6px 12px;align-items:start}#simulator .sidepic img{width:96px;height:96px;margin:0}#simulator .sidepic .sim-tag{grid-column:1/-1}#simulator .simwrap{display:flex;flex-direction:column}}
-</style></head><body>
+</style>
+<style>
+/* M&Q teacher idle movement: subtle side-to-side sway, like a person on a video call. */
+@keyframes mqTeacherSway{0%,100%{transform:translate(-3px,0) rotate(-1.1deg) scale(1.03)}50%{transform:translate(3px,-2px) rotate(1.1deg) scale(1.03)}}
+#simulator .sidepic img,.sidepic img{transform-origin:50% 85%;animation:mqTeacherSway 7s ease-in-out infinite;will-change:transform}
+
+@media (prefers-reduced-motion:reduce){#simulator .sidepic img,.sidepic img{animation:none!important;transform:none}}
+</style>
+</head><body>
 <header><div class="brand">M&amp;Q UNIVERSITY · LEARNING CENTER</div><nav aria-label="University">
 <a href="./">Home</a><a href="platform.html">Platform</a><a href="teacher-studio.html">Teacher Studio</a><a href="training-mode.html">Training Mode · Modo de Entrenamiento</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="newsroom.html">Newsroom</a><a href="#teacher">Teacher</a><a href="#simulator">Simulator</a><a href="#learning">Learning Center</a><a href="#ask">Ask</a>
 <button class="ghost" id="langBtn" aria-label="Cambiar a español">ES</button></nav></header>

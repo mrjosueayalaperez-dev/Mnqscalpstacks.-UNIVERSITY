@@ -197,6 +197,14 @@ footer .legacy{font-family:var(--mono);font-size:.85rem;color:var(--gold2);font-
   .bubble h3{font-size:1.28rem}
 }
 </style>
+
+<style>
+/* M&Q teacher idle movement: subtle side-to-side sway, like a person on a video call. */
+@keyframes mqTeacherSway{0%,100%{transform:translate(-3px,0) rotate(-1.1deg) scale(1.03)}50%{transform:translate(3px,-2px) rotate(1.1deg) scale(1.03)}}
+.teacher img{transform-origin:50% 85%;animation:mqTeacherSway 7s ease-in-out infinite;will-change:transform}
+.teacher.speaking img{animation-duration:4.5s}
+@media (prefers-reduced-motion:reduce){.teacher img{animation:none!important;transform:none}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">

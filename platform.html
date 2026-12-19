@@ -143,6 +143,14 @@ a{color:var(--amber)}
 #avatarBox.speaking #profAvatar{animation:none}
 #profAvatar{border-radius:4px!important;border:1px solid #24272d}
 </style>
+
+<style>
+/* M&Q teacher idle movement: subtle side-to-side sway, like a person on a video call. */
+@keyframes mqTeacherSway{0%,100%{transform:translate(-3px,0) rotate(-1.1deg) scale(1.03)}50%{transform:translate(3px,-2px) rotate(1.1deg) scale(1.03)}}
+#mqSim .teacher-rail img,#profAvatar{transform-origin:50% 85%;animation:mqTeacherSway 7s ease-in-out infinite;will-change:transform}
+#avatarBox.speaking #profAvatar{animation:mqTeacherSway 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#mqSim .teacher-rail img,#profAvatar{animation:none!important;transform:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
