@@ -4,14 +4,18 @@ Founder-approved half of the two-intelligences build (Dec 19, 2026).
 
 ## Two intelligences, two jobs
 
-| | Teacher Intelligence | Trader Intelligence |
+| | Teacher Intelligence | THE ENFORCER (ES: EL EJECUTOR) |
 |---|---|---|
 | Lives | M&Q University (this repo, GitHub Pages) | Command Center dashboard slot (separate) |
 | Job | Teach the curriculum EN/ES, conversational Q&A by voice/text, guide simulation | Operator paper-trading side, fed by its agents |
 | Students | Learn + practice here, simulation only | Not a student classroom; operator viewing |
 | Signals / trading | Never | Paper only, behind its own gates |
 
-The University links to the Trader slot through
+Renamed by the founder Dec 19, 2026: "the Teacher and the Enforcer" —
+the dashboard intelligence is **THE ENFORCER** (ES: **EL EJECUTOR**),
+no longer "Trader Intelligence" in University copy (the old name is
+still understood as a question alias). The University links to the
+Enforcer slot through
 `training-mode.html#p-real-dashboard`, where the founder/operator-viewing
 warning and the paper dashboard link already live. Students are never sent
 straight into operator controls from a lesson.
@@ -31,7 +35,7 @@ straight into operator controls from a lesson.
     published 8-module curriculum, and accepts structured simulator context
     via `window.MQTeacher.setContext({...})` / `setLesson(...)`.
   - Quick-question chips (curriculum, two intelligences, why wait, risk).
-  - Two-intelligences explanation + Trader dashboard slot button.
+  - Two-intelligences explanation + THE ENFORCER dashboard slot button.
   - Guardrails, checked before any topic answer: no live prices, no
     signals, no profit promises, no broker, no personal financial advice;
     simulator answers use only supplied context or say context is missing.
@@ -89,3 +93,30 @@ Rules that do not move:
   widget is not duplicated there.
 - Voice quality depends on the device's built-in voices; character voice
   remains a separate improvement item.
+
+## Dec 19 follow-up fixes (Enforcer rename, Risk Lab, persistence)
+
+- Rename: University copy now says **THE ENFORCER** (ES: **EL EJECUTOR
+  (THE ENFORCER)**) everywhere the dashboard intelligence is named
+  (`index.html`, `assets/teacher-widget.js` EN/ES answers + slot button).
+  The old name remains only as an understood question alias.
+- Risk Lab hard enforcement ($369 / exactly 1 MNQ / fees included):
+  - `teacher-studio.html` — contracts locked to 1 MNQ, cap locked to
+    $369 (readonly; code forces 369/1 even if the DOM is edited),
+    estimated fees + slippage input (default $4) included in planned
+    risk and net reward, "contracts allowed" never above 1, verdict
+    NO TRADE / NO OPERAR over $369. EN/ES.
+  - `learning-center.html` — same hard cap + fees input (default $4),
+    EN/ES verdict text; fees were previously excluded.
+  - `training-mode.html` — already $369/1 MNQ/fees; now negative or
+    zero stop/fees inputs are invalid (NO TRADE), closing the
+    negative-fees bypass.
+  - Boundary: 182.5 pts × $2 + $4 fees = $369.00 passes; 183 pts =
+    $370.00 is NO TRADE. Never widen the stop to fit.
+  - Note: `platform.html` generic sizing lessons (ES/NQ/MES examples)
+    are curriculum math, not the Risk Lab verdict, and were left as-is.
+- Teacher Studio persistence: browser-only progress under the distinct
+  key `mqu.teacherStudio.v1` (language, phase/lesson, visited lessons,
+  quiz index/score/choice/done), validated and clamped on load,
+  storage failures ignored. No account, nothing leaves the device,
+  no journal schema touched.

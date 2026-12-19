@@ -25,10 +25,11 @@ test("page context detects module + Spanish page", () => {
   assert.equal(detectPageContext("/training-mode.html").page, "training-mode");
 });
 
-test("two intelligences explained EN/ES, trader slot linked only on request", () => {
+test("two intelligences explained EN/ES, THE ENFORCER slot linked only on request", () => {
   const en = answerQuestion("Explain the two intelligences", {}, "en");
   assert.match(en.text, /Teacher Intelligence/);
-  assert.match(en.text, /Trader Intelligence/);
+  assert.match(en.text, /THE ENFORCER/);
+  assert.doesNotMatch(en.text, /Trader Intelligence/);
   assert.match(en.text, /never give signals/);
   assert.equal(en.action, null);
   const go = answerQuestion("Open the dashboard", {}, "en");
@@ -36,7 +37,8 @@ test("two intelligences explained EN/ES, trader slot linked only on request", ()
   assert.equal(go.href, "training-mode.html#p-real-dashboard");
   const es = answerQuestion("Explica las dos inteligencias", {}, "es");
   assert.match(es.text, /Inteligencia Docente/);
-  assert.match(es.text, /Inteligencia Trader/);
+  assert.match(es.text, /EL EJECUTOR \(THE ENFORCER\)/);
+  assert.doesNotMatch(es.text, /Inteligencia Trader/);
   assert.match(twoIntelligences(false), /simulation only/);
 });
 

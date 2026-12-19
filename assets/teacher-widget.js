@@ -10,7 +10,7 @@
    When context is missing the teacher says so instead of inventing chart
    observations, prices, signals, or results.
    Two intelligences: Teacher Intelligence lives here in the University
-   (education). Trader Intelligence lives separately in the Command Center
+   (education). THE ENFORCER lives separately in the Command Center
    dashboard slot (paper, operator viewing) — students practice in
    simulation here; the teacher never trades and never gives signals.
    Permissions: education-only. The teacher has no access to any student
@@ -97,7 +97,7 @@
   var T = {
     en: { title: "M&Q Teacher", mode: "TEACHER INTELLIGENCE · SCRIPTED FALLBACK — live AI not connected",
       ask: "Ask… e.g. What should I study next?", send: "Ask", mic: "Mic", stop: "Stop",
-      sim: "Take me to the simulator", trader: "Trader Intelligence — dashboard slot (paper, operator viewing)",
+      sim: "Take me to the simulator", trader: "THE ENFORCER — dashboard slot (paper, operator viewing)",
       context: "Context", listening: "Listening…", speaking: "Speaking", idle: "Ready",
       unsupportedMic: "Mic isn't supported in this browser — type your question instead.",
       micDenied: "Mic permission was not granted — type your question instead.",
@@ -106,7 +106,7 @@
       greeting: "Hello, I am your M&Q University teacher. Ask me about the curriculum, this lesson, or the simulator — by voice or text. Education before execution. Knowledge is the legacy." },
     es: { title: "Maestro M&Q", mode: "INTELIGENCIA DOCENTE · MODO GUIADO — IA en vivo no conectada",
       ask: "Pregunta… ej. ¿Qué debo estudiar después?", send: "Preguntar", mic: "Micrófono", stop: "Detener",
-      sim: "Llévame al simulador", trader: "Inteligencia Trader — espacio del panel (paper, vista del operador)",
+      sim: "Llévame al simulador", trader: "EL EJECUTOR (THE ENFORCER) — espacio del panel (paper, vista del operador)",
       context: "Contexto", listening: "Escuchando…", speaking: "Hablando", idle: "Listo",
       unsupportedMic: "El micrófono no funciona en este navegador — escribe tu pregunta.",
       micDenied: "No se concedió permiso de micrófono — escribe tu pregunta.",
@@ -118,8 +118,8 @@
 
   function twoIntelligences(es) {
     return es ?
-      "Dos inteligencias, dos trabajos separados. Yo soy la Inteligencia Docente: vivo aquí en M&Q University, enseño el currículo en inglés y español, y te guío en la simulación. La Inteligencia Trader vive aparte, en el espacio del panel Command Center: es el lado de paper trading del operador, alimentado por sus agentes, y no es un aula para estudiantes. Aquí nunca doy señales ni opero; los estudiantes practican solo en simulación. El botón de abajo abre la explicación y el enlace de ese espacio." :
-      "Two intelligences, two separate jobs. I am the Teacher Intelligence: I live here in M&Q University, teach the curriculum in English and Spanish, and guide you in simulation. The Trader Intelligence lives separately, in the Command Center dashboard slot: that is the operator's paper-trading side, fed by its agents, and it is not a student classroom. Here I never give signals and never trade; students practice in simulation only. The button below opens the explanation and link for that slot.";
+      "Dos inteligencias, dos trabajos separados. Yo soy la Inteligencia Docente: vivo aquí en M&Q University, enseño el currículo en inglés y español, y te guío en la simulación. EL EJECUTOR (THE ENFORCER) vive aparte, en el espacio del panel Command Center: es el lado de paper trading del operador, alimentado por sus agentes, y no es un aula para estudiantes. Aquí nunca doy señales ni opero; los estudiantes practican solo en simulación. El botón de abajo abre la explicación y el enlace de ese espacio." :
+      "Two intelligences, two separate jobs. I am the Teacher Intelligence: I live here in M&Q University, teach the curriculum in English and Spanish, and guide you in simulation. THE ENFORCER lives separately, in the Command Center dashboard slot: that is the operator's paper-trading side, fed by its agents, and it is not a student classroom. Here I never give signals and never trade; students practice in simulation only. The button below opens the explanation and link for that slot.";
   }
 
   /* ---- Context-grounded answers (pure; unit-testable) ----
@@ -150,7 +150,7 @@
         "Honestidad primero: hoy funciono en modo guiado (scripted fallback), sin IA conversacional en vivo y sin claves en tu navegador. Cuando se apruebe la inteligencia en vivo, correrá del lado del servidor — M&Q AI Connect carga el trabajo de los agentes y yo soy solo tu interfaz. Si Connect no está disponible o algo es desconocido, te lo diré y lo etiquetaré como no disponible; nunca inventaré resultados de agentes. Soy solo educación: sin acceso a tu diario, controles del operador ni sistemas de trading. Fuente: currículo publicado de la Fase I de M&Q University." :
         "Honesty first: today I run in scripted fallback mode, with no live conversational AI and no keys in your browser. When live intelligence is approved, it will run server-side — M&Q AI Connect carries the agent workload and I am only your interface. If Connect is unavailable or something is unknown, I will say so and label it unavailable; I will never fabricate agent results. I am education-only: no access to your journal, operator controls, or trading systems. Source: the published M&Q University Phase I curriculum." };
     }
-    if (/(two intelligences|dos inteligencias|trader intelligence|inteligencia trader|teacher intelligence|inteligencia docente|dashboard|command center|panel de control|agents|agentes)/.test(q)) {
+    if (/(two intelligences|dos inteligencias|the enforcer|enforcer|el ejecutor|ejecutor|trader intelligence|inteligencia trader|teacher intelligence|inteligencia docente|dashboard|command center|panel de control|agents|agentes)/.test(q)) {
       return { text: twoIntelligences(es), action: wantsGo ? "goto-trader" : null, href: "training-mode.html#p-real-dashboard" };
     }
     if (/(simulator|simulador|training mode|modo de entrenamiento|practice|practicar)/.test(q) && wantsGo) {

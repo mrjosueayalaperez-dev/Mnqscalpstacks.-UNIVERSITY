@@ -567,11 +567,13 @@ function playPath(s,positionOpen){
 
 /* ---------- Risk Lab ---------- */
 function riskCalc(){
-  var pts=parseFloat(document.getElementById("riskStop").value)||0;
-  var fees=parseFloat(document.getElementById("riskFees").value)||0;
+  var pts=parseFloat(document.getElementById("riskStop").value);
+  var fees=parseFloat(document.getElementById("riskFees").value);
   var contracts=parseFloat((document.getElementById("riskContracts")||{}).value)||0;
-  var risk=pts*PT*contracts+fees,ok=risk<=CAP&&contracts===1;
-  document.getElementById("riskOut").textContent=money(risk)+" ("+contracts+" MNQ × "+pts+" pts × $2 + "+money(fees)+" fees/slippage)";
+  var valid=pts>0&&fees>=0&&contracts===1;
+  if(!(pts>0))pts=0; if(!(fees>=0))fees=0;
+  var risk=pts*PT*1+fees,ok=valid&&risk<=CAP;
+  document.getElementById("riskOut").textContent=money(risk)+" (1 MNQ × "+pts+" pts × $2 + "+money(fees)+" fees/slippage)";
   document.getElementById("riskVerdict").innerHTML=ok
     ?"<b class='up'>✓ "+T("Inside the $369 cap.","Dentro del límite de $369.")+"</b> "+T("Risk is defined before entry. Daily training limit $600 still applies.","El riesgo se define antes de entrar. El límite diario de entrenamiento de $600 sigue aplicando.")
     :"<b class='dn'>✕ NO TRADE — "+T("over the $369 cap or not exactly 1 MNQ: REJECT and journal.","sobre el límite de $369 o no es exactamente 1 MNQ: RECHAZAR y registrar.")+"</b> "+T("Never widen the stop to fit, and never break the cap for a clean-looking setup.","Nunca amplíes el stop para ajustarlo, y nunca rompas el límite por una configuración que se ve limpia.");

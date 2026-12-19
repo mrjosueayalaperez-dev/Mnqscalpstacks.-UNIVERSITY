@@ -345,8 +345,9 @@ footer .legacy{font-family:var(--mono);font-size:.85rem;color:var(--gold2);font-
         <div class="field"><label data-i="fEntry">Entry</label><input id="inEntry" type="number" step="0.25" value="27442.50"></div>
         <div class="field"><label data-i="fStop">Stop · invalidation</label><input id="inStop" type="number" step="0.25" value="27422.50"></div>
         <div class="field"><label data-i="fTarget">Target</label><input id="inTarget" type="number" step="0.25" value="27482.50"></div>
-        <div class="field"><label data-i="fContracts">Contracts</label><input id="inContracts" type="number" step="1" min="1" value="1"></div>
-        <div class="field"><label data-i="fCap">Max planned risk ($)</label><input id="inCap" type="number" step="1" min="1" value="369"></div>
+        <div class="field"><label data-i="fContracts">Contracts (hard rule: 1 MNQ)</label><input id="inContracts" type="number" step="1" min="1" max="1" value="1" readonly aria-readonly="true"></div>
+        <div class="field"><label data-i="fCap">Max planned risk ($)</label><input id="inCap" type="number" step="1" min="369" max="369" value="369" readonly aria-readonly="true"></div>
+        <div class="field"><label data-i="fFees">Est. fees + slippage ($)</label><input id="inFees" type="number" step="0.5" min="0" value="4"></div>
       </div>
       <div class="results">
         <div class="result"><b id="rRiskPts">—</b><span data-i="rRiskPts">Risk (pts)</span></div>
@@ -403,9 +404,9 @@ voiceUnsupported:"Speech is not supported in this browser — every lesson remai
 lgEntry:"Entry / boundary",lgStop:"Stop · invalidation",lgTarget:"Target",play:"Play demonstration",speak:"Speak lesson",stopSpeak:"Stop voice",
 prev:"Back",next:"Next lesson",yourCall:"Your call, student",yourCallSub:"Study the chart, then decide like a disciplined trader. There is no order here — only judgment.",
 confirm:"Confirm",wait:"Wait",reject:"Reject",ask:"Ask",mic:"Speak",askPh:"Ask about stops, targets, candles, risk…",
-riskTitle:"Risk Lab — stop, target, size",riskSub:"Plan the trade before the trade. MNQ moves $2 per point per contract. If the planned risk breaks your cap, the answer is no trade — never widen the stop to fit.",
-long:"Long",short:"Short",fEntry:"Entry",fStop:"Stop · invalidation",fTarget:"Target",fContracts:"Contracts",fCap:"Max planned risk ($)",
-rRiskPts:"Risk (pts)",rRiskUsd:"Planned risk",rRR:"Reward : risk",rReward:"Target value",rSize:"Max contracts in cap",rDaily:"Of risk cap used",
+riskTitle:"Risk Lab — stop, target, size",riskSub:"Plan the trade before the trade. Hard rule: exactly 1 MNQ, maximum planned risk $369 per trade including estimated fees and slippage. If planned risk breaks $369, the answer is NO TRADE — never widen the stop to fit.",
+long:"Long",short:"Short",fEntry:"Entry",fStop:"Stop · invalidation",fTarget:"Target",fContracts:"Contracts (hard rule: 1 MNQ)",fCap:"Max planned risk — hard cap ($)",fFees:"Est. fees + slippage ($)",
+rRiskPts:"Risk (pts)",rRiskUsd:"Planned risk",rRR:"Reward : risk",rReward:"Target value",rSize:"Contracts allowed (hard max)",rDaily:"Of risk cap used",
 quizTitle:"Knowledge check",quizSub:"Four questions. Answer like your capital depends on it — because one day it will.",restart:"Restart check",
 phaseWord:"Phase",lessonWord:"Lesson",ofWord:"of",doneTag:"✓ PHASE COMPLETE",
 heroTitle:'Education before execution.<br><em>Discipline before profit.</em>',
@@ -415,8 +416,8 @@ correctCall:"Correct judgment. ",wrongCall:"Not yet — and that is exactly why 
 quizOf:function(a,b){return "Question "+a+" of "+b},quizScore:function(a,b){return "Score: "+a+" / "+b},
 quizNext:"Next question →",quizFinish:"See my result",quizDone:function(a,b){return a===b?"Perfect score. Discipline looks good on you, student.":"You scored "+a+" of "+b+". Review the phases and try again — knowledge before ego."},
 micNo:"Voice input is not supported in this browser. Type your question instead — I read just as well.",
-riskOk:function(r,c){return "✓ Within your cap: planned risk $"+r+" of $"+c+". Stop and target are defined before entry — that is a plan."},
-riskOver:function(r,c){return "✕ Over your cap: planned risk $"+r+" exceeds $"+c+". Reduce size or skip the trade. Never widen the stop to make it fit."},
+riskOk:function(r,c){return "✓ Within the hard $369 cap: planned risk $"+r+" of $"+c+" (1 MNQ, fees/slippage included). Stop and target are defined before entry — that is a plan."},
+riskOver:function(r,c){return "✕ NO TRADE — planned risk $"+r+" exceeds the hard $369 cap ($"+c+"). Exactly 1 MNQ, fees/slippage included. Skip the trade; never widen the stop to make it fit."},
 riskBad:"Check your levels: for a long, stop must be below entry and target above; for a short, the reverse.",
 chips:["What is invalidation?","Explain the stop","Why wait?","What is an engulfing candle?"]},
 es:{navLearning:"Centro de Aprendizaje",navAbout:"Acerca de",navFaq:"Preguntas frecuentes",navNews:"Noticias",navCurr:"Currículo",navRisk:"Laboratorio de Riesgo",navQuiz:"Verificación",ticker:"EDUCACIÓN EN FUTUROS MNQ  ◆  SOLO GRÁFICOS SIMULADOS  ◆  SIN BRÓKER CONECTADO  ◆  SIN PROMESAS DE GANANCIAS  ◆  EL CONOCIMIENTO ES EL LEGADO",eyebrow:"EDUCACIÓN GRATUITA DE FUTUROS · ENGLISH / ESPAÑOL",startLesson:"Comenzar la lección",openRisk:"Abrir el Laboratorio de Riesgo",statPhases:"Fases",statLessons:"Lecciones habladas",statLang:"Bilingüe",statCost:"Educación gratuita",instructorChip:"INSTRUCTOR",simChip:"GRÁFICO SIMULADO",currHead:"Currículo",currSub:"Cuatro fases. Domina cada una antes de pasar a la siguiente.",toolsHead:"Herramientas del trader",toolsSub:"Planifica el riesgo. Demuestra el conocimiento. Entonces — y solo entonces — practica.",voice:"Voz activada",voiceOff:"Voz desactivada",progress:"Tu progreso",teacherName:"Tu instructor de M&Q",
@@ -431,9 +432,9 @@ voiceUnsupported:"Este navegador no admite voz — cada lección se puede leer e
 lgEntry:"Entrada / límite",lgStop:"Stop · invalidación",lgTarget:"Objetivo",play:"Ver demostración",speak:"Escuchar lección",stopSpeak:"Detener voz",
 prev:"Atrás",next:"Siguiente lección",yourCall:"Tu decisión, estudiante",yourCallSub:"Estudia el gráfico y decide como un trader disciplinado. Aquí no hay órdenes — solo criterio.",
 confirm:"Confirmar",wait:"Esperar",reject:"Rechazar",ask:"Preguntar",mic:"Hablar",askPh:"Pregunta sobre stops, objetivos, velas, riesgo…",
-riskTitle:"Laboratorio de riesgo — stop, objetivo, tamaño",riskSub:"Planifica la operación antes de operar. El MNQ se mueve $2 por punto por contrato. Si el riesgo planificado supera tu límite, la respuesta es no operar — nunca amplíes el stop para que encaje.",
-long:"Largo",short:"Corto",fEntry:"Entrada",fStop:"Stop · invalidación",fTarget:"Objetivo",fContracts:"Contratos",fCap:"Riesgo máximo planificado ($)",
-rRiskPts:"Riesgo (pts)",rRiskUsd:"Riesgo planificado",rRR:"Recompensa : riesgo",rReward:"Valor del objetivo",rSize:"Máx. contratos en el límite",rDaily:"Del límite de riesgo usado",
+riskTitle:"Laboratorio de riesgo — stop, objetivo, tamaño",riskSub:"Planifica la operación antes de operar. Regla dura: exactamente 1 MNQ, riesgo máximo planificado de $369 por operación incluyendo comisiones y deslizamiento estimados. Si el riesgo supera $369, la respuesta es NO OPERAR — nunca amplíes el stop para que encaje.",
+long:"Largo",short:"Corto",fEntry:"Entrada",fStop:"Stop · invalidación",fTarget:"Objetivo",fContracts:"Contratos (regla dura: 1 MNQ)",fCap:"Riesgo máximo — límite duro ($)",fFees:"Comisiones + deslizamiento est. ($)",
+rRiskPts:"Riesgo (pts)",rRiskUsd:"Riesgo planificado",rRR:"Recompensa : riesgo",rReward:"Valor del objetivo",rSize:"Contratos permitidos (máx. duro)",rDaily:"Del límite de riesgo usado",
 quizTitle:"Verificación de conocimiento",quizSub:"Cuatro preguntas. Responde como si tu capital dependiera de ello — porque un día dependerá.",restart:"Reiniciar",
 phaseWord:"Fase",lessonWord:"Lección",ofWord:"de",doneTag:"✓ FASE COMPLETA",
 heroTitle:'Educación antes de ejecución.<br><em>Disciplina antes de ganancias.</em>',
@@ -443,8 +444,8 @@ correctCall:"Criterio correcto. ",wrongCall:"Todavía no — y por eso practicam
 quizOf:function(a,b){return "Pregunta "+a+" de "+b},quizScore:function(a,b){return "Puntuación: "+a+" / "+b},
 quizNext:"Siguiente pregunta →",quizFinish:"Ver mi resultado",quizDone:function(a,b){return a===b?"Puntuación perfecta. La disciplina te queda bien, estudiante.":"Obtuviste "+a+" de "+b+". Repasa las fases e inténtalo otra vez — conocimiento antes que ego."},
 micNo:"La entrada de voz no es compatible con este navegador. Escribe tu pregunta — leo igual de bien.",
-riskOk:function(r,c){return "✓ Dentro de tu límite: riesgo planificado $"+r+" de $"+c+". Stop y objetivo definidos antes de entrar — eso es un plan."},
-riskOver:function(r,c){return "✕ Sobre tu límite: el riesgo planificado $"+r+" supera $"+c+". Reduce el tamaño o salta la operación. Nunca amplíes el stop para que encaje."},
+riskOk:function(r,c){return "✓ Dentro del límite duro de $369: riesgo planificado $"+r+" de $"+c+" (1 MNQ, comisiones/deslizamiento incluidos). Stop y objetivo definidos antes de entrar — eso es un plan."},
+riskOver:function(r,c){return "✕ NO OPERAR — el riesgo planificado $"+r+" supera el límite duro de $369 ($"+c+"). Exactamente 1 MNQ, comisiones/deslizamiento incluidos. Salta la operación; nunca amplíes el stop para que encaje."},
 riskBad:"Revisa tus niveles: en largo, el stop va debajo de la entrada y el objetivo arriba; en corto, al revés.",
 chips:["¿Qué es la invalidación?","Explica el stop","¿Por qué esperar?","¿Qué es una vela envolvente?"]}
 };
@@ -523,7 +524,37 @@ es:["Educación antes de ejecución","Disciplina antes de ganancias","Riesgo ant
 
 /* ---------- state ---------- */
 var lang="en", phase=0, lesson=0, voiceOn=true, visited={}, direction="long";
-var quizIdx=0, quizScore=0, quizAnswered=false, quizDone=false;
+var quizIdx=0, quizScore=0, quizAnswered=false, quizDone=false, quizChoice=null;
+/* Browser-only progress persistence (no account, nothing leaves this
+   device). Distinct key; validated + clamped on load; storage failures
+   (private mode / quota) are ignored so lessons always work. */
+var TS_KEY="mqu.teacherStudio.v1";
+function saveStudioState(){
+  try{localStorage.setItem(TS_KEY,JSON.stringify({lang:lang,phase:phase,lesson:lesson,
+    visited:visited,quizIdx:quizIdx,quizScore:quizScore,quizAnswered:quizAnswered,
+    quizDone:quizDone,quizChoice:quizChoice}))}catch(e){}
+}
+function loadStudioState(){
+  try{
+    var s=JSON.parse(localStorage.getItem(TS_KEY)||"null");
+    if(!s||typeof s!=="object")return;
+    if(s.lang==="en"||s.lang==="es")lang=s.lang;
+    if(Number.isInteger(s.phase)&&s.phase>=0&&s.phase<PHASES.length)phase=s.phase;
+    if(Number.isInteger(s.lesson)&&s.lesson>=0&&s.lesson<PHASES[phase].lessons.length)lesson=s.lesson;
+    if(s.visited&&typeof s.visited==="object"){
+      Object.keys(s.visited).forEach(function(k){
+        var m=/^(\d+)-(\d+)$/.exec(k);
+        if(m&&s.visited[k]===true&&+m[1]<PHASES.length&&+m[2]<PHASES[+m[1]].lessons.length)visited[k]=true;
+      });
+    }
+    if(Number.isInteger(s.quizIdx)&&s.quizIdx>=0&&s.quizIdx<QUIZ.length)quizIdx=s.quizIdx;
+    if(Number.isInteger(s.quizScore)&&s.quizScore>=0&&s.quizScore<=QUIZ.length)quizScore=s.quizScore;
+    quizDone=s.quizDone===true;
+    quizAnswered=!quizDone&&s.quizAnswered===true&&Number.isInteger(s.quizChoice)&&
+      s.quizChoice>=0&&s.quizChoice<QUIZ[quizIdx][lang].opts.length;
+    quizChoice=quizAnswered?s.quizChoice:null;
+  }catch(e){}
+}
 function $(id){return document.getElementById(id)}
 function t(){return I18N[lang]}
 function cur(){return PHASES[phase].lessons[lesson]}
@@ -827,7 +858,7 @@ function renderLesson(animate){
   document.querySelectorAll(".callbtns button").forEach(function(b){b.className=""});
   $("prevBtn").disabled=(phase===0&&lesson===0);
   $("nextBtn").disabled=(phase===PHASES.length-1&&lesson===PHASES[phase].lessons.length-1);
-  renderPhases();renderDots();updateProgress();
+  renderPhases();renderDots();updateProgress();saveStudioState();
   if(animate)playDemo();else{chartProgress=1;drawChart()}
 }
 function applyLang(){
@@ -929,9 +960,15 @@ $("micBtn").onclick=function(){
 /* ---------- risk lab ---------- */
 function fmt(n){return n.toLocaleString(lang==="es"?"es-ES":"en-US",{maximumFractionDigits:2})}
 function calcRisk(){
+  var HARD_CAP=369;
   var entry=parseFloat($("inEntry").value),stop=parseFloat($("inStop").value),
-      target=parseFloat($("inTarget").value),contracts=Math.max(1,parseInt($("inContracts").value)||1),
-      cap=parseFloat($("inCap").value)||0;
+      target=parseFloat($("inTarget").value),
+      contracts=parseInt($("inContracts").value,10),
+      fees=parseFloat(($("inFees")||{}).value),
+      cap=HARD_CAP;
+  if($("inCap").value!=="369")$("inCap").value="369";
+  if(contracts!==1){$("inContracts").value="1";contracts=1}
+  if(!(fees>=0))fees=0;
   var riskPts=direction==="long"?entry-stop:stop-entry;
   var rewardPts=direction==="long"?target-entry:entry-target;
   var v=$("riskVerdict");
@@ -939,17 +976,17 @@ function calcRisk(){
     ["rRiskPts","rRiskUsd","rRR","rReward","rSize","rDaily"].forEach(function(id){$(id).textContent="—"});
     v.className="verdict no";v.textContent=t().riskBad;return;
   }
-  var riskUsd=riskPts*2*contracts, rewardUsd=rewardPts*2*contracts;
+  var riskUsd=riskPts*2*contracts+fees, rewardUsd=rewardPts*2*contracts-fees;
   $("rRiskPts").textContent=fmt(riskPts);
   $("rRiskUsd").textContent="$"+fmt(riskUsd);
   $("rRR").textContent="1 : "+fmt(rewardPts/riskPts);
   $("rReward").textContent="$"+fmt(rewardUsd);
-  $("rSize").textContent=Math.floor(cap/(riskPts*2));
+  $("rSize").textContent=riskUsd<=cap?"1 MNQ":"0 — NO TRADE";
   $("rDaily").textContent=cap>0?fmt(riskUsd/cap*100)+"%":"—";
   if(riskUsd<=cap){v.className="verdict ok";v.textContent=t().riskOk(fmt(riskUsd),fmt(cap))}
   else{v.className="verdict no";v.textContent=t().riskOver(fmt(riskUsd),fmt(cap))}
 }
-["inEntry","inStop","inTarget","inContracts","inCap"].forEach(function(id){$(id).addEventListener("input",calcRisk)});
+["inEntry","inStop","inTarget","inContracts","inCap","inFees"].forEach(function(id){$(id).addEventListener("input",calcRisk)});
 $("dirLong").onclick=function(){direction="long";this.className="on";$("dirShort").className="";calcRisk()};
 $("dirShort").onclick=function(){direction="short";this.className="on";$("dirLong").className="";calcRisk()};
 
@@ -971,7 +1008,7 @@ function renderQuiz(){
     var b=document.createElement("button");b.textContent=o;
     b.onclick=function(){
       if(quizAnswered)return;
-      quizAnswered=true;
+      quizAnswered=true;quizChoice=i;
       var right=i===QUIZ[quizIdx].a;
       if(right)quizScore++;
       box.querySelectorAll("button").forEach(function(x,j){
@@ -981,20 +1018,28 @@ function renderQuiz(){
       fb.className="feedback show";
       $("quizScore").textContent=t().quizScore(quizScore,QUIZ.length);
       $("quizNext").disabled=false;
+      saveStudioState();
       speak(fb.textContent);
     };
     box.appendChild(b);
   });
+  if(quizAnswered&&quizChoice!==null){
+    box.querySelectorAll("button").forEach(function(x,j){
+      x.className=j===q.a?"right":(j===quizChoice?"wrong":"");
+    });
+    fb.textContent=(quizChoice===q.a?"✓ ":"✕ ")+q.why;
+    fb.className="feedback show";
+  }
   if(!quizAnswered){fb.className="feedback";fb.textContent=""}
   $("quizNext").disabled=!quizAnswered;
   $("quizNext").textContent=quizIdx===QUIZ.length-1?t().quizFinish:t().quizNext;
 }
 $("quizNext").onclick=function(){
-  if(quizIdx<QUIZ.length-1){quizIdx++;quizAnswered=false}
+  if(quizIdx<QUIZ.length-1){quizIdx++;quizAnswered=false;quizChoice=null}
   else quizDone=true;
-  renderQuiz();
+  saveStudioState();renderQuiz();
 };
-$("quizRestart").onclick=function(){quizIdx=0;quizScore=0;quizAnswered=false;quizDone=false;renderQuiz()};
+$("quizRestart").onclick=function(){quizIdx=0;quizScore=0;quizAnswered=false;quizDone=false;quizChoice=null;saveStudioState();renderQuiz()};
 
 window.addEventListener("resize",drawChart);
 if("speechSynthesis" in window){
@@ -1003,6 +1048,7 @@ if("speechSynthesis" in window){
   else window.speechSynthesis.onvoiceschanged=refreshVoices;
   setTimeout(refreshVoices,300);setTimeout(refreshVoices,1200);
 }
+loadStudioState();
 applyLang();
 playDemo();
 </script>
