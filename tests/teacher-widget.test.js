@@ -362,6 +362,9 @@ test("no hands-free/mic/voice bar; avatar press wakes, press again sleeps", () =
   assert.match(src, /data-role="lesson"/);
   assert.match(src, /data-role="coach"/);
   assert.match(src, /data-role="research"/);
+  assert.match(src, /Premium 2027/);
+  assert.match(src, /mqListenGlow/);
+  assert.match(src, /backdrop-filter:blur\(18px\)/);
 });
 
 test("hands-free / stop voice commands use avatar-press wording EN/ES", () => {

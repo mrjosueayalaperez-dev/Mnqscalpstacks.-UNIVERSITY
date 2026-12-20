@@ -1152,7 +1152,36 @@
       "@media(max-width:760px){#mqSim .teacher-rail .mq-lipwrap{width:96px;height:96px;margin:0}}" +
       "#mq-teacher .chipsLabel{font-size:11px;color:#9a937e;margin:8px 0 2px}" +
       "#mq-teacher .voiceNote{font-size:11px;color:#cfc9b8;margin:4px 0}" +
-      "@media (prefers-reduced-motion:reduce){.mq-lipwrap{animation:none!important;transform:none}}";
+      "@media (prefers-reduced-motion:reduce){.mq-lipwrap{animation:none!important;transform:none}}" +
+      /* Premium 2027 (founder Dec 20): realistic, quiet luxury — glass,
+         hairline gold, subtle state glow. No old-style bars/controls. */
+      "#mq-teacher{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}" +
+      "#mq-teacher .tile{border:1px solid rgba(212,175,55,.55);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.08),inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .45s ease,border-color .45s ease,transform .45s ease}" +
+      "#mq-teacher .tile:hover{transform:translateY(-1px)}" +
+      "#mq-teacher.awake .tile{border-color:rgba(127,212,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(127,212,255,.10),0 0 34px rgba(127,212,255,.28)}" +
+      "#mq-teacher.listening .tile{border-color:rgba(127,212,255,.95);animation:mqListenGlow 2.6s ease-in-out infinite}" +
+      "@keyframes mqListenGlow{0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(127,212,255,.10),0 0 26px rgba(127,212,255,.22)}50%{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 9px rgba(127,212,255,.14),0 0 44px rgba(127,212,255,.38)}}" +
+      "#mq-teacher.speaking .tile{border-color:rgba(255,233,168,.9);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.12),0 0 38px rgba(212,175,55,.34)}" +
+      "#mq-teacher.thinking .tile{border-color:rgba(201,162,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(201,162,255,.26)}" +
+      "#mq-teacher .badge{background:rgba(10,10,14,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(240,210,122,.35);color:#f5e3a8;letter-spacing:.04em;padding:3px 10px}" +
+      "#mq-teacher .panel{background:linear-gradient(160deg,rgba(24,24,32,.92),rgba(12,12,17,.94));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(212,175,55,.38);border-radius:22px;padding:16px;box-shadow:0 28px 70px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08)}" +
+      "#mq-teacher button{background:linear-gradient(180deg,#e8c766,#c9a227);color:#171204;border-radius:999px;padding:9px 15px;font-weight:650;letter-spacing:.01em;box-shadow:0 6px 18px rgba(201,162,39,.25);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}" +
+      "#mq-teacher button:hover{transform:translateY(-1px)}#mq-teacher button:active{transform:translateY(0)}" +
+      "#mq-teacher button.ghost{background:rgba(255,255,255,.04);color:#f0d27a;border:1px solid rgba(212,175,55,.42);box-shadow:none}" +
+      "#mq-teacher button.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#f2efe6}" +
+      "#mq-teacher .tabs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:3px;gap:2px}" +
+      "#mq-teacher .tabs button{background:transparent;border:0;color:#cfc9b8;box-shadow:none;font-size:.8rem;padding:8px 4px}" +
+      "#mq-teacher .tabs button[aria-selected=true]{background:linear-gradient(180deg,#e8c766,#c9a227);color:#171204}" +
+      "#mq-teacher input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;font-size:16px}" +
+      "#mq-teacher input:focus{border-color:rgba(127,212,255,.7);outline:none;box-shadow:0 0 0 4px rgba(127,212,255,.14)}" +
+      "#mq-teacher .mode{letter-spacing:.12em;font-size:10px;color:#e8c766}" +
+      "#mq-teacher #mq-status{color:#a8dfff;letter-spacing:.02em;text-transform:none;font-size:12px;margin:6px 0}" +
+      "#mq-teacher .log{line-height:1.55;scrollbar-width:thin}" +
+      "#mq-teacher video{border-radius:16px;border:1px solid rgba(255,255,255,.12)}" +
+      "[data-mq-press]{transition:filter .4s ease,box-shadow .4s ease}" +
+      ".mq-lipwrap.mq-listening{filter:brightness(1.06) saturate(1.1) drop-shadow(0 0 18px rgba(127,212,255,.35))}" +
+      ".mq-lipwrap.mq-speaking{filter:drop-shadow(0 0 18px rgba(212,175,55,.32))}" +
+      "@media (prefers-reduced-motion:reduce){#mq-teacher.listening .tile{animation:none}}";
     document.head.appendChild(css);
     var root = document.createElement("div");
     root.id = "mq-teacher"; rootEl = root;
