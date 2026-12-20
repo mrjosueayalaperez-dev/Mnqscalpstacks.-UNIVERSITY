@@ -33,6 +33,9 @@
    record dumps unless asked, stay on the asked topic, and end with a
    short follow-up offer. LESSON / COACH / RESEARCH, labels, lip-sync,
    hands-free and student isolation are unchanged.
+   Avatar press (Dec 20, founder): no talk/hands-free/mic bar —
+   pressing the Teacher avatar wakes him (greet + lip-sync +
+   hands-free listening); pressing again sleeps/stops him.
    Free education · simulation only · no broker · no profit promises. */
 (function () {
   "use strict";
@@ -110,7 +113,7 @@
 
   var T = {
     en: { title: "M&Q Teacher", mode: "TEACHER INTELLIGENCE · SCRIPTED FALLBACK — live AI not connected",
-      ask: "Ask… e.g. What should I study next?", send: "Ask", mic: "Mic", stop: "Stop",
+      ask: "Ask… e.g. What should I study next?", send: "Ask", stop: "Stop",
       sim: "Take me to the simulator", trader: "THE ENFORCER — dashboard slot (paper, operator viewing)",
       context: "Context", listening: "Listening…", speaking: "Speaking", idle: "Ready",
       unsupportedMic: "Mic isn't supported in this browser — type your question instead.",
@@ -118,12 +121,13 @@
       noCtx: "I don't have simulator context for this exercise yet, so I won't invent what the chart shows. Open the simulator exercise, or describe what you see.",
       roles: { lesson: "1 · LESSON", coach: "2 · COACH", research: "3 · RESEARCH" },
       roleDesc: { lesson: "Teach me the curriculum, deep.", coach: "Guide my simulator practice step by step — I press the decision.", research: "Evidence, interpretation, risk, journal — labeled." },
-      thinking: "Thinking…", repeat: "Repeat", slower: "Slower", handsFree: "Hands-free", you: "You",
+      thinking: "Thinking…", repeat: "Repeat", slower: "Slower", you: "You",
+      pressWake: "Press the M&Q Teacher to wake him — he greets you and listens hands-free",
+      pressSleep: "Press the M&Q Teacher again to sleep and stop listening",
       mute: "Mute", unmute: "Unmute", minimize: "Minimize", hide: "Hide", face: "M&Q Teacher — not THE ENFORCER",
       wake: "Hello, I am your M&Q teacher. Ask me anything about the University — by voice or text.",
-      voiceBtn: "🔊 Tap to hear my voice", voiceReady: "🔊 Voice ready — tap to hear me again",
       voiceTap: "Tap the teacher once to enable voice — browsers block autoplay sound.",
-      voiceNone: "No voice started on this device — read my answer above, check volume, or tap 🔊 to retry.",
+      voiceNone: "No voice started on this device — read my answer above, check volume, or press my picture again to retry.",
       mutedNote: "Muted — tap Unmute or tap my picture to wake me with voice.",
       lipNote: "Lip-sync: word-timed estimate, boundary-synced when your device reports it. Scripted fallback — not live AI.",
       chipsLabel: "Or tap a topic (optional):", awake: "Awake — hands-free listening after I speak. Tap my picture again or Stop to sleep.",
@@ -134,7 +138,7 @@
         research: ["Research: bubbles and big trades", "Research: RSI divergence", "Research: gamma", "Research: position sizing"] },
       greeting: "Hello, I am your M&Q teacher. Ask me about this lesson, the curriculum, or the simulator." },
     es: { title: "Maestro M&Q", mode: "INTELIGENCIA DOCENTE · MODO GUIADO — IA en vivo no conectada",
-      ask: "Pregunta… ej. ¿Qué debo estudiar después?", send: "Preguntar", mic: "Micrófono", stop: "Detener",
+      ask: "Pregunta… ej. ¿Qué debo estudiar después?", send: "Preguntar", stop: "Detener",
       sim: "Llévame al simulador", trader: "EL EJECUTOR (THE ENFORCER) — espacio del panel (paper, vista del operador)",
       context: "Contexto", listening: "Escuchando…", speaking: "Hablando", idle: "Listo",
       unsupportedMic: "El micrófono no funciona en este navegador — escribe tu pregunta.",
@@ -142,12 +146,13 @@
       noCtx: "Todavía no tengo el contexto de este ejercicio del simulador, así que no inventaré lo que muestra el gráfico. Abre el ejercicio o descríbeme lo que ves.",
       roles: { lesson: "1 · LECCIÓN", coach: "2 · GUÍA", research: "3 · INVESTIGA" },
       roleDesc: { lesson: "Enséñame el currículo, a fondo.", coach: "Guía mi práctica en el simulador paso a paso — yo presiono la decisión.", research: "Evidencia, interpretación, riesgo, diario — etiquetado." },
-      thinking: "Pensando…", repeat: "Repetir", slower: "Más lento", handsFree: "Manos libres", you: "Tú",
+      thinking: "Pensando…", repeat: "Repetir", slower: "Más lento", you: "Tú",
+      pressWake: "Presiona al Maestro M&Q para despertarlo — te saluda y escucha manos libres",
+      pressSleep: "Presiona al Maestro M&Q otra vez para dormirlo y dejar de escuchar",
       mute: "Silenciar", unmute: "Activar voz", minimize: "Minimizar", hide: "Ocultar", face: "Maestro M&Q — no es EL EJECUTOR",
       wake: "Hola, soy tu maestro M&Q. Pregúntame lo que sea de la Universidad — por voz o texto.",
-      voiceBtn: "🔊 Toca para escuchar mi voz", voiceReady: "🔊 Voz lista — toca para escucharme otra vez",
       voiceTap: "Toca al maestro una vez para activar la voz — el navegador bloquea el sonido automático.",
-      voiceNone: "No arrancó la voz en este dispositivo — lee mi respuesta arriba, revisa el volumen o toca 🔊 para reintentar.",
+      voiceNone: "No arrancó la voz en este dispositivo — lee mi respuesta arriba, revisa el volumen o presiona mi foto otra vez para reintentar.",
       mutedNote: "Silenciado — toca Activar voz o toca mi foto para despertarme con voz.",
       lipNote: "Sincronización labial: estimación por palabras, sincronizada por límites cuando tu dispositivo los reporta. Modo guiado — no es IA en vivo.",
       chipsLabel: "O toca un tema (opcional):", awake: "Despierto — escucho manos libres después de hablar. Toca mi foto otra vez o Detener para dormir.",
@@ -505,11 +510,11 @@
         followups: esQ ? ["Explica VWAP a fondo", "El currículo", "Llévame al simulador"] : ["Explain VWAP deeply", "The curriculum", "Take me to the simulator"] },
         ctx.role, lang, ctx);
     if (/^(stop|para|detente|silencio)[.!]?$/.test(q.trim()))
-      return { text: lang === "es" ? "Detenido. Escribe o toca el micrófono cuando quieras seguir." : "Stopped. Type or tap the mic when you want to continue.", action: "stop", role: ctx.role || "lesson" };
+      return { text: lang === "es" ? "Detenido. Escribe o presiona mi foto cuando quieras seguir." : "Stopped. Type or press my picture when you want to continue.", action: "stop", role: ctx.role || "lesson" };
     if (/(slower|mas lento|despacio)/.test(q))
       return { text: lang === "es" ? "Más lento. Repito la última respuesta despacio." : "Slower. Repeating the last answer slowly.", action: "slower", role: ctx.role || "lesson" };
     if (/(hands.?free|manos libres)/.test(q))
-      return { text: lang === "es" ? "Manos libres alternado. Di «para» para detener la voz en cualquier momento." : "Hands-free toggled. Say \"stop\" any time to stop my voice.", action: "handsfree", role: ctx.role || "lesson" };
+      return { text: lang === "es" ? "Despierto y escuchando manos libres. Presiona mi foto otra vez o di «para» para dormir." : "Awake and listening hands-free. Press my picture again or say \"stop\" to sleep.", action: "handsfree", role: ctx.role || "lesson" };
     return frameAnswer(answerCore(rawQ, ctx, lang), ctx.role, lang, ctx);
   }
   /* ---- Expanded local knowledge (beyond Phase I basics, EN/ES) ----
@@ -1101,7 +1106,8 @@
       "#mq-teacher button{background:#d4af37;color:#111;border:0;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer;margin:3px}" +
       "#mq-teacher button.ghost{background:transparent;color:#f0d27a;border:1px solid #d4af37}" +
       "#mq-teacher button.chip{background:#1c1c22;color:#f2efe6;border:1px solid #555;font-weight:400;font-size:.82rem;padding:6px 9px;border-radius:99px}" +
-      "#mq-teacher button:focus-visible,#mq-teacher input:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
+      "#mq-teacher button:focus-visible,#mq-teacher input:focus-visible,#mq-teacher .tile:focus-visible,[data-mq-press]:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
+      "#mq-teacher.awake .tile{border-color:#7fd4ff;box-shadow:0 8px 32px #7fd4ff88}[data-mq-press]{cursor:pointer}" +
       "#mq-teacher input{width:100%;box-sizing:border-box;background:#0a0a0c;color:#fff;border:1px solid #444;border-radius:8px;padding:10px;margin:6px 0}" +
       "#mq-teacher .mode{font-size:11px;letter-spacing:.06em;color:#f0d27a}" +
       "#mq-teacher .ctx{font-size:12px;color:#cfc9b8;margin:4px 0}" +
@@ -1146,7 +1152,36 @@
       "@media(max-width:760px){#mqSim .teacher-rail .mq-lipwrap{width:96px;height:96px;margin:0}}" +
       "#mq-teacher .chipsLabel{font-size:11px;color:#9a937e;margin:8px 0 2px}" +
       "#mq-teacher .voiceNote{font-size:11px;color:#cfc9b8;margin:4px 0}" +
-      "@media (prefers-reduced-motion:reduce){.mq-lipwrap{animation:none!important;transform:none}}";
+      "@media (prefers-reduced-motion:reduce){.mq-lipwrap{animation:none!important;transform:none}}" +
+      /* Premium 2027 (founder Dec 20): realistic, quiet luxury — glass,
+         hairline gold, subtle state glow. No old-style bars/controls. */
+      "#mq-teacher{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}" +
+      "#mq-teacher .tile{border:1px solid rgba(212,175,55,.55);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.08),inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .45s ease,border-color .45s ease,transform .45s ease}" +
+      "#mq-teacher .tile:hover{transform:translateY(-1px)}" +
+      "#mq-teacher.awake .tile{border-color:rgba(127,212,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(127,212,255,.10),0 0 34px rgba(127,212,255,.28)}" +
+      "#mq-teacher.listening .tile{border-color:rgba(127,212,255,.95);animation:mqListenGlow 2.6s ease-in-out infinite}" +
+      "@keyframes mqListenGlow{0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(127,212,255,.10),0 0 26px rgba(127,212,255,.22)}50%{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 9px rgba(127,212,255,.14),0 0 44px rgba(127,212,255,.38)}}" +
+      "#mq-teacher.speaking .tile{border-color:rgba(255,233,168,.9);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.12),0 0 38px rgba(212,175,55,.34)}" +
+      "#mq-teacher.thinking .tile{border-color:rgba(201,162,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(201,162,255,.26)}" +
+      "#mq-teacher .badge{background:rgba(10,10,14,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(240,210,122,.35);color:#f5e3a8;letter-spacing:.04em;padding:3px 10px}" +
+      "#mq-teacher .panel{background:linear-gradient(160deg,rgba(24,24,32,.92),rgba(12,12,17,.94));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(212,175,55,.38);border-radius:22px;padding:16px;box-shadow:0 28px 70px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08)}" +
+      "#mq-teacher button{background:linear-gradient(180deg,#e8c766,#c9a227);color:#171204;border-radius:999px;padding:9px 15px;font-weight:650;letter-spacing:.01em;box-shadow:0 6px 18px rgba(201,162,39,.25);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}" +
+      "#mq-teacher button:hover{transform:translateY(-1px)}#mq-teacher button:active{transform:translateY(0)}" +
+      "#mq-teacher button.ghost{background:rgba(255,255,255,.04);color:#f0d27a;border:1px solid rgba(212,175,55,.42);box-shadow:none}" +
+      "#mq-teacher button.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#f2efe6}" +
+      "#mq-teacher .tabs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:3px;gap:2px}" +
+      "#mq-teacher .tabs button{background:transparent;border:0;color:#cfc9b8;box-shadow:none;font-size:.8rem;padding:8px 4px}" +
+      "#mq-teacher .tabs button[aria-selected=true]{background:linear-gradient(180deg,#e8c766,#c9a227);color:#171204}" +
+      "#mq-teacher input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;font-size:16px}" +
+      "#mq-teacher input:focus{border-color:rgba(127,212,255,.7);outline:none;box-shadow:0 0 0 4px rgba(127,212,255,.14)}" +
+      "#mq-teacher .mode{letter-spacing:.12em;font-size:10px;color:#e8c766}" +
+      "#mq-teacher #mq-status{color:#a8dfff;letter-spacing:.02em;text-transform:none;font-size:12px;margin:6px 0}" +
+      "#mq-teacher .log{line-height:1.55;scrollbar-width:thin}" +
+      "#mq-teacher video{border-radius:16px;border:1px solid rgba(255,255,255,.12)}" +
+      "[data-mq-press]{transition:filter .4s ease,box-shadow .4s ease}" +
+      ".mq-lipwrap.mq-listening{filter:brightness(1.06) saturate(1.1) drop-shadow(0 0 18px rgba(127,212,255,.35))}" +
+      ".mq-lipwrap.mq-speaking{filter:drop-shadow(0 0 18px rgba(212,175,55,.32))}" +
+      "@media (prefers-reduced-motion:reduce){#mq-teacher.listening .tile{animation:none}}";
     document.head.appendChild(css);
     var root = document.createElement("div");
     root.id = "mq-teacher"; rootEl = root;
@@ -1154,23 +1189,21 @@
       '<div class="panel" role="dialog" aria-label="M&Q Teacher">' +
       '<video id="mq-video" controls playsinline preload="metadata" poster="' + base + 'gv2-en.jpg" src="' + base + 'professor-greeting-v2-EN.mp4"></video>' +
       '<div class="mode" id="mq-mode"></div><div class="ctx" id="mq-ctx"></div>' +
-      '<div><button id="mq-voice" style="width:100%"></button></div>' +
       '<div class="voiceNote" id="mq-voiceNote" aria-live="polite"></div>' +
       '<div class="tabs" role="tablist"><button role="tab" data-role="lesson"></button><button role="tab" data-role="coach"></button><button role="tab" data-role="research"></button></div>' +
       '<div class="roleDesc" id="mq-roleDesc"></div>' +
       '<div class="log" id="mq-log" aria-live="polite"></div>' +
-      '<label class="mode" id="mq-status"></label>' +
+      '<div class="mode" id="mq-status" role="status" aria-live="polite"></div>' +
       '<input id="mq-q" type="text" autocomplete="off">' +
-      '<div><button id="mq-ask"></button><button class="ghost" id="mq-mic"></button>' +
+      '<div><button id="mq-ask"></button>' +
       '<button class="ghost" id="mq-stop"></button><button class="ghost" id="mq-lang">ES</button></div>' +
       '<div class="chipsLabel" id="mq-chipsLabel"></div><div id="mq-chips"></div>' +
-      '<div><button class="ghost" id="mq-repeat"></button><button class="ghost" id="mq-slower"></button>' +
-      '<button class="ghost" id="mq-hands" aria-pressed="false"></button></div>' +
+      '<div><button class="ghost" id="mq-repeat"></button><button class="ghost" id="mq-slower"></button></div>' +
       '<div><button id="mq-sim" style="width:100%"></button></div>' +
       '<div><button class="ghost" id="mq-trader" style="width:100%"></button></div>' +
       '<div><button class="ghost" id="mq-mute"></button><button class="ghost" id="mq-min"></button>' +
       '<button class="ghost" id="mq-hide"></button></div></div>' +
-      '<div class="tile" id="mq-tile" role="button" tabindex="0" aria-label="Open M&Q Teacher">' +
+      '<div class="tile" id="mq-tile" role="button" tabindex="0" aria-pressed="false" aria-label="Press the M&Q Teacher to wake him">' +
       '<img alt="M&Q University teacher" src="' + base + 'gv2-en.jpg"><span class="badge">M&Q Teacher</span></div>';
     document.body.appendChild(root);
     statusEl = root.querySelector("#mq-status");
@@ -1187,7 +1220,6 @@
       root.querySelector("#mq-mode").textContent = t().mode;
       root.querySelector("#mq-ctx").textContent = t().context + ": " + contextLabel();
       root.querySelector("#mq-ask").textContent = t().send;
-      root.querySelector("#mq-mic").textContent = "🎙 " + t().mic;
       root.querySelector("#mq-stop").textContent = t().stop;
       root.querySelector("#mq-sim").textContent = "▶ " + t().sim;
       root.querySelector("#mq-trader").textContent = t().trader;
@@ -1199,21 +1231,22 @@
       root.querySelector("#mq-roleDesc").textContent = t().roleDesc[state.role];
       root.querySelector("#mq-repeat").textContent = t().repeat;
       root.querySelector("#mq-slower").textContent = t().slower;
-      var hb = root.querySelector("#mq-hands");
-      hb.textContent = t().handsFree; hb.setAttribute("aria-pressed", state.handsFree ? "true" : "false");
       root.querySelector("#mq-mute").textContent = state.muted ? t().unmute : t().mute;
       root.querySelector("#mq-min").textContent = t().minimize;
       root.querySelector("#mq-hide").textContent = t().hide;
       var vid = root.querySelector("#mq-video");
       var wantSrc = base + (state.lang === "es" ? "professor-greeting-v2-ES.mp4" : "professor-greeting-v2-EN.mp4");
       if (vid && vid.getAttribute("src") !== wantSrc) vid.setAttribute("src", wantSrc);
-      input.placeholder = t().ask;
-      root.querySelector("#mq-voice").textContent = voiceUnlocked ? t().voiceReady : t().voiceBtn;
+      input.placeholder = t().ask; input.setAttribute("aria-label", t().ask);
+      root.classList.toggle("awake", !!state.awake);
+      var pressLabel = state.awake ? t().pressSleep : t().pressWake;
+      document.querySelectorAll("#mq-tile,[data-mq-press]").forEach(function (el) { el.setAttribute("aria-pressed", state.awake ? "true" : "false"); el.setAttribute("aria-label", pressLabel); });
+      var badge = root.querySelector(".badge"); if (badge) badge.textContent = (state.awake ? "● " : "○ ") + t().title;
       var vn = root.querySelector("#mq-voiceNote");
       var pv = pickVoice();
       vn.textContent = t().lipNote + (pv ? " " + (state.lang === "es" ? "Voz: " : "Voice: ") + pv.name + "." : "");
       root.querySelector("#mq-chipsLabel").textContent = t().chipsLabel;
-      if (!root.dataset.face || root.dataset.face === "idle") setStatus(state.awake ? t().awake : t().idle);
+      if (!root.dataset.face || root.dataset.face === "idle") setStatus(state.awake ? t().awake : t().asleep);
       var chips = root.querySelector("#mq-chips");
       chips.innerHTML = "";
       (state.followups && state.followups.length ? state.followups : t().roleChips[state.role]).forEach(function (label) {
@@ -1280,7 +1313,7 @@
       }
       if (r.action === "stop") { sleepTeacher(false); say(r.text); return; }
       if (r.action === "slower") { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); say(lastTeacherText()); return; }
-      if (r.action === "handsfree") { state.handsFree = !state.handsFree; persist(); render(); say(r.text); return; }
+      if (r.action === "handsfree") { if (!state.awake) wakeTeacher(); else { state.handsFree = true; persist(); render(); say(r.text); } return; }
       state.lastFull = r.full || null; state.lastLabel = r.label || null; persist();
       tryGateway(q, r);
       if (r.action === "goto-simulator") gotoSimulator();
@@ -1315,12 +1348,13 @@
       if (closePanel) root.classList.remove("open");
       persist(); render(); setStatus(t().asleep); setFace("idle");
     }
+    function toggleTeacher() { if (state.awake) sleepTeacher(true); else wakeTeacher(); }
     window.__mqTeacherWake = wakeTeacher;
+    window.__mqTeacherToggle = toggleTeacher;
     window.__mqTeacherSleep = sleepTeacher;
     tile.addEventListener("click", function () {
       if (drag && drag.moved) return;
-      if (state.awake && root.classList.contains("open")) sleepTeacher(true);
-      else wakeTeacher();
+      toggleTeacher();
     });
     tile.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tile.click(); } });
     var drag = null;
@@ -1341,13 +1375,6 @@
     });
     root.querySelector("#mq-repeat").onclick = function () { speak(lastTeacherText()); };
     root.querySelector("#mq-slower").onclick = function () { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); speak(lastTeacherText()); };
-    root.querySelector("#mq-hands").onclick = function () {
-      state.handsFree = !state.handsFree;
-      if (state.handsFree) state.awake = true;
-      persist(); render();
-      if (state.handsFree) listen();
-      else if (recognizer) { try { recognizer.abort(); } catch (e) {} recognizer = null; setFace("idle"); }
-    };
     root.querySelector("#mq-sim").onclick = function () { ask(state.lang === "es" ? "Maestro, llévame al simulador" : "Teacher, take me to the simulator"); };
     root.querySelector("#mq-trader").onclick = function () {
       say(twoIntelligences(state.lang === "es"));
@@ -1356,11 +1383,6 @@
     root.querySelector("#mq-lang").onclick = function () {
       state.lang = state.lang === "en" ? "es" : "en"; persist(); render();
       say(state.lang === "es" ? "Seguimos en español. Te escucho." : "We continue in English. I am listening.");
-    };
-    root.querySelector("#mq-voice").onclick = function () {
-      state.muted = false; persist(); render();
-      speak(t().wake, { force: true,
-        onEnd: function () { if (state.awake && state.handsFree) setTimeout(listen, 300); } });
     };
     root.querySelector("#mq-mute").onclick = function () {
       state.muted = !state.muted;
@@ -1422,7 +1444,6 @@
       }
     }
     window.__mqTeacherListen = listen;
-    root.querySelector("#mq-mic").onclick = listen;
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = function () {};
     render(); persist(); setFace("idle");
     /* Attach lip-sync to every Teacher photo on this page. Mouth
@@ -1436,13 +1457,29 @@
     lipAttach(document.getElementById("profAvatar"), 48, 50);
     var railImg = document.querySelector("#mqSim .teacher-rail img");
     if (railImg) lipAttach(railImg, 48, 75);
+    /* Pressing any Teacher avatar on the page wakes/sleeps him —
+       same toggle as the floating tile, no hands-free/mic bar. */
+    [document.getElementById("avatar"), studioImg, document.getElementById("profAvatar"), railImg].forEach(function (el) {
+      if (!el || el.dataset.mqPress) return;
+      el.dataset.mqPress = "1"; el.setAttribute("data-mq-press", "1");
+      el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
+      var downAt = null;
+      el.addEventListener("pointerdown", function (e) { downAt = { x: e.clientX, y: e.clientY }; });
+      el.addEventListener("click", function (e) {
+        if (downAt && Math.abs(e.clientX - downAt.x) + Math.abs(e.clientY - downAt.y) > 6) return; /* drag, not press */
+        toggleTeacher();
+      });
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTeacher(); } });
+    });
+    render();
     window.MQTeacher = {
       setContext: function (ctx) { state.context = ctx; persist(); render(); },
       getContext: function () { return state.context; },
       setLesson: function (lesson, phase) { state.lesson = lesson; state.phase = phase; persist(); render(); },
       setLanguage: function (lang) { if (lang === "en" || lang === "es") { state.lang = lang; persist(); render(); } },
       getPageContext: function () { return state.page; },
-      ask: ask, say: say, stop: stopSpeaking, listen: listen, wake: wakeTeacher, sleep: sleepTeacher,
+      ask: ask, say: say, stop: stopSpeaking, listen: listen, wake: wakeTeacher, sleep: sleepTeacher, toggle: toggleTeacher,
+      isAwake: function () { return !!state.awake; },
       setRole: function (role) { if (["lesson", "coach", "research"].indexOf(role) >= 0) { state.role = role; state.followups = null; persist(); render(); } },
       getRole: function () { return state.role; },
       mode: "scripted-fallback",

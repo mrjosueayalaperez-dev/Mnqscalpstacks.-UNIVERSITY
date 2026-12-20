@@ -341,3 +341,39 @@ test("short social/guardrail answers, follow-ups stay on topic", () => {
   assert.ok(vwap.followups.some((x) => /VWAP|deeply/i.test(x)));
   assert.ok(!vwap.followups.some((x) => /DOM|journaling/i.test(x)));
 });
+
+/* ---- Dec 20 founder: press the avatar, no talk/hands-free/mic bar ---- */
+
+test("no hands-free/mic/voice bar; avatar press wakes, press again sleeps", () => {
+  const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "assets", "teacher-widget.js"), "utf8");
+  assert.doesNotMatch(src, /mq-hands|mq-mic|mq-voice"|voiceBtn|Tap to hear my voice|Hands-free toggled/);
+  assert.match(src, /id="mq-tile" role="button" tabindex="0" aria-pressed="false"/);
+  assert.match(src, /function toggleTeacher\(\) \{ if \(state\.awake\) sleepTeacher\(true\); else wakeTeacher\(\); \}/);
+  assert.match(src, /state\.awake = true; state\.handsFree = true/);
+  assert.match(src, /speak\(t\(\)\.wake, \{ force: true,/);
+  assert.match(src, /onEnd: function \(\) \{ if \(state\.awake && state\.handsFree\) setTimeout\(listen, 300\); \}/);
+  assert.match(src, /state\.awake = false; state\.handsFree = false;/);
+  assert.match(src, /recognizer\.abort\(\)/);
+  assert.match(src, /id="mq-status" role="status" aria-live="polite"/);
+  assert.match(src, /data-mq-press/);
+  assert.match(src, /Press the M&Q Teacher to wake him/);
+  assert.match(src, /Presiona al Maestro M&Q para despertarlo/);
+  // Lesson/Coach/Research tuning isolation preserved
+  assert.match(src, /data-role="lesson"/);
+  assert.match(src, /data-role="coach"/);
+  assert.match(src, /data-role="research"/);
+  assert.match(src, /Premium 2027/);
+  assert.match(src, /mqListenGlow/);
+  assert.match(src, /backdrop-filter:blur\(18px\)/);
+});
+
+test("hands-free / stop voice commands use avatar-press wording EN/ES", () => {
+  const en = answerQuestion("hands-free", {}, "en");
+  assert.equal(en.action, "handsfree");
+  assert.match(en.text, /Press my picture again/);
+  const es = answerQuestion("manos libres", {}, "es");
+  assert.equal(es.action, "handsfree");
+  assert.match(es.text, /Presiona mi foto otra vez/);
+  assert.match(answerQuestion("stop", {}, "en").text, /press my picture/);
+  assert.match(answerQuestion("para", {}, "es").text, /presiona mi foto/);
+});
