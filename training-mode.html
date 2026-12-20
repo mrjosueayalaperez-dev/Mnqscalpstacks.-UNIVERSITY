@@ -681,17 +681,31 @@ document.getElementById("qaInput").addEventListener("keydown",function(e){if(e.k
 /* ---------- Teacher voice (device TTS, scripted) ---------- */
 function say(text){
   document.getElementById("bubbleText").textContent=text;
-  if(!voiceOn||!("speechSynthesis" in window))return;
-  window.speechSynthesis.cancel();
+  if(!voiceOn)return;
+  var av=document.getElementById("avatar");
+  /* Shared Teacher voice engine (assets/teacher-widget.js): volume 1,
+     same-language voice, cancel-beat, chunking, silent-failure retry,
+     autoplay queue, and lip-sync on this avatar + floating teacher. */
+  if(window.MQTeacherVoice){
+    window.MQTeacherVoice.speak(text,{lang:LANG,rate:0.98,pitch:0.84,
+      onStart:function(){av.classList.add("speaking")},
+      onEnd:function(){av.classList.remove("speaking")},
+      onError:function(){av.classList.remove("speaking");
+        document.getElementById("voiceBtn").innerHTML="🔊 "+T("Voice did not start — tap to retry","La voz no arrancó — toca para reintentar")},
+      onBlocked:function(){
+        document.getElementById("voiceBtn").innerHTML="🔊 "+T("Tap to enable voice","Toca para activar la voz")}});
+    return;
+  }
+  if(!("speechSynthesis" in window))return;
+  if(window.speechSynthesis.speaking||window.speechSynthesis.pending)window.speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(text);
-  u.lang=LANG==="es"?"es-US":"en-US";u.rate=0.98;u.pitch=0.78;
+  u.volume=1;u.lang=LANG==="es"?"es-MX":"en-US";u.rate=0.98;u.pitch=0.84;
   var vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(LANG)===0;});
   var male=vs.filter(function(v){return /male|david|daniel|jorge|diego|carlos/i.test(v.name)&&!/female/i.test(v.name);})[0];
   if(male||vs[0])u.voice=male||vs[0];
-  var av=document.getElementById("avatar");
   u.onstart=function(){av.classList.add("speaking");};
   u.onend=u.onerror=function(){av.classList.remove("speaking");};
-  window.speechSynthesis.speak(u);
+  setTimeout(function(){window.speechSynthesis.speak(u)},80);
 }
 function toggleVoice(){
   voiceOn=!voiceOn;
@@ -700,6 +714,7 @@ function toggleVoice(){
     :"🔇 "+T("Tap for voice","Toca para voz");
   if(voiceOn)say(T("Voice on. I am your M and Q teacher. This is training — simulation only. Press Start guided tour, or enter the simulator and make your first decision.",
                     "Voz activada. Soy tu maestro M y Q. Esto es entrenamiento — solo simulación. Presiona Iniciar visita guiada, o entra al simulador y toma tu primera decisión."));
+  else if(window.MQTeacherVoice)window.MQTeacherVoice.stop();
   else if("speechSynthesis" in window)window.speechSynthesis.cancel();
 }
 
@@ -741,7 +756,8 @@ function tourStep(d){tourIdx+=d;
   if(tourIdx>=TOUR.length){endTour();goSim();return;}
   showTour();}
 function endTour(){tourIdx=-1;saveProgress();document.getElementById("bubble").classList.remove("touring");highlight(null);
-  if("speechSynthesis" in window)window.speechSynthesis.cancel();}
+  if(window.MQTeacherVoice)window.MQTeacherVoice.stop();
+   else if("speechSynthesis" in window)window.speechSynthesis.cancel();}
 function goSim(){highlight("p-sim");
   say(T("Simulator ready. Scenario one: outer-range long. Read the gates, check the planned risk, then press Confirm, Wait or Reject.",
         "Simulador listo. Escenario uno: largo en extremo del rango. Lee las compuertas, revisa el riesgo planeado y presiona Confirmar, Esperar o Rechazar."));}
@@ -801,7 +817,8 @@ function toggleMin(){var t=document.getElementById("teacher");t.classList.toggle
   document.getElementById("minBtn").textContent=t.classList.contains("min")?T("Expand","Expandir"):T("Minimize","Minimizar");}
 function hideTeacher(){document.getElementById("teacher").classList.add("hiddenTeacher");
   document.getElementById("reopenTeacher").style.display="block";
-  if("speechSynthesis" in window)window.speechSynthesis.cancel();}
+   if(window.MQTeacherVoice)window.MQTeacherVoice.stop();
+   else if("speechSynthesis" in window)window.speechSynthesis.cancel();}
 function showTeacher(){document.getElementById("teacher").classList.remove("hiddenTeacher");
   document.getElementById("reopenTeacher").style.display="none";}
 /* draggable teacher (avatar handle) */
