@@ -314,6 +314,14 @@ button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visibl
   <section class="panel span12" id="p-progress">
     <h2><span data-en="Review / Progress" data-es="Revisión / Progreso">Review / Progress</span><span class="tag" data-en="saved on this device" data-es="guardado en este dispositivo">saved on this device</span></h2>
     <div id="progressOut" style="line-height:1.6"></div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <label for="profileName" data-en="Student profile (shared device):" data-es="Perfil del estudiante (dispositivo compartido):">Student profile (shared device):</label>
+      <input id="profileName" maxlength="24" autocomplete="off" data-en-ph="Your name or initials" data-es-ph="Tu nombre o iniciales" placeholder="Your name or initials" style="padding:9px 11px;border-radius:8px;border:1px solid var(--line,#345);background:rgba(0,0,0,.25);color:inherit">
+      <button class="btn alt" onclick="switchProfile()" data-en="Switch / add profile" data-es="Cambiar / añadir perfil">Switch / add profile</button>
+      <button class="btn alt" onclick="exportJournal()" data-en="⬇ Export my journal (JSON)" data-es="⬇ Exportar mi diario (JSON)">⬇ Export my journal (JSON)</button>
+      <span id="profileOut" class="note"></span>
+    </div>
+    <p class="note" data-en="Shared device? Each student profile keeps its own journal, score and progress in this browser. Switch profiles before you practice so your journal stays yours. Export your journal to keep a copy — clearing browser data erases local profiles. No account, no server." data-es="¿Dispositivo compartido? Cada perfil de estudiante guarda su propio diario, puntuación y progreso en este navegador. Cambia de perfil antes de practicar para que tu diario siga siendo tuyo. Exporta tu diario para guardar una copia — borrar los datos del navegador elimina los perfiles locales. Sin cuenta, sin servidor.">Shared device? Each student profile keeps its own journal, score and progress in this browser. Switch profiles before you practice so your journal stays yours. Export your journal to keep a copy — clearing browser data erases local profiles. No account, no server.</p>
     <button class="btn alt" style="margin-top:10px" onclick="resetProgress()" data-en="↺ Reset my progress" data-es="↺ Reiniciar mi progreso">↺ Reset my progress</button>
     <p class="note" data-en="Progress (language, tour step, scenario results, journal, discipline score) is stored only in this browser via localStorage. No account, no server, no monthly cost." data-es="El progreso (idioma, paso de visita, resultados, diario, puntuación de disciplina) se guarda solo en este navegador vía localStorage. Sin cuenta, sin servidor, sin costo mensual.">Progress (language, tour step, scenario results, journal, discipline score) is stored only in this browser via localStorage. No account, no server, no monthly cost.</p>
   </section>
@@ -325,11 +333,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visibl
   </section>
 </div>
 
-  <!-- Real Command Center dashboard link (founder/operator viewing only) -->
+  <!-- Student isolation: the real Command Center dashboard is founder/operator
+       only and is intentionally NOT linked from student pages (Dec 20, 2026). -->
   <section class="panel" id="p-real-dashboard" style="margin-top:14px">
-    <h2><span data-en="Real Command Center Dashboard (Paper) — Founder / Operator Viewing" data-es="Panel Real del Command Center (Paper) — Vista del Fundador / Operador">Real Command Center Dashboard (Paper) — Founder / Operator Viewing</span><span class="tag" data-en="students: simulation only here" data-es="estudiantes: solo simulación aquí">students: simulation only here</span></h2>
-    <p class="note"><span data-en="This Training Mode page is the student classroom: simulation only, with no production controls, no broker connection, and no real orders. The link below opens the separate real Command Center dashboard (paper trading, broker disconnected) so the founder/operator can view the real/paper dashboard. Students do not trade there — students practice here in Training Mode simulation only. Risk frame everywhere: 1 MNQ, $369 max planned risk per trade, $600 daily max loss. No profit promises." data-es="Esta página de Modo de Entrenamiento es el aula del estudiante: solo simulación, sin controles de producción, sin conexión a bróker y sin órdenes reales. El enlace siguiente abre el panel real del Command Center, separado (paper trading, bróker desconectado), para que el fundador/operador pueda ver el panel real/paper. Los estudiantes no operan allí — los estudiantes practican aquí, solo en la simulación del Modo de Entrenamiento. Marco de riesgo en todas partes: 1 MNQ, $369 de riesgo máximo planificado por operación, $600 de pérdida máxima diaria. Sin promesas de ganancias.">This Training Mode page is the student classroom: simulation only, with no production controls, no broker connection, and no real orders. The link below opens the separate real Command Center dashboard (paper trading, broker disconnected) so the founder/operator can view the real/paper dashboard. Students do not trade there — students practice here in Training Mode simulation only. Risk frame everywhere: 1 MNQ, $369 max planned risk per trade, $600 daily max loss. No profit promises.</span></p>
-    <p style="margin:12px 0 4px"><a class="btn" style="display:inline-block;text-decoration:none" href="https://mnq-scalp-stack.emergent.host/dashboard" target="_blank" rel="noopener"><span data-en="Open the real Command Center dashboard (paper) ↗" data-es="Abrir el panel real del Command Center (paper) ↗">Open the real Command Center dashboard (paper) ↗</span></a></p>
+    <h2><span data-en="Student Isolation — Simulation Only Here" data-es="Aislamiento del Estudiante — Solo Simulación Aquí">Student Isolation — Simulation Only Here</span><span class="tag" data-en="no real dashboard link for students" data-es="sin enlace al panel real para estudiantes">no real dashboard link for students</span></h2>
+    <p class="note"><span data-en="This Training Mode page is the student classroom: simulation only, with no production controls, no broker connection, and no real orders. The separate real Command Center dashboard (paper) is founder/operator viewing only and is not linked from student pages. Practice here, journal every decision, and learn the gates — knowledge is the legacy." data-es="Esta página de Modo Entrenamiento es el aula del estudiante: solo simulación, sin controles de producción, sin conexión a bróker y sin órdenes reales. El panel real separado del Command Center (paper) es solo para vista del fundador/operador y no está enlazado desde las páginas de estudiantes. Practica aquí, registra cada decisión y aprende las compuertas — el conocimiento es el legado.">This Training Mode page is the student classroom: simulation only, with no production controls, no broker connection, and no real orders. The separate real Command Center dashboard (paper) is founder/operator viewing only and is not linked from student pages. Practice here, journal every decision, and learn the gates — knowledge is the legacy.</span></p>
   </section>
 
 <footer>
@@ -363,7 +371,14 @@ button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visibl
 <script>
 "use strict";
 var LANG="en", voiceOn=false, scenIdx=0, decided=false, scorePts=0, scoreMax=0, playTimer=null;
-var LS_KEY="mq-training-final-v1", journalEntries=[], scenarioResults={}, checklistState={}, restoring=false;
+var PROFILE="";try{PROFILE=(localStorage.getItem("mq-training-profile-v1")||"").replace(/[^a-z0-9-]/gi,"").slice(0,24);}catch(e){}
+var LS_KEY="mq-training-final-v1"+(PROFILE?":"+PROFILE:""), journalEntries=[], scenarioResults={}, checklistState={}, restoring=false;
+function switchProfile(){var el=document.getElementById("profileName");var name=(el?el.value:"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,24);
+  saveProgress();try{localStorage.setItem("mq-training-profile-v1",name);}catch(e){}location.reload();}
+function exportJournal(){var data={profile:PROFILE||"default",exported:new Date().toISOString(),simulationOnly:true,scorePts:scorePts,scoreMax:scoreMax,results:scenarioResults,journal:journalEntries};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="mq-training-journal-"+(PROFILE||"default")+".json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
 function saveProgress(){try{localStorage.setItem(LS_KEY,JSON.stringify({lang:LANG,tourIdx:(typeof tourIdx!=="undefined"?tourIdx:-1),scenIdx:scenIdx,scorePts:scorePts,scoreMax:scoreMax,journal:journalEntries.slice(0,80),results:scenarioResults,checklist:checklistState}));}catch(e){}}
 function loadProgress(){try{var d=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(!d)return null;return d;}catch(e){return null;}}
 var CAP=369, DAILY=600, PT=2, FEES=4;
@@ -761,14 +776,14 @@ function renderChecklist(){var el=document.getElementById("checklist");if(!el)re
 function toggleCheck(k,v){checklistState[k]=v;saveProgress();}
 function renderProgress(){var el=document.getElementById("progressOut");if(!el)return;
   var done=Object.keys(scenarioResults).length;
-  el.innerHTML="<b>"+T("Discipline score","Puntuación de disciplina")+": "+scorePts+" / "+scoreMax+"</b> · "+
+  el.innerHTML="<b>"+T("Profile","Perfil")+": "+(PROFILE||T("default","predeterminado"))+"</b> · <b>"+T("Discipline score","Puntuación de disciplina")+": "+scorePts+" / "+scoreMax+"</b> · "+
    T("Scenarios decided","Escenarios decididos")+": "+done+" / "+SCEN.length+" · "+
    T("Journal entries","Entradas del diario")+": "+journalEntries.length+
    (done?"<br>"+Object.keys(scenarioResults).map(function(k){var r=scenarioResults[k];return k+": "+r.action.toUpperCase()+" ("+r.pts+"/10)";}).join(" · "):"");
   var sc=document.getElementById("score");if(sc)sc.textContent=scorePts+" / "+scoreMax;
 }
 function resetProgress(){
-  if(!confirm(T("Reset all saved progress on this device?","¿Reiniciar todo el progreso guardado en este dispositivo?")))return;
+  if(!confirm(T("Reset saved progress for profile \""+(PROFILE||"default")+"\" only? Other student profiles on this device are kept.","¿Reiniciar el progreso guardado solo del perfil \""+(PROFILE||"default")+"\"? Los demás perfiles en este dispositivo se conservan.")))return;
   try{localStorage.removeItem(LS_KEY);}catch(e){}
   scorePts=0;scoreMax=0;journalEntries=[];scenarioResults={};checklistState={};tourIdx=-1;
   document.getElementById("journal").innerHTML="";renderScenario();riskCalc();
@@ -802,7 +817,7 @@ function showTeacher(){document.getElementById("teacher").classList.remove("hidd
 })();
 
 /* ---------- Language ---------- */
-function setLang(l){LANG=l;saveProgress();document.documentElement.lang=l;
+function setLang(l){LANG=l;saveProgress();if(window.MQTeacher)MQTeacher.setLanguage(l);var po=document.getElementById("profileOut");if(po)po.textContent=T("Active profile: ","Perfil activo: ")+(PROFILE||T("default","predeterminado"));document.documentElement.lang=l;
   document.getElementById("langEn").classList.toggle("on",l==="en");
   document.getElementById("langEs").classList.toggle("on",l==="es");
   document.querySelectorAll("[data-en]").forEach(function(el){el.innerHTML=el.getAttribute("data-"+l);});
@@ -825,6 +840,7 @@ function setLang(l){LANG=l;saveProgress();document.documentElement.lang=l;
   document.querySelectorAll("[data-en]").forEach(function(el){el.innerHTML=el.getAttribute("data-"+LANG);});
   document.querySelectorAll("[data-en-ph]").forEach(function(el){el.placeholder=el.getAttribute("data-"+LANG+"-ph");});
 })();
+(function(){var el=document.getElementById("profileName");if(el)el.value=PROFILE;var o=document.getElementById("profileOut");if(o)o.textContent=T("Active profile: ","Perfil activo: ")+(PROFILE||T("default","predeterminado"));})();
 renderScenario();riskCalc();renderProgress();
 restoring=true;journalEntries.slice().reverse().forEach(function(line){
   var d=document.createElement("div");d.textContent=line;
@@ -834,5 +850,8 @@ journal(T("Training session started — SIMULATION ONLY · broker not connected 
 say(T("Welcome to M&Q University inside the Command Center. I'm your teacher. Tap “Tap for voice” to hear me, start the guided tour, or enter the simulator — you press Confirm, Wait or Reject. Simulation only, always.",
       "Bienvenido a M&Q University dentro del Command Center. Soy tu maestro. Toca “Toca para voz” para escucharme, inicia la visita guiada o entra al simulador — tú presionas Confirmar, Esperar o Rechazar. Solo simulación, siempre."));
 </script>
+<style>#mq-teacher{left:14px!important;right:auto!important}@media(max-width:560px){#mq-teacher .tile{width:84px!important;height:84px!important}}</style>
+<script src="assets/teacher-widget.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.MQTeacher){MQTeacher.setLanguage(LANG);MQTeacher.setRole("coach");}});</script>
 </body>
 </html>
