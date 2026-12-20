@@ -6,7 +6,7 @@
 - [About M&Q / Ecosystem Map (EN/ES)](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/about.html): What every M&Q project is and is not, with honest status.
 - [M&Q University](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/): Mission, principles, curriculum phases.
 - [Platform](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/platform.html): Curriculum platform, AI Library, simulator (simulated data only).
-- [3D Teacher Studio](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/teacher-studio.html): 12 spoken EN/ES lessons, simulated charts, Risk Lab, quiz.
+- [3D Teacher Studio](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/teacher-studio.html): 12 spoken EN/ES lessons across four phases (a separate set from Phase I's 8 modules EN/ES and the platform's 9 guided MNQ Professor lessons), simulated charts, Risk Lab, quiz.
 - [Morning Brief](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/morning-brief.html)
 - [Newsroom](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/newsroom.html): Dated official announcements.
 - [FAQ](https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/faq.html)

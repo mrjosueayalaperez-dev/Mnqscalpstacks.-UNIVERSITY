@@ -82,7 +82,7 @@ canvas{width:100%;height:auto;background:#0d1117;border-radius:10px;border:1px s
 
 <button id="jumpSim" style="width:100%"><span data-en="Teacher, take me to the simulator" data-es="Maestro, llévame al simulador">Teacher, take me to the simulator</span></button>
 </section>
-<section class="card"><h2 data-en="12 spoken lessons · 4 phases" data-es="12 lecciones habladas · 4 fases">12 spoken lessons · 4 phases</h2><div id="lessons"></div></section>
+<section class="card"><h2 data-en="12 spoken lessons · 4 phases (separate from Phase I's 8 modules)" data-es="12 lecciones habladas · 4 fases (separadas de los 8 módulos de la Fase I)">12 spoken lessons · 4 phases (separate from Phase I's 8 modules)</h2><div id="lessons"></div></section>
 </div>
 
 <section class="card" id="simulator" tabindex="-1"><h2 data-en="Simulator — teacher guides you" data-es="Simulador — el maestro te guía">Simulator — teacher guides you</h2>
@@ -231,7 +231,7 @@ const rows=names.map((n,i)=>{const m=p1["module-"+(i+1)]||{},a=m.answers||{},tot
 const done=total>0&&right===total;if(done){complete++;skills.push(n)}if(marked&&!done)review.push(n);
 return `<div class="lesson"><span>Module ${i+1} · ${n}</span><span>${done?"✓ Complete":marked?right+"/"+total+" · Review":"Not started"}</span></div>`}).join("");
 const td=sample?5:doneSet().size,next=names.find((n,i)=>{const m=p1["module-"+(i+1)]||{};return !(m.total&&Object.values(m.answers||{}).filter(Boolean).length===m.total)})||"Simulation practice";
-$("learningOut").innerHTML=`<p>Phase I: <b>${complete}/8 modules complete</b> · Teacher lessons: <b>${td}/12</b>${sample?" · <b>SAMPLE DATA</b>":""}</p>
+$("learningOut").innerHTML=`<p>Phase I: <b>${complete}/8 modules complete</b> · Teacher spoken lessons (separate from Phase I modules): <b>${td}/12</b>${sample?" · <b>SAMPLE DATA</b>":""}</p>
 <div class="bar"><i style="width:${complete/8*100}%"></i></div>${rows}
 <p><b>Skills mastered:</b> ${skills.join(", ")||"—"}<br><b>Needs review:</b> ${review.join(", ")||"—"}<br><b>Next recommended:</b> ${next}</p>`;}
 $("sampleBtn").onclick=()=>{sample=!sample;renderLearning()};
