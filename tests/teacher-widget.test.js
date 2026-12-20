@@ -112,3 +112,59 @@ test("unknown question falls back honestly with suggestions", () => {
   assert.match(r.text, /scripted mode/);
   assert.match(r.text, /curriculum/);
 });
+
+test("three Teacher intelligences: LESSON / COACH / RESEARCH framing EN/ES", () => {
+  const lesson = answerQuestion("Explain VWAP deeply", { role: "lesson" }, "en");
+  assert.match(lesson.text, /^LESSON · VERIFIED/);
+  assert.match(lesson.text, /Check yourself/);
+  const coach = answerQuestion("Guide me step by step", { role: "coach" }, "en");
+  assert.match(coach.text, /^COACH · Step 1/);
+  assert.match(coach.text, /You press Confirm, Wait, or Reject/);
+  assert.match(coach.text, /will not invent the chart/);
+  const research = answerQuestion("Research: RSI divergence", { role: "research" }, "en");
+  assert.match(research.text, /^RESEARCH · VERIFIED/);
+  assert.match(research.text, /Evidence:/);
+  assert.match(research.text, /Interpretation:/);
+  assert.match(research.text, /Risk:/);
+  assert.match(research.text, /Journal:/);
+  assert.match(research.text, /execution belongs to THE ENFORCER/);
+  const es = answerQuestion("Investiga: divergencia RSI", { role: "research" }, "es");
+  assert.match(es.text, /^INVESTIGA · VERIFICADO/);
+  assert.match(es.text, /Evidencia:/);
+  assert.match(es.text, /Diario:/);
+  const guia = answerQuestion("Guíame paso a paso", { role: "coach" }, "es");
+  assert.match(guia.text, /^GUÍA · Paso 1/);
+  assert.match(guia.text, /Tú presionas Confirmar, Esperar o Rechazar/);
+});
+
+test("expanded knowledge labels: DOM/bubbles/gamma UNVERIFIABLE, sizing VERIFIED", () => {
+  for (const q of ["What is DOM depth?", "Research: bubbles and big trades", "Research: gamma"]) {
+    const r = answerQuestion(q, { role: "research" }, "en");
+    assert.equal(r.label, "UNVERIFIABLE", q);
+    assert.match(r.text, /UNVERIFIABLE/);
+  }
+  const es = answerQuestion("¿Qué es la profundidad DOM?", { role: "lesson" }, "es");
+  assert.match(es.text, /NO VERIFICABLE/);
+  const sizing = answerQuestion("Research: position sizing", { role: "research" }, "en");
+  assert.equal(sizing.label, "VERIFIED");
+  assert.match(sizing.text, /NOT APPROVED, education only/);
+  assert.match(sizing.text, /\$369/);
+});
+
+test("Teacher never execution: buy/sell referred to THE ENFORCER EN/ES", () => {
+  assert.match(answerQuestion("Should I buy now?", { role: "coach" }, "en").text, /Execution belongs to THE ENFORCER/);
+  assert.match(answerQuestion("¿Debo comprar ahora?", { role: "research" }, "es").text, /EL EJECUTOR \(THE ENFORCER\)/);
+});
+
+test("voice commands + follow-up memory across roles", () => {
+  assert.equal(answerQuestion("stop", {}, "en").action, "stop");
+  assert.equal(answerQuestion("para", {}, "es").action, "stop");
+  assert.equal(answerQuestion("slower please", {}, "en").action, "slower");
+  assert.equal(answerQuestion("más lento", {}, "es").action, "slower");
+  assert.equal(answerQuestion("hands-free", {}, "en").action, "handsfree");
+  assert.equal(answerQuestion("manos libres", {}, "es").action, "handsfree");
+  const follow = answerQuestion("Explain more, give an example", { role: "research", lastTopic: "vwap" }, "en");
+  assert.match(follow.text, /RESEARCH/);
+  assert.match(follow.text, /VWAP is the volume-weighted/);
+  assert.ok(Array.isArray(follow.followups) && follow.followups.length > 0);
+});

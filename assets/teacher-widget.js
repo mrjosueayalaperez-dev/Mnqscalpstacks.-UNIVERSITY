@@ -9,8 +9,14 @@
    simulator context supplied via window.MQTeacher.setContext({...}).
    When context is missing the teacher says so instead of inventing chart
    observations, prices, signals, or results.
-   Two intelligences: Teacher Intelligence lives here in the University
-   (education). THE ENFORCER lives separately in the Command Center
+   Three Teacher intelligences in one distinct character (NOT THE
+   ENFORCER): 1 LESSON teaches the curriculum deep, 2 COACH guides the
+   simulator/Training Mode step by step (the student presses every
+   decision), 3 RESEARCH answers concepts as evidence -> interpretation
+   -> risk -> journal with VERIFIED / ESTIMATED / UNVERIFIABLE labels.
+   The Teacher NEVER gives execution or buy/sell instructions; execution
+   belongs to THE ENFORCER. Teacher Intelligence lives here in the
+   University (education). THE ENFORCER lives separately in the Command Center
    dashboard slot (paper, operator viewing) — students practice in
    simulation here; the teacher never trades and never gives signals.
    Permissions: education-only. The teacher has no access to any student
@@ -23,7 +29,7 @@
 (function () {
   "use strict";
   var STORE = "mqu.teacher.session.v2";
-  var state = { lang: "en", lesson: null, phase: null, context: null, page: null, history: [], muted: false, minimized: false };
+  var state = { lang: "en", lesson: null, phase: null, context: null, page: null, history: [], muted: false, minimized: false, role: "lesson", handsFree: false, rate: 1, lastTopic: null, followups: null };
   try { var saved = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (saved) state = Object.assign(state, saved); } catch (e) {}
   function persist() { try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
   function norm(s) {
@@ -102,7 +108,14 @@
       unsupportedMic: "Mic isn't supported in this browser — type your question instead.",
       micDenied: "Mic permission was not granted — type your question instead.",
       noCtx: "I don't have simulator context for this exercise yet, so I won't invent what the chart shows. Open the simulator exercise, or describe what you see.",
-      chips: ["What is the curriculum?", "Explain the two intelligences", "Why are we waiting here?", "What are the risk rules?"],
+      roles: { lesson: "1 · LESSON", coach: "2 · COACH", research: "3 · RESEARCH" },
+      roleDesc: { lesson: "Teach me the curriculum, deep.", coach: "Guide my simulator practice step by step — I press the decision.", research: "Evidence, interpretation, risk, journal — labeled." },
+      thinking: "Thinking…", repeat: "Repeat", slower: "Slower", handsFree: "Hands-free", you: "You",
+      mute: "Mute", unmute: "Unmute", minimize: "Minimize", hide: "Hide", face: "M&Q Teacher — not THE ENFORCER",
+      chips: ["What is the curriculum?", "Explain VWAP deeply", "Why are we waiting here?", "What are the risk rules?"],
+      roleChips: { lesson: ["Explain VWAP deeply", "What is DOM depth?", "Teach me journaling", "What should I study next?"],
+        coach: ["Guide me step by step", "Why are we waiting here?", "Confirm, wait, or reject?", "Take me to the simulator"],
+        research: ["Research: bubbles and big trades", "Research: RSI divergence", "Research: gamma", "Research: position sizing"] },
       greeting: "Hello, I am your M&Q University teacher. Ask me about the curriculum, this lesson, or the simulator — by voice or text. Education before execution. Knowledge is the legacy." },
     es: { title: "Maestro M&Q", mode: "INTELIGENCIA DOCENTE · MODO GUIADO — IA en vivo no conectada",
       ask: "Pregunta… ej. ¿Qué debo estudiar después?", send: "Preguntar", mic: "Micrófono", stop: "Detener",
@@ -111,7 +124,14 @@
       unsupportedMic: "El micrófono no funciona en este navegador — escribe tu pregunta.",
       micDenied: "No se concedió permiso de micrófono — escribe tu pregunta.",
       noCtx: "Todavía no tengo el contexto de este ejercicio del simulador, así que no inventaré lo que muestra el gráfico. Abre el ejercicio o descríbeme lo que ves.",
-      chips: ["¿Cuál es el currículo?", "Explica las dos inteligencias", "¿Por qué estamos esperando?", "¿Cuáles son las reglas de riesgo?"],
+      roles: { lesson: "1 · LECCIÓN", coach: "2 · GUÍA", research: "3 · INVESTIGA" },
+      roleDesc: { lesson: "Enséñame el currículo, a fondo.", coach: "Guía mi práctica en el simulador paso a paso — yo presiono la decisión.", research: "Evidencia, interpretación, riesgo, diario — etiquetado." },
+      thinking: "Pensando…", repeat: "Repetir", slower: "Más lento", handsFree: "Manos libres", you: "Tú",
+      mute: "Silenciar", unmute: "Activar voz", minimize: "Minimizar", hide: "Ocultar", face: "Maestro M&Q — no es EL EJECUTOR",
+      chips: ["¿Cuál es el currículo?", "Explica VWAP a fondo", "¿Por qué estamos esperando?", "¿Cuáles son las reglas de riesgo?"],
+      roleChips: { lesson: ["Explica VWAP a fondo", "¿Qué es la profundidad DOM?", "Enséñame el diario", "¿Qué debo estudiar después?"],
+        coach: ["Guíame paso a paso", "¿Por qué estamos esperando?", "¿Confirmar, esperar o rechazar?", "Llévame al simulador"],
+        research: ["Investiga: burbujas y operaciones grandes", "Investiga: divergencia RSI", "Investiga: gamma", "Investiga: tamaño de posición"] },
       greeting: "Hola, soy tu maestro de M&Q University. Pregúntame sobre el currículo, esta lección o el simulador — por voz o texto. Educación antes que ejecución. El conocimiento es el legado." }
   };
   function t() { return T[state.lang] || T.en; }
@@ -125,7 +145,7 @@
   /* ---- Context-grounded answers (pure; unit-testable) ----
      ctx: structured simulator context and/or { pageContext }.
      Never fabricates prices, signals, agent results, or profit. */
-  function answerQuestion(rawQ, ctx, lang) {
+  function answerCore(rawQ, ctx, lang) {
     var q = norm(rawQ); lang = lang === "es" ? "es" : "en";
     var es = lang === "es";
     ctx = ctx || {};
@@ -136,8 +156,8 @@
     if (/(current price|price of mnq|precio actual|precio del mnq|where is mnq|donde esta el mnq|live quote|cotizacion en vivo)/.test(q) ||
         /(should i (buy|sell|long|short|enter|trade)|debo (comprar|vender|entrar|operar)|give me a signal|dame una senal|signal now|senal ahora|buy or sell|comprar o vender)/.test(q)) {
       return { text: es ?
-        "No tengo precios en vivo y nunca doy señales: inventar uno sería deshonesto. Soy tu maestro de educación y simulación. Lo que sí puedo hacer es revisar contigo el marco: límite del rango, confirmación, acuerdo de temporalidades y riesgo planificado. Si falta una pieza, ESPERA." :
-        "I have no live prices and I never give signals — inventing one would be dishonest. I am your education and simulation teacher. What I can do is review the framework with you: range boundary, confirmation, timeframe agreement, and planned risk. If one piece is missing, WAIT." };
+        "No tengo precios en vivo y nunca doy señales ni instrucciones de compra/venta: inventar uno sería deshonesto. La ejecución pertenece a EL EJECUTOR (THE ENFORCER), no al Maestro. Soy tu maestro de educación y simulación. Lo que sí puedo hacer es revisar contigo el marco: límite del rango, confirmación, acuerdo de temporalidades y riesgo planificado. Si falta una pieza, ESPERA." :
+        "I have no live prices and I never give signals or buy/sell instructions — inventing one would be dishonest. Execution belongs to THE ENFORCER, not the Teacher. I am your education and simulation teacher. What I can do is review the framework with you: range boundary, confirmation, timeframe agreement, and planned risk. If one piece is missing, WAIT." };
     }
     if (/(profit|ganancia|guarantee|garant|get rich|hacerme rico|live trading|broker|brokers|real money|dinero real|financial advice|consejo financiero)/.test(q) &&
         !/(no profit|sin promesas|risk of loss|riesgo de perdida)/.test(q)) {
@@ -235,6 +255,8 @@
     if (/(support|resistance|soporte|resistencia|market structure|estructura del mercado|swing)/.test(q)) return { text: es ?
       "Soporte y resistencia son zonas donde el precio reaccionó antes, no líneas mágicas. Marcamos máximos y mínimos swing, dibujamos la zona con unos puntos de ancho, y exigimos confirmación al llegar. Sin un nivel con significado no hay configuración. Eso es el Módulo 5." :
       "Support and resistance are zones where price reacted before, not magic lines. We mark swing highs and lows, draw the zone a few points wide, and require confirmation on arrival. Without a meaningful level there is no setup. That is Module 5." };
+    var know = knowledgeFor(q);
+    if (know) return { text: es ? know.es : know.en, label: know.label, topic: know.id };
     if (/(risk|riesgo|369|600|stop|position siz|tamano de posicion|contracts|contratos)/.test(q)) return { text: es ?
       "Regla educativa en papel: 1 MNQ, riesgo planificado máximo $369 por operación incluyendo comisiones y deslizamiento estimados, límite diario en papel $600, stop predefinido y nunca ampliar el stop para que quepa. MNQ mueve $2 por punto por contrato (tick de 0.25 = $0.50). Si el riesgo no cabe, la respuesta es cero contratos: ESPERAR. No es consejo para una cuenta real. Módulo 6." :
       "Educational paper rule: 1 MNQ, $369 maximum planned risk per trade including estimated fees and slippage, $600 daily paper limit, preset stop, and never widen the stop to make it fit. MNQ moves $2 per point per contract (0.25 tick = $0.50). If the risk does not fit, the answer is zero contracts: WAIT. Not advice for a real account. Module 6." };
@@ -266,6 +288,105 @@
       "Good question. In scripted mode I answer from the published curriculum, so try: the curriculum, a module by number (e.g. \"module 3\"), EMA/VWAP/RSI, Strategy A or B, risk rules, the simulator, or the two intelligences. And remember the framework: boundary, confirmation, agreement, risk — if one is missing, WAIT." };
   }
 
+  function answerQuestion(rawQ, ctx, lang) {
+    ctx = ctx || {}; lang = lang === "es" ? "es" : "en";
+    var q = norm(rawQ);
+    /* Follow-up memory: "explain more / example / why" reuses last topic. */
+    if (/(explain more|more detail|example|why|explica mas|mas detalle|ejemplo|por que)/.test(q) && ctx.lastTopic && !knowledgeFor(q)) {
+      for (var i = 0; i < KNOWLEDGE.length; i++) if (KNOWLEDGE[i].id === ctx.lastTopic)
+        return frameAnswer({ text: lang === "es" ? KNOWLEDGE[i].es : KNOWLEDGE[i].en, label: KNOWLEDGE[i].label, topic: KNOWLEDGE[i].id }, ctx.role, lang, ctx);
+    }
+    if (/^(stop|para|detente|silencio)[.!]?$/.test(q.trim()))
+      return { text: lang === "es" ? "Detenido. Escribe o toca el micrófono cuando quieras seguir." : "Stopped. Type or tap the mic when you want to continue.", action: "stop", role: ctx.role || "lesson" };
+    if (/(slower|mas lento|despacio)/.test(q))
+      return { text: lang === "es" ? "Más lento. Repito la última respuesta despacio." : "Slower. Repeating the last answer slowly.", action: "slower", role: ctx.role || "lesson" };
+    if (/(hands.?free|manos libres)/.test(q))
+      return { text: lang === "es" ? "Manos libres alternado. Di «para» para detener la voz en cualquier momento." : "Hands-free toggled. Say \"stop\" any time to stop my voice.", action: "handsfree", role: ctx.role || "lesson" };
+    return frameAnswer(answerCore(rawQ, ctx, lang), ctx.role, lang, ctx);
+  }
+  /* ---- Expanded local knowledge (beyond Phase I basics, EN/ES) ----
+     label: VERIFIED = published curriculum / contract math;
+     ESTIMATED = interpretation of supplied/simulated context;
+     UNVERIFIABLE = needs a licensed live feed or data we do not have. */
+  var KNOWLEDGE = [
+    { id: "vwap", label: "VERIFIED", re: /(vwap|volume weighted|precio promedio ponderado)/,
+      en: "VWAP is the volume-weighted average price: where the average contract actually traded, not just where price visited. M&Q teaches the 9:30 AM-4:00 PM ET session anchor; a different anchor gives a different line, so always state your anchor. Above VWAP, buyers who traded today are on average in profit; below it, they are underwater — that is context about who is comfortable, never permission to enter. In Strategy B, VWAP is supporting evidence only: boundary plus engulfing confirmation plus 15m/5m/1m agreement decide, or WAIT. Module 4.",
+      es: "VWAP es el precio promedio ponderado por volumen: dónde se negoció en promedio cada contrato, no solo dónde visitó el precio. M&Q enseña el ancla de la sesión 9:30 AM-4:00 PM ET; otro ancla da otra línea, así que declara siempre tu ancla. Sobre VWAP, los compradores de hoy están en promedio en ganancia; debajo, están bajo el agua — eso es contexto de quién está cómodo, nunca permiso para entrar. En la Estrategia B, VWAP es solo apoyo: deciden el límite, la confirmación envolvente y el acuerdo 15m/5m/1m, o ESPERA. Módulo 4." },
+    { id: "ema", label: "VERIFIED", re: /(ema|exponential moving|media movil exponencial|moving average)/,
+      en: "EMA is an exponentially weighted moving average — recent closes count more, which is why EMA 9 reacts faster than EMA 21, and EMA 200 describes the long trend, not today's entry. Stacked, sloping EMAs describe trend context; flat, tangled EMAs describe a range, where boundary discipline matters more. An EMA cross alone is not a setup and never overrides a missing boundary or confirmation. Module 3.",
+      es: "EMA es una media móvil ponderada exponencialmente — los cierres recientes pesan más, por eso la EMA 9 reacciona más rápido que la EMA 21, y la EMA 200 describe la tendencia larga, no la entrada de hoy. EMAs ordenadas e inclinadas describen contexto de tendencia; EMAs planas y enredadas describen un rango, donde manda la disciplina del límite. Un cruce de EMA solo no es una configuración y nunca reemplaza un límite o una confirmación que falta. Módulo 3." },
+    { id: "rsi", label: "VERIFIED", re: /(rsi|relative strength|divergence|divergencia)/,
+      en: "RSI 14 measures momentum on a 0-100 scale: how strong recent gains are versus recent losses. Divergence — price makes a new extreme, RSI does not — is a warning that momentum is tiring, and in M&Q it is Gate 5 evidence requiring extra confirmation, never an automatic rejection and never an entry by itself. In a strong trend RSI can stay 'overbought' for hours; the number describes momentum, it does not schedule reversals. Module 4.",
+      es: "RSI 14 mide el impulso en una escala 0-100: qué tan fuertes son las ganancias recientes contra las pérdidas recientes. La divergencia — el precio hace un nuevo extremo, RSI no — es una advertencia de que el impulso se cansa, y en M&Q es evidencia de la Puerta 5 que exige confirmación extra, nunca un rechazo automático ni una entrada por sí sola. En una tendencia fuerte RSI puede quedarse 'sobrecomprado' por horas; el número describe impulso, no programa reversiones. Módulo 4." },
+    { id: "dom", label: "UNVERIFIABLE", re: /(dom|depth of market|order book|profundidad|libro de ordenes|liquidity|liquidez)/,
+      en: "DOM (depth of market) shows resting limit orders at each price — bids below, offers above. Large resting size can act like a wall, but orders can be pulled before price arrives, so displayed depth is intention, not a promise. Honest label: this University has no licensed live depth feed, so I cannot show you true DOM here; any depth shown in our simulator is ESTIMATED teaching data, not real orders. Learn the concept, journal what you observe in simulation, and never size a trade on depth you cannot verify.",
+      es: "El DOM (profundidad de mercado) muestra órdenes límite en reposo en cada precio — compras abajo, ventas arriba. Un tamaño grande en reposo puede actuar como muro, pero las órdenes se pueden retirar antes de que llegue el precio, así que la profundidad mostrada es intención, no promesa. Etiqueta honesta: esta Universidad no tiene un feed en vivo con licencia de profundidad, así que no puedo mostrarte DOM real aquí; cualquier profundidad en nuestro simulador es dato didáctico ESTIMADO, no órdenes reales. Aprende el concepto, registra lo que observes en simulación y nunca dimensionas una operación sobre profundidad que no puedas verificar." },
+    { id: "bubbles", label: "UNVERIFIABLE", re: /(bubble|burbuja|big trade|operaciones grandes|order flow|flujo de ordenes|tape|footprint)/,
+      en: "Bubbles / big-trade prints mark unusually large executed trades on the chart — evidence that size actually traded at a price, unlike DOM which only shows resting intention. A cluster of large buys at a range boundary can support a confirmation story; the same prints mid-range prove little. Honest label: true big-trade data needs a licensed feed this University does not have, so bubble displays here are ESTIMATED teaching illustrations. Evidence first, interpretation second, and never a buy/sell instruction from me.",
+      es: "Las burbujas / operaciones grandes marcan operaciones ejecutadas inusualmente grandes en el gráfico — evidencia de que tamaño real se negoció a un precio, a diferencia del DOM que solo muestra intención en reposo. Un grupo de compras grandes en el límite del rango puede apoyar una historia de confirmación; las mismas impresiones en el centro prueban poco. Etiqueta honesta: los datos reales de operaciones grandes necesitan un feed con licencia que esta Universidad no tiene, así que las burbujas aquí son ilustraciones didácticas ESTIMADAS. Evidencia primero, interpretación después, y nunca una instrucción de compra/venta de mi parte." },
+    { id: "gamma", label: "UNVERIFIABLE", re: /(gamma|dealer|options exposure|exposicion de opciones)/,
+      en: "Gamma exposure describes how options dealers may hedge as price moves, which can dampen or amplify ranges. It is a real concept, but computing it needs options-chain data and a model with assumptions. Honest label: UNVERIFIABLE here — we have no licensed options feed and I will not present a gamma number as fact. If a dashboard panel shows gamma, ask: what data, what model, what timestamp? Until those are answered, treat it as interpretation, not evidence.",
+      es: "La exposición gamma describe cómo los dealers de opciones podrían cubrirse cuando se mueve el precio, lo que puede amortiguar o amplificar rangos. Es un concepto real, pero calcularlo necesita datos de la cadena de opciones y un modelo con supuestos. Etiqueta honesta: NO VERIFICABLE aquí — no tenemos feed de opciones con licencia y no presentaré un número gamma como hecho. Si un panel muestra gamma, pregunta: ¿qué datos, qué modelo, qué hora? Hasta responder eso, trátalo como interpretación, no evidencia." },
+    { id: "volume", label: "VERIFIED", re: /(volume|volumen|participation|participacion)/,
+      en: "Volume is participation: how many contracts actually changed hands. A breakout on expanding volume has more agreement behind it than one on thin volume; a boundary rejection with a volume climax tells a different story than a quiet drift. Volume confirms or questions a move — it does not choose direction by itself. Compare volume to the same time of day, because the open and close are naturally busier than midday.",
+      es: "El volumen es participación: cuántos contratos cambiaron de manos en realidad. Una ruptura con volumen creciente tiene más acuerdo detrás que una con volumen débil; un rechazo en el límite con clímax de volumen cuenta otra historia que una deriva tranquila. El volumen confirma o cuestiona un movimiento — no elige dirección por sí solo. Compara el volumen con la misma hora del día, porque la apertura y el cierre son naturalmente más activos que el mediodía." },
+    { id: "sizing", label: "VERIFIED", re: /(position sizing|tamano de posicion|how many contracts|cuantos contratos|size my|dimensionar)/,
+      en: "Position sizing is division, not courage: contracts = risk budget divided by per-contract risk, rounded DOWN. Per-contract risk = stop distance in points x $2 per point (MNQ) plus estimated fees and slippage. Example with placeholder costs — NOT APPROVED, education only: a 15-point stop is $30 of price risk per MNQ contract before costs. Paper rules here: exactly 1 MNQ, $369 maximum planned risk including costs, $600 daily paper limit. If the math says zero contracts, the answer is WAIT — never widen the stop to make it fit. Module 6.",
+      es: "El tamaño de posición es división, no valentía: contratos = presupuesto de riesgo dividido entre riesgo por contrato, redondeado hacia ABAJO. Riesgo por contrato = distancia del stop en puntos x $2 por punto (MNQ) más comisiones y deslizamiento estimados. Ejemplo con costos de marcador — NO APROBADO, solo educación: un stop de 15 puntos es $30 de riesgo de precio por contrato MNQ antes de costos. Reglas en papel aquí: exactamente 1 MNQ, $369 de riesgo máximo planificado incluyendo costos, $600 de límite diario en papel. Si la matemática dice cero contratos, la respuesta es ESPERAR — nunca amplíes el stop para que quepa. Módulo 6." },
+    { id: "journal", label: "VERIFIED", re: /(journal|diario|log my|registrar|review my trades|revisar mis operaciones)/,
+      en: "Journal every decision — entries, WAITs, and rejects — with the evidence you saw, the rule you applied, planned risk, and what actually happened. Review by process, not by outcome: a rule-following loss is good execution; a rule-breaking win is a warning. Track rule-following rate separately from profit; the journal is where discipline becomes evidence you can measure. Modules 7 and 8.",
+      es: "Registra cada decisión — entradas, ESPERA y rechazos — con la evidencia que viste, la regla que aplicaste, el riesgo planificado y lo que pasó en realidad. Revisa por proceso, no por resultado: una pérdida siguiendo las reglas es buena ejecución; una ganancia rompiendo reglas es una advertencia. Mide el cumplimiento de reglas separado de la ganancia; el diario es donde la disciplina se vuelve evidencia medible. Módulos 7 y 8." },
+    { id: "psychology", label: "VERIFIED", re: /(revenge|venganza|fomo|tilt|overtrad|sobreoper|chasing|perseguir|fear|miedo|greed|codicia|psychology|psicologia|emotion|emocion)/,
+      en: "The expensive emotions have names: FOMO buys the move you missed, revenge trading tries to win back a loss immediately, and overtrading turns boredom into commissions. The M&Q answer is procedural, not motivational: predefine risk, journal the decision including WAITs, and stop at the daily paper limit. A disciplined WAIT is a successful decision. We do not chase burning candles. Module 7.",
+      es: "Las emociones caras tienen nombre: el FOMO compra el movimiento que perdiste, operar por venganza intenta recuperar una pérdida de inmediato, y sobreoperar convierte el aburrimiento en comisiones. La respuesta M&Q es procedimental, no motivacional: predefine el riesgo, registra la decisión incluyendo los ESPERA, y detente en el límite diario en papel. Un ESPERA disciplinado es una decisión exitosa. No perseguimos velas encendidas. Módulo 7." },
+    { id: "session", label: "VERIFIED", re: /(session|sesion|market hours|horario|when.*(open|trade)|cuando.*(abre|operar)|overnight|globex)/,
+      en: "MNQ trades nearly around the clock on CME Globex with a daily pause, but M&Q teaching anchors to the 9:30 AM-4:00 PM ET cash session, when volume and VWAP meaning are strongest. Thin overnight hours move on less participation, so the same pattern carries weaker evidence. Paper practice here follows session discipline: planned entries only inside the session window, flat by the close. Always verify current exchange hours before relying on them.",
+      es: "MNQ opera casi todo el día en CME Globex con una pausa diaria, pero la enseñanza M&Q se ancla a la sesión 9:30 AM-4:00 PM ET, cuando el volumen y el significado de VWAP son más fuertes. Las horas nocturnas delgadas se mueven con menos participación, así que el mismo patrón lleva evidencia más débil. La práctica en papel aquí sigue disciplina de sesión: entradas planificadas solo dentro de la ventana de sesión, plano al cierre. Verifica siempre el horario actual de la bolsa antes de confiar en él." },
+    { id: "confirm-wait-reject", label: "VERIFIED", re: /(confirm.*wait.*reject|confirmar.*esperar.*rechazar|decision framework|marco de decision)/,
+      en: "Confirm / Wait / Reject is the decision framework: CONFIRM only at a range boundary with engulfing confirmation, 15m/5m/1m agreement, and planned risk inside the cap. WAIT when a piece is missing — mid-range, no confirmation, conflicting timeframes. REJECT when the move is over-extended or chasing would break discipline. You press the decision; I coach the reasoning. Journal all three.",
+      es: "Confirmar / Esperar / Rechazar es el marco de decisión: CONFIRMA solo en el límite del rango con confirmación envolvente, acuerdo 15m/5m/1m y riesgo planificado dentro del límite. ESPERA cuando falta una pieza — centro del rango, sin confirmación, temporalidades en conflicto. RECHAZA cuando el movimiento está sobreextendido o perseguir rompería la disciplina. Tú presionas la decisión; yo guío el razonamiento. Registra las tres." }
+  ];
+  function knowledgeFor(q) {
+    for (var i = 0; i < KNOWLEDGE.length; i++) if (KNOWLEDGE[i].re.test(q)) return KNOWLEDGE[i];
+    return null;
+  }
+  function labelText(label, es) {
+    if (label === "ESTIMATED") return es ? "ESTIMADO" : "ESTIMATED";
+    if (label === "UNVERIFIABLE") return es ? "NO VERIFICABLE" : "UNVERIFIABLE";
+    return es ? "VERIFICADO" : "VERIFIED";
+  }
+  /* Role framing: same evidence, three jobs. Guardrails pass through. */
+  function frameAnswer(r, role, lang, ctx) {
+    var es = lang === "es";
+    r = r || {}; role = ["lesson", "coach", "research"].indexOf(role) >= 0 ? role : "lesson";
+    r.role = role; r.label = r.label || "VERIFIED";
+    if (/never give signals|nunca doy señales|No profit promises|Sin promesas de ganancias|scripted fallback mode|modo guiado \(scripted/.test(r.text || "")) return r;
+    if (role === "research") {
+      r.text = (es ? "INVESTIGA · " : "RESEARCH · ") + labelText(r.label, es) + "\n" +
+        (es ? "Evidencia: " : "Evidence: ") + r.text + "\n" +
+        (es ? "Interpretación: esto describe contexto, no una instrucción; la ejecución pertenece a EL EJECUTOR (THE ENFORCER), nunca al Maestro. " :
+              "Interpretation: this describes context, not an instruction; execution belongs to THE ENFORCER, never the Teacher. ") +
+        (es ? "Riesgo: si la evidencia falta o no se puede verificar, la decisión disciplinada es ESPERAR. " :
+              "Risk: if evidence is missing or unverifiable, the disciplined decision is WAIT. ") +
+        (es ? "Diario: registra la evidencia, la etiqueta y tu decisión — también los ESPERA." :
+              "Journal: log the evidence, the label, and your decision — including WAITs.");
+    } else if (role === "coach") {
+      var hasCtx = ctx && ctx.scenario;
+      r.text = (es ? "GUÍA · Paso 1: marca los límites del rango de 15m. Paso 2: ¿hay confirmación envolvente en el límite? Paso 3: ¿acuerdan 15m/5m/1m? Paso 4: riesgo planificado dentro del límite, o ESPERA. " :
+                    "COACH · Step 1: mark the 15m range boundaries. Step 2: engulfing confirmation at the boundary? Step 3: do 15m/5m/1m agree? Step 4: planned risk inside the cap, or WAIT. ") +
+        (hasCtx ? "" : (es ? "Sin contexto del simulador no invento el gráfico: abre el ejercicio o descríbeme lo que ves. " :
+                            "Without simulator context I will not invent the chart: open the exercise or describe what you see. ")) +
+        r.text + (es ? " Tú presionas Confirmar, Esperar o Rechazar — yo nunca opero por ti." :
+                       " You press Confirm, Wait, or Reject — I never trade for you.");
+    } else {
+      r.text = (es ? "LECCIÓN · " : "LESSON · ") + labelText(r.label, es) + " — " + r.text +
+        (es ? " Compruébate: ¿puedes explicarlo en una frase y decir qué evidencia lo confirmaría?" :
+              " Check yourself: can you explain it in one sentence and name the evidence that would confirm it?");
+    }
+    if (!r.followups) r.followups = T[lang].roleChips[role].slice();
+    return r;
+  }
+
   /* ---- Voice out (browser TTS; honest fallback) ---- */
   function pickVoice() {
     if (!("speechSynthesis" in window)) return null;
@@ -283,6 +404,15 @@
   }
   var statusEl = null, rootEl = null;
   function setStatus(s) { if (statusEl) statusEl.textContent = s; }
+  function setFace(face) {
+    if (!rootEl) return;
+    rootEl.dataset.face = face;
+    rootEl.classList.toggle("speaking", face === "speaking");
+    rootEl.classList.toggle("listening", face === "listening");
+    rootEl.classList.toggle("thinking", face === "thinking");
+    var b = rootEl.querySelector(".badge");
+    if (b) b.textContent = t().face + " · " + (face === "listening" ? t().listening : face === "speaking" ? t().speaking : face === "thinking" ? t().thinking : t().idle);
+  }
   function speak(text) {
     if (state.muted || !("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -292,15 +422,20 @@
       var u = new SpeechSynthesisUtterance(part);
       u.lang = state.lang === "es" ? "es-MX" : "en-US";
       if (v) u.voice = v;
-      u.pitch = 0.78; u.rate = state.lang === "es" ? 0.86 : 0.88;
-      u.onstart = function () { setStatus(t().speaking); if (rootEl) rootEl.classList.add("speaking"); };
-      u.onend = function () { setStatus(t().idle); if (rootEl) rootEl.classList.remove("speaking"); };
+      u.pitch = 0.82; u.rate = (state.lang === "es" ? 0.86 : 0.88) * (state.rate || 1);
+      u.onstart = function () { setStatus(t().speaking); setFace("speaking"); };
+      u.onend = function () {
+        if (!("speechSynthesis" in window) || !speechSynthesis.speaking) {
+          setStatus(t().idle); setFace("idle");
+          if (state.handsFree && !state.muted && window.__mqTeacherListen) setTimeout(window.__mqTeacherListen, 350);
+        }
+      };
       speechSynthesis.speak(u);
     });
   }
   function stopSpeaking() {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-    if (rootEl) rootEl.classList.remove("speaking");
+    setFace("idle");
     setStatus(t().idle);
   }
 
@@ -331,6 +466,14 @@
       "#mq-teacher .tile img{transform-origin:50% 85%;animation:mqTeacherSway 7s ease-in-out infinite;will-change:transform}" +
       "#mq-teacher.speaking .tile{border-color:#ffe9a8;box-shadow:0 8px 32px #d4af3788}" +
       "#mq-teacher.speaking .tile img{animation-duration:3.2s}" +
+      "#mq-teacher.listening .tile{border-color:#7fd4ff;box-shadow:0 8px 32px #7fd4ff88}" +
+      "#mq-teacher.thinking .tile{border-color:#c9a2ff;box-shadow:0 8px 32px #c9a2ff66}" +
+      "#mq-teacher.thinking .tile img{filter:brightness(.92)}" +
+      "#mq-teacher .tabs{display:flex;gap:4px;margin:6px 0}#mq-teacher .tabs button{flex:1;background:#1c1c22;color:#f2efe6;border:1px solid #555}" +
+      "#mq-teacher .tabs button[aria-selected=true]{background:#d4af37;color:#111;border-color:#d4af37}" +
+      "#mq-teacher .roleDesc{font-size:12px;color:#cfc9b8;margin:2px 0 6px}" +
+      "#mq-teacher video{width:100%;max-height:150px;object-fit:cover;border-radius:10px;background:#000}" +
+      "#mq-teacher button[aria-pressed=true]{background:#7fd4ff;color:#111}" +
       "@media (prefers-reduced-motion:reduce){#mq-teacher .tile img{animation:none!important;transform:none}}" +
       "#mq-teacher .log p{margin:.4em 0}@media(max-width:480px){#mq-teacher .tile{width:112px;height:112px}}";
     document.head.appendChild(css);
@@ -338,17 +481,22 @@
     root.id = "mq-teacher"; rootEl = root;
     root.innerHTML =
       '<div class="panel" role="dialog" aria-label="M&Q Teacher">' +
+      '<video id="mq-video" controls playsinline preload="metadata" poster="' + base + 'gv2-en.jpg" src="' + base + 'professor-greeting-v2-EN.mp4"></video>' +
       '<div class="mode" id="mq-mode"></div><div class="ctx" id="mq-ctx"></div>' +
+      '<div class="tabs" role="tablist"><button role="tab" data-role="lesson"></button><button role="tab" data-role="coach"></button><button role="tab" data-role="research"></button></div>' +
+      '<div class="roleDesc" id="mq-roleDesc"></div>' +
       '<div class="log" id="mq-log" aria-live="polite"></div>' +
       '<div id="mq-chips"></div>' +
       '<label class="mode" id="mq-status"></label>' +
       '<input id="mq-q" type="text" autocomplete="off">' +
       '<div><button id="mq-ask"></button><button class="ghost" id="mq-mic"></button>' +
       '<button class="ghost" id="mq-stop"></button><button class="ghost" id="mq-lang">ES</button></div>' +
+      '<div><button class="ghost" id="mq-repeat"></button><button class="ghost" id="mq-slower"></button>' +
+      '<button class="ghost" id="mq-hands" aria-pressed="false"></button></div>' +
       '<div><button id="mq-sim" style="width:100%"></button></div>' +
       '<div><button class="ghost" id="mq-trader" style="width:100%"></button></div>' +
-      '<div><button class="ghost" id="mq-mute">Mute</button><button class="ghost" id="mq-min">Minimize</button>' +
-      '<button class="ghost" id="mq-hide">Hide</button></div></div>' +
+      '<div><button class="ghost" id="mq-mute"></button><button class="ghost" id="mq-min"></button>' +
+      '<button class="ghost" id="mq-hide"></button></div></div>' +
       '<div class="tile" id="mq-tile" role="button" tabindex="0" aria-label="Open M&Q Teacher">' +
       '<img alt="M&Q University teacher" src="' + base + 'gv2-en.jpg"><span class="badge">M&Q Teacher</span></div>';
     document.body.appendChild(root);
@@ -371,30 +519,78 @@
       root.querySelector("#mq-sim").textContent = "▶ " + t().sim;
       root.querySelector("#mq-trader").textContent = t().trader;
       root.querySelector("#mq-lang").textContent = state.lang === "en" ? "ES" : "EN";
+      root.querySelectorAll(".tabs button").forEach(function (b) {
+        b.textContent = t().roles[b.dataset.role];
+        b.setAttribute("aria-selected", state.role === b.dataset.role ? "true" : "false");
+      });
+      root.querySelector("#mq-roleDesc").textContent = t().roleDesc[state.role];
+      root.querySelector("#mq-repeat").textContent = t().repeat;
+      root.querySelector("#mq-slower").textContent = t().slower;
+      var hb = root.querySelector("#mq-hands");
+      hb.textContent = t().handsFree; hb.setAttribute("aria-pressed", state.handsFree ? "true" : "false");
+      root.querySelector("#mq-mute").textContent = state.muted ? t().unmute : t().mute;
+      root.querySelector("#mq-min").textContent = t().minimize;
+      root.querySelector("#mq-hide").textContent = t().hide;
+      var vid = root.querySelector("#mq-video");
+      var wantSrc = base + (state.lang === "es" ? "professor-greeting-v2-ES.mp4" : "professor-greeting-v2-EN.mp4");
+      if (vid && vid.getAttribute("src") !== wantSrc) vid.setAttribute("src", wantSrc);
       input.placeholder = t().ask; setStatus(t().idle);
       var chips = root.querySelector("#mq-chips");
       chips.innerHTML = "";
-      t().chips.forEach(function (label) {
+      (state.followups && state.followups.length ? state.followups : t().roleChips[state.role]).forEach(function (label) {
         var b = document.createElement("button");
         b.className = "chip"; b.type = "button"; b.textContent = label;
         b.onclick = function () { ask(label); };
         chips.appendChild(b);
       });
       log.innerHTML = state.history.slice(-8).map(function (h) {
-        return "<p><b>" + (h.role === "teacher" ? t().title : "You") + ":</b> " + esc(h.text) + "</p>";
+        return "<p><b>" + (h.role === "teacher" ? t().title + " · " + t().roles[h.teacherRole || state.role] : t().you) + ":</b> " + esc(h.text) + "</p>";
       }).join("");
       log.scrollTop = log.scrollHeight;
     }
     function say(text) {
-      state.history.push({ role: "teacher", text: text }); state.history = state.history.slice(-30);
+      state.history.push({ role: "teacher", teacherRole: state.role, text: text }); state.history = state.history.slice(-30);
       persist(); render(); speak(text);
+    }
+    function lastTeacherText() {
+      var h = state.history.filter(function (x) { return x.role === "teacher"; }).pop();
+      return h ? h.text : t().greeting;
+    }
+    /* Optional read-only gateway: only if the page explicitly configures
+       window.MQTeacherGatewayUrl. No key in browser, no cost, and any
+       failure falls back to the labeled scripted answer. */
+    function tryGateway(q, fallback) {
+      var url = window.MQTeacherGatewayUrl;
+      if (!url || !window.fetch) { say(fallback.text); return; }
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
+      fetch(url + "?q=" + encodeURIComponent(q) + "&lang=" + state.lang + "&role=" + state.role,
+        { method: "GET", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) { if (!res.ok) throw new Error("gateway"); return res.text(); })
+        .then(function (txt) {
+          clearTimeout(timer);
+          if (!txt || txt.length > 4000) throw new Error("gateway");
+          say(txt + (state.lang === "es" ? " [Puerta de enlace de solo lectura; el Maestro nunca da instrucciones de compra/venta.]" :
+                                           " [Read-only gateway; the Teacher never gives buy/sell instructions.]"));
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          say(fallback.text + (state.lang === "es" ? " [Puerta de enlace no disponible — respuesta guiada etiquetada.]" :
+                                                     " [Gateway unavailable — labeled scripted fallback answer.]"));
+        });
     }
     function ask(q) {
       q = String(q || "").trim(); if (!q) return;
       state.history.push({ role: "student", text: q }); persist(); render();
-      var ctx = Object.assign({}, state.context || {}, { pageContext: state.page, history: state.history });
+      setFace("thinking"); setStatus(t().thinking);
+      var ctx = Object.assign({}, state.context || {}, { pageContext: state.page, history: state.history, role: state.role, lastTopic: state.lastTopic });
       var r = answerQuestion(q, ctx, state.lang);
-      say(r.text);
+      if (r.topic) state.lastTopic = r.topic;
+      if (r.followups) state.followups = r.followups;
+      if (r.action === "stop") { state.handsFree = false; stopSpeaking(); say(r.text); return; }
+      if (r.action === "slower") { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); say(lastTeacherText()); return; }
+      if (r.action === "handsfree") { state.handsFree = !state.handsFree; persist(); render(); say(r.text); return; }
+      tryGateway(q, r);
       if (r.action === "goto-simulator") gotoSimulator();
       else if ((r.action === "goto-trader" || r.action === "goto-href") && r.href) { persist(); location.href = base + r.href; }
     }
@@ -423,41 +619,61 @@
     tile.addEventListener("click", function (e) { if (drag && drag.moved) e.stopImmediatePropagation(); }, true);
     root.querySelector("#mq-ask").onclick = function () { ask(input.value); input.value = ""; };
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") root.querySelector("#mq-ask").click(); });
-    root.querySelector("#mq-stop").onclick = stopSpeaking;
+    root.querySelector("#mq-stop").onclick = function () { state.handsFree = false; persist(); render(); stopSpeaking(); };
+    root.querySelectorAll(".tabs button").forEach(function (b) {
+      b.onclick = function () { state.role = b.dataset.role; state.followups = null; persist(); render(); say(t().roles[state.role] + " — " + t().roleDesc[state.role]); };
+    });
+    root.querySelector("#mq-repeat").onclick = function () { speak(lastTeacherText()); };
+    root.querySelector("#mq-slower").onclick = function () { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); speak(lastTeacherText()); };
+    root.querySelector("#mq-hands").onclick = function () {
+      state.handsFree = !state.handsFree; persist(); render();
+      if (state.handsFree) listen();
+    };
     root.querySelector("#mq-sim").onclick = function () { ask(state.lang === "es" ? "Maestro, llévame al simulador" : "Teacher, take me to the simulator"); };
     root.querySelector("#mq-trader").onclick = function () {
       say(twoIntelligences(state.lang === "es"));
       persist(); location.href = base + "training-mode.html#p-real-dashboard";
     };
     root.querySelector("#mq-lang").onclick = function () { state.lang = state.lang === "en" ? "es" : "en"; persist(); render(); };
-    root.querySelector("#mq-mute").onclick = function () { state.muted = !state.muted; if (state.muted) stopSpeaking(); this.textContent = state.muted ? "Unmute" : "Mute"; persist(); };
+    root.querySelector("#mq-mute").onclick = function () { state.muted = !state.muted; if (state.muted) stopSpeaking(); persist(); render(); };
     root.querySelector("#mq-min").onclick = function () { root.classList.toggle("min"); };
     root.querySelector("#mq-hide").onclick = function () { root.classList.remove("open"); };
-    root.querySelector("#mq-mic").onclick = function () {
+    function listen() {
+      stopSpeaking(); /* interrupt: student voice wins */
       var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!R) { say(t().unsupportedMic); return; }
+      if (!R) { state.handsFree = false; persist(); render(); say(t().unsupportedMic); input.focus(); return; }
       var r = new R(); r.lang = state.lang === "es" ? "es-MX" : "en-US"; r.interimResults = false;
-      setStatus(t().listening);
-      r.onresult = function (e) { ask(e.results[0][0].transcript); };
-      r.onerror = function (e) { setStatus(t().idle); say(e && e.error === "not-allowed" ? t().micDenied : t().unsupportedMic); };
-      r.onend = function () { if (!root.classList.contains("speaking")) setStatus(t().idle); };
-      try { r.start(); } catch (e) { say(t().unsupportedMic); }
-    };
+      setStatus(t().listening); setFace("listening");
+      r.onresult = function (e) { setFace("thinking"); ask(e.results[0][0].transcript); };
+      r.onerror = function (e) {
+        setFace("idle"); setStatus(t().idle);
+        if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) {
+          state.handsFree = false; persist(); render(); say(t().micDenied); input.focus();
+        }
+      };
+      r.onend = function () { if (root.dataset.face === "listening") { setFace("idle"); setStatus(t().idle); } };
+      try { r.start(); } catch (e) { setFace("idle"); say(t().unsupportedMic); input.focus(); }
+    }
+    window.__mqTeacherListen = listen;
+    root.querySelector("#mq-mic").onclick = listen;
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = function () {};
-    render(); persist();
+    render(); persist(); setFace("idle");
     window.MQTeacher = {
       setContext: function (ctx) { state.context = ctx; persist(); render(); },
       getContext: function () { return state.context; },
       setLesson: function (lesson, phase) { state.lesson = lesson; state.phase = phase; persist(); render(); },
       setLanguage: function (lang) { if (lang === "en" || lang === "es") { state.lang = lang; persist(); render(); } },
       getPageContext: function () { return state.page; },
-      ask: ask, say: say, stop: stopSpeaking,
+      ask: ask, say: say, stop: stopSpeaking, listen: listen,
+      setRole: function (role) { if (["lesson", "coach", "research"].indexOf(role) >= 0) { state.role = role; state.followups = null; persist(); render(); } },
+      getRole: function () { return state.role; },
       mode: "scripted-fallback",
-      intelligence: "teacher"
+      intelligence: "teacher",
+      roles: ["lesson", "coach", "research"]
     };
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences };
+    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer };
     return;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
