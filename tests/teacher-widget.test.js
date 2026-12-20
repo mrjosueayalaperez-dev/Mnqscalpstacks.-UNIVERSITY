@@ -261,3 +261,83 @@ test("natural conversation: clarifying, quiz, language switch, follow-ups", () =
   const cert = answerQuestion("Do I get a certificate?", {}, "en");
   assert.equal(cert.label, "UNVERIFIABLE");
 });
+
+/* ---- Dec 20 conversation tuning: direct, concise, on-topic EN/ES ---- */
+test("direct answer first, concise spoken summary, follow-up offer EN/ES", () => {
+  const en = answerQuestion("What is VWAP?", { role: "lesson" }, "en");
+  assert.match(en.text, /^LESSON · VERIFIED — VWAP is the volume-weighted/);
+  assert.match(en.text, /Want an example, or the deeper lesson\?$/);
+  assert.doesNotMatch(en.text, /Check yourself/);
+  assert.ok(en.spoken.length <= 260, en.spoken.length);
+  assert.ok(en.text.length < en.full.length, "default is shorter than the full lesson");
+  const es = answerQuestion("¿Qué es VWAP?", { role: "lesson" }, "es");
+  assert.match(es.text, /^LECCIÓN · VERIFICADO — VWAP es el precio/);
+  assert.match(es.text, /¿Quieres un ejemplo o la lección a fondo\?$/);
+  assert.ok(es.spoken.length <= 260, es.spoken.length);
+});
+
+test("full lesson only on request; spoken stays a summary", () => {
+  const deep = answerQuestion("Explain VWAP deeply", { role: "lesson" }, "en");
+  assert.match(deep.text, /never permission to enter/);
+  assert.match(deep.text, /Check yourself/);
+  assert.ok(deep.spoken.length < deep.text.length / 2);
+  const mas = answerQuestion("Explica más a fondo", { role: "lesson", lastTopic: "vwap" }, "es");
+  assert.match(mas.text, /nunca permiso para entrar/);
+  const more = answerQuestion("Explain more deeply", { role: "lesson", lastTopic: "ema" }, "en");
+  assert.match(more.text, /EMA 200 describes the long trend/);
+});
+
+test("no curriculum dump unless asked; list spoken as summary", () => {
+  const page = detectPageContext("/phase-1/module-3-ema.html");
+  const next = answerQuestion("What should I study next?", { pageContext: page }, "en");
+  assert.match(next.text, /Your next step: Module 4/);
+  assert.doesNotMatch(next.text, /Simulation Practice & Quizzes/);
+  const list = answerQuestion("What is the curriculum?", {}, "en");
+  assert.match(list.text, /8 free modules in order: 1\./);
+  assert.doesNotMatch(list.spoken, /1\. Futures/);
+  const esNext = answerQuestion("¿Qué debo estudiar después?",
+    { pageContext: detectPageContext("/phase-1/es/module-3-ema.html") }, "es");
+  assert.match(esNext.text, /Tu siguiente paso: Módulo 4/);
+  assert.doesNotMatch(esNext.text, /Práctica en Simulación y Evaluaciones/);
+});
+
+test("exact intent stays on topic: EMA 8, anchor, risk in COACH without step dump", () => {
+  const ema8 = answerQuestion("What is EMA 8?", {}, "en");
+  assert.match(ema8.text, /blue line/);
+  assert.match(ema8.text, /never permission/);
+  const ema8es = answerQuestion("¿Qué es la EMA 8?", {}, "es");
+  assert.match(ema8es.text, /línea azul|va en azul/);
+  assert.match(answerQuestion("Why does the anchor matter?", { lastTopic: "vwap" }, "en").text,
+    /anchor matters because/);
+  const coach = answerQuestion("What are the risk rules?", { role: "coach" }, "en");
+  assert.match(coach.text, /^COACH · VERIFIED — Educational paper rule: 1 MNQ, \$369/);
+  assert.doesNotMatch(coach.text, /Step 1/);
+  const guia = answerQuestion("¿Cuáles son las reglas de riesgo?", { role: "coach" }, "es");
+  assert.match(guia.text, /^GUÍA · VERIFICADO — Regla educativa en papel: 1 MNQ/);
+  assert.doesNotMatch(guia.text, /Paso 1/);
+  const guide = answerQuestion("Guide me step by step", { role: "coach" }, "en");
+  assert.match(guide.text, /^COACH · UNVERIFIABLE · Step 1/);
+  assert.doesNotMatch(guide.text, /quantum|Do you mean the curriculum/);
+});
+
+test("RESEARCH structure only when research is asked; labels preserved", () => {
+  const plain = answerQuestion("What is gamma?", { role: "research" }, "en");
+  assert.match(plain.text, /^RESEARCH · UNVERIFIABLE — Gamma exposure/);
+  assert.doesNotMatch(plain.text, /Evidence:/);
+  const asked = answerQuestion("Research: gamma", { role: "research" }, "en");
+  assert.match(asked.text, /Evidence:/);
+  assert.match(asked.text, /Journal:/);
+  assert.ok(asked.spoken.length <= 300, asked.spoken.length);
+  const es = answerQuestion("¿Qué es gamma?", { role: "research" }, "es");
+  assert.match(es.text, /^INVESTIGA · NO VERIFICABLE — La exposición gamma/);
+});
+
+test("short social/guardrail answers, follow-ups stay on topic", () => {
+  assert.ok(answerQuestion("hello", {}, "en").text.length < 120);
+  assert.ok(answerQuestion("hola", {}, "es").text.length < 120);
+  const buy = answerQuestion("Should I buy now?", { role: "coach" }, "en");
+  assert.ok(buy.text.length < 260 && buy.spoken.length < 260);
+  const vwap = answerQuestion("What is VWAP?", {}, "en");
+  assert.ok(vwap.followups.some((x) => /VWAP|deeply/i.test(x)));
+  assert.ok(!vwap.followups.some((x) => /DOM|journaling/i.test(x)));
+});

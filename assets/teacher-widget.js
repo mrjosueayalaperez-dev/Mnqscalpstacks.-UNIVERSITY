@@ -26,6 +26,13 @@
    University Phase I curriculum (module cited in the answer).
    Availability: if live intelligence/context is unknown or unavailable,
    the teacher labels it unavailable and never fabricates an answer.
+   Conversation tuning (Dec 20, founder feedback "off track / too much"):
+   exact intent first, direct answer first, concise spoken summary
+   (answer.spoken), full lesson/detail only when the student asks for
+   it (deeply / more detail / example / research), no curriculum or
+   record dumps unless asked, stay on the asked topic, and end with a
+   short follow-up offer. LESSON / COACH / RESEARCH, labels, lip-sync,
+   hands-free and student isolation are unchanged.
    Free education · simulation only · no broker · no profit promises. */
 (function () {
   "use strict";
@@ -113,7 +120,7 @@
       roleDesc: { lesson: "Teach me the curriculum, deep.", coach: "Guide my simulator practice step by step — I press the decision.", research: "Evidence, interpretation, risk, journal — labeled." },
       thinking: "Thinking…", repeat: "Repeat", slower: "Slower", handsFree: "Hands-free", you: "You",
       mute: "Mute", unmute: "Unmute", minimize: "Minimize", hide: "Hide", face: "M&Q Teacher — not THE ENFORCER",
-      wake: "Hello, I am your M&Q University teacher. I am listening — ask me anything about the University, by voice or text. Education before execution. Knowledge is the legacy.",
+      wake: "Hello, I am your M&Q teacher. Ask me anything about the University — by voice or text.",
       voiceBtn: "🔊 Tap to hear my voice", voiceReady: "🔊 Voice ready — tap to hear me again",
       voiceTap: "Tap the teacher once to enable voice — browsers block autoplay sound.",
       voiceNone: "No voice started on this device — read my answer above, check volume, or tap 🔊 to retry.",
@@ -125,7 +132,7 @@
       roleChips: { lesson: ["Explain VWAP deeply", "What is DOM depth?", "Teach me journaling", "What should I study next?"],
         coach: ["Guide me step by step", "Why are we waiting here?", "Confirm, wait, or reject?", "Take me to the simulator"],
         research: ["Research: bubbles and big trades", "Research: RSI divergence", "Research: gamma", "Research: position sizing"] },
-      greeting: "Hello, I am your M&Q University teacher. Ask me about the curriculum, this lesson, or the simulator — by voice or text. Education before execution. Knowledge is the legacy." },
+      greeting: "Hello, I am your M&Q teacher. Ask me about this lesson, the curriculum, or the simulator." },
     es: { title: "Maestro M&Q", mode: "INTELIGENCIA DOCENTE · MODO GUIADO — IA en vivo no conectada",
       ask: "Pregunta… ej. ¿Qué debo estudiar después?", send: "Preguntar", mic: "Micrófono", stop: "Detener",
       sim: "Llévame al simulador", trader: "EL EJECUTOR (THE ENFORCER) — espacio del panel (paper, vista del operador)",
@@ -137,7 +144,7 @@
       roleDesc: { lesson: "Enséñame el currículo, a fondo.", coach: "Guía mi práctica en el simulador paso a paso — yo presiono la decisión.", research: "Evidencia, interpretación, riesgo, diario — etiquetado." },
       thinking: "Pensando…", repeat: "Repetir", slower: "Más lento", handsFree: "Manos libres", you: "Tú",
       mute: "Silenciar", unmute: "Activar voz", minimize: "Minimizar", hide: "Ocultar", face: "Maestro M&Q — no es EL EJECUTOR",
-      wake: "Hola, soy tu maestro de M&Q University. Te escucho — pregúntame lo que sea de la Universidad, por voz o texto. Educación antes que ejecución. El conocimiento es el legado.",
+      wake: "Hola, soy tu maestro M&Q. Pregúntame lo que sea de la Universidad — por voz o texto.",
       voiceBtn: "🔊 Toca para escuchar mi voz", voiceReady: "🔊 Voz lista — toca para escucharme otra vez",
       voiceTap: "Toca al maestro una vez para activar la voz — el navegador bloquea el sonido automático.",
       voiceNone: "No arrancó la voz en este dispositivo — lee mi respuesta arriba, revisa el volumen o toca 🔊 para reintentar.",
@@ -149,14 +156,21 @@
       roleChips: { lesson: ["Explica VWAP a fondo", "¿Qué es la profundidad DOM?", "Enséñame el diario", "¿Qué debo estudiar después?"],
         coach: ["Guíame paso a paso", "¿Por qué estamos esperando?", "¿Confirmar, esperar o rechazar?", "Llévame al simulador"],
         research: ["Investiga: burbujas y operaciones grandes", "Investiga: divergencia RSI", "Investiga: gamma", "Investiga: tamaño de posición"] },
-      greeting: "Hola, soy tu maestro de M&Q University. Pregúntame sobre el currículo, esta lección o el simulador — por voz o texto. Educación antes que ejecución. El conocimiento es el legado." }
+      greeting: "Hola, soy tu maestro M&Q. Pregúntame sobre esta lección, el currículo o el simulador." }
   };
   function t() { return T[state.lang] || T.en; }
 
-  function twoIntelligences(es) {
-    return es ?
+  function twoIntelligences(es, detail) {
+    if (detail) return es ?
       "Dos inteligencias, dos trabajos separados. Yo soy la Inteligencia Docente: vivo aquí en M&Q University, enseño el currículo en inglés y español, y te guío en la simulación. EL EJECUTOR (THE ENFORCER) vive aparte, en el espacio del panel Command Center: es el lado de paper trading del operador, alimentado por sus agentes, y no es un aula para estudiantes. Aquí nunca doy señales ni opero; los estudiantes practican solo en simulación. Ese panel es solo para vista del fundador/operador y no está enlazado desde las páginas de estudiantes." :
       "Two intelligences, two separate jobs. I am the Teacher Intelligence: I live here in M&Q University, teach the curriculum in English and Spanish, and guide you in simulation. THE ENFORCER lives separately, in the Command Center dashboard slot: that is the operator's paper-trading side, fed by its agents, and it is not a student classroom. Here I never give signals and never trade; students practice in simulation only. That dashboard is founder/operator viewing only and is not linked from student pages.";
+    return es ?
+      "Yo soy la Inteligencia Docente: enseño aquí en la Universidad y te guío en simulación solamente; nunca doy señales. EL EJECUTOR (THE ENFORCER) es aparte — el lado paper del operador, no un aula, y no está enlazado desde páginas de estudiantes." :
+      "I am the Teacher Intelligence: I teach here in the University and guide you in simulation only; I never give signals. THE ENFORCER is separate — the operator's paper side, not a classroom, and not linked from student pages.";
+  }
+  /* Detail is opt-in: only these intents unlock the full lesson text. */
+  function wantsDetail(q) {
+    return /(deeply|deep dive|in detail|more detail|full lesson|teach me|explain fully|step by step|research:|a fondo|en detalle|mas detalle|leccion completa|ensename|explica completo|paso a paso|investiga:)/.test(q);
   }
 
   /* ---- Context-grounded answers (pure; unit-testable) ----
@@ -172,26 +186,35 @@
     /* Guardrails first: live price / signal / personal advice. */
     if (/(current price|price of mnq|precio actual|precio del mnq|where is mnq|donde esta el mnq|live quote|cotizacion en vivo)/.test(q) ||
         /(should i (buy|sell|long|short|enter|trade)|debo (comprar|vender|entrar|operar)|give me a signal|dame una senal|signal now|senal ahora|buy or sell|comprar o vender)/.test(q)) {
-      return { text: es ?
-        "No tengo precios en vivo y nunca doy señales ni instrucciones de compra/venta: inventar uno sería deshonesto. La ejecución pertenece a EL EJECUTOR (THE ENFORCER), no al Maestro. Soy tu maestro de educación y simulación. Lo que sí puedo hacer es revisar contigo el marco: límite del rango, confirmación, acuerdo de temporalidades y riesgo planificado. Si falta una pieza, ESPERA." :
-        "I have no live prices and I never give signals or buy/sell instructions — inventing one would be dishonest. Execution belongs to THE ENFORCER, not the Teacher. I am your education and simulation teacher. What I can do is review the framework with you: range boundary, confirmation, timeframe agreement, and planned risk. If one piece is missing, WAIT." };
+      return { plain: true, noOffer: true, text: es ?
+        "No tengo precios en vivo y nunca doy señales. La ejecución pertenece a EL EJECUTOR (THE ENFORCER), no al Maestro. ¿Revisamos el marco — límite, confirmación, acuerdo y riesgo?" :
+        "I have no live prices and I never give signals. Execution belongs to THE ENFORCER, not the Teacher. Shall we review the framework: boundary, confirmation, agreement, risk?" };
     }
     if (/(profit|ganancia|guarantee|garant|get rich|hacerme rico|live trading|broker|brokers|real money|dinero real|financial advice|consejo financiero)/.test(q) &&
         !/(no profit|sin promesas|risk of loss|riesgo de perdida)/.test(q)) {
-      return { text: es ?
-        "Sin promesas de ganancias, sin bróker y sin consejo financiero personal aquí. M&Q University es educación gratuita y simulación. Los futuros implican riesgo sustancial de pérdida y no son adecuados para todo inversionista." :
-        "No profit promises, no broker, and no personal financial advice here. M&Q University is free education and simulation only. Futures involve substantial risk of loss and are not suitable for every investor." };
+      return { plain: true, noOffer: true, text: es ?
+        "Sin promesas de ganancias, sin bróker y sin consejo financiero personal: esto es educación gratuita y simulación. Los futuros implican riesgo sustancial de pérdida." :
+        "No profit promises, no broker, no personal financial advice: this is free education and simulation. Futures involve substantial risk of loss." };
     }
-    if (/(live ai|ia en vivo|are you ai|eres ia|connect|conectad|api key|clave api|chatgpt|real ai)/.test(q)) {
-      return { text: es ?
+    if (/(live ai|ia en vivo|are you ai|eres ia|ai connect|conectad.*ia|api key|clave api|chatgpt|real ai)/.test(q)) {
+      return { plain: true, noOffer: true, text: wantsDetail(q) ? (es ?
         "Honestidad primero: hoy funciono en modo guiado (scripted fallback), sin IA conversacional en vivo y sin claves en tu navegador. Cuando se apruebe la inteligencia en vivo, correrá del lado del servidor — M&Q AI Connect carga el trabajo de los agentes y yo soy solo tu interfaz. Si Connect no está disponible o algo es desconocido, te lo diré y lo etiquetaré como no disponible; nunca inventaré resultados de agentes. Soy solo educación: sin acceso a tu diario, controles del operador ni sistemas de trading. Fuente: currículo publicado de la Fase I de M&Q University." :
-        "Honesty first: today I run in scripted fallback mode, with no live conversational AI and no keys in your browser. When live intelligence is approved, it will run server-side — M&Q AI Connect carries the agent workload and I am only your interface. If Connect is unavailable or something is unknown, I will say so and label it unavailable; I will never fabricate agent results. I am education-only: no access to your journal, operator controls, or trading systems. Source: the published M&Q University Phase I curriculum." };
+        "Honesty first: today I run in scripted fallback mode, with no live conversational AI and no keys in your browser. When live intelligence is approved, it will run server-side — M&Q AI Connect carries the agent workload and I am only your interface. If Connect is unavailable or something is unknown, I will say so and label it unavailable; I will never fabricate agent results. I am education-only: no access to your journal, operator controls, or trading systems. Source: the published M&Q University Phase I curriculum.") : (es ?
+        "Honesto: hoy estoy en modo guiado (scripted fallback), sin IA en vivo y sin claves en tu navegador. Nunca inventaré resultados de agentes." :
+        "Honest answer: today I run in scripted fallback mode, no live AI and no keys in your browser. I will never fabricate agent results.") };
     }
-    if (/(two intelligences|dos inteligencias|the enforcer|enforcer|el ejecutor|ejecutor|trader intelligence|inteligencia trader|teacher intelligence|inteligencia docente|dashboard|command center|panel de control|agents|agentes)/.test(q)) {
-      return { text: twoIntelligences(es), action: wantsGo ? "goto-trader" : null, href: "training-mode.html#p-real-dashboard" };
+    if (/(two intelligences|dos inteligencias|the enforcer|enforcer|el ejecutor|ejecutor|trader intelligence|inteligencia trader|teacher intelligence|inteligencia docente|dashboard|command center|panel de control)/.test(q)) {
+      return { text: twoIntelligences(es, wantsDetail(q)), topic: "enforcer",
+        action: wantsGo ? "goto-trader" : null, href: "training-mode.html#p-real-dashboard" };
+    }
+    if (/(agents|agentes)/.test(q)) {
+      return { text: es ?
+        "Los agentes alimentan al EJECUTOR en el panel del operador, no a esta aula. Aquí yo enseño desde el currículo publicado y nunca invento resultados de agentes." :
+        "The agents feed THE ENFORCER on the operator dashboard, not this classroom. Here I teach from the published curriculum and never invent agent results.",
+        topic: "enforcer" };
     }
     if (/(simulator|simulador|training mode|modo de entrenamiento|practice|practicar)/.test(q) && wantsGo) {
-      return { action: "goto-simulator", href: "training-mode.html", text: es ?
+      return { plain: true, action: "goto-simulator", href: "training-mode.html", text: es ?
         "Vamos al Modo de Entrenamiento. Sigo contigo en el cuadro pequeño de la esquina y te guío por voz; tú presionas la decisión. Solo simulación." :
         "Let's go to Training Mode. I stay with you in the small corner tile and guide by voice; you press the decision. Simulation only." };
     }
@@ -215,6 +238,20 @@
         "No tengo el contexto de tu página en este momento, así que no inventaré dónde estás. Abre una lección de la Fase I y pregúntame de nuevo." :
         "I don't have your page context right now, so I won't invent where you are. Open a Phase I lesson and ask me again." };
     }
+    if (/(guide me|step by step|guiame|paso a paso)/.test(q)) {
+      return { label: ctx.scenario ? "ESTIMATED" : "UNVERIFIABLE", topic: "coach",
+        text: ctx.scenario ? (es ?
+          "Con este ejercicio: marca el límite, busca confirmación envolvente, revisa el acuerdo 15m/5m/1m y el riesgo planificado." :
+          "With this exercise: mark the boundary, look for engulfing confirmation, check 15m/5m/1m agreement and planned risk.") : (es ?
+          "Abre un ejercicio del simulador y te guío sobre ese gráfico; sin ese contexto no invento lo que muestra." :
+          "Open a simulator exercise and I will guide you on that chart; without that context I will not invent what it shows.") };
+    }
+    if (/(anchor|ancla)/.test(q) && /(vwap|why|por que|matter|importa)/.test(q)) return { topic: "vwap", text: es ?
+      "El ancla importa porque VWAP promedia desde ese punto: la sesión 9:30 AM–4:00 PM ET da el promedio de hoy; otro ancla da otra línea y otra historia. Declara siempre tu ancla." :
+      "The anchor matters because VWAP averages from that point: the 9:30 AM–4:00 PM ET session gives today's average; a different anchor gives a different line and a different story. Always state your anchor." };
+    if (/ema ?9.*ema ?21|ema ?9 or|ema ?9 o/.test(q)) return { topic: "ema", text: es ?
+      "Ninguna manda sola: la EMA 9 reacciona más rápido y la EMA 21 marca el ritmo corto. Ordenadas e inclinadas = contexto de tendencia; planas y enredadas = rango. El cruce solo nunca es la configuración." :
+      "Neither rules alone: EMA 9 reacts faster, EMA 21 sets the short rhythm. Stacked and sloping = trend context; flat and tangled = range. The cross alone is never the setup." };
     var modAsk = q.match(/(?:module|modulo)\s*([1-8])/);
     if (modAsk) {
       var m2 = MODULES[Number(modAsk[1]) - 1];
@@ -223,7 +260,26 @@
         "Module " + m2.n + " — " + m2.en + ": we study " + m2.topicEn + ". Go in order — each module builds on the one before it.",
         action: wantsGo ? "goto-href" : null, href: moduleHref(m2, lang) };
     }
-    if (/(curriculum|curriculo|modules|modulos|where.*start|por donde empie|what.*study|que.*estudi|next lesson|siguiente leccion|study next|estudiar despues|phases|fases)/.test(q)) {
+    if (/(study next|estudiar despues|what.*study|que.*estudi|next lesson|siguiente leccion|where.*start|por donde empie)/.test(q) &&
+        !/(curriculum|curriculo|all modules|todos los modulos|list|lista)/.test(q)) {
+      if (page && page.module && page.module < 8) {
+        var nm2 = MODULES[page.module];
+        return { topic: "curriculum", noOffer: true,
+          followups: es ? ["Abre el módulo " + nm2.n, "El currículo", "Llévame al simulador"] : ["Open module " + nm2.n, "The curriculum", "Take me to the simulator"],
+          text: es ?
+          "Tu siguiente paso: Módulo " + nm2.n + " — " + nm2.es + " (" + nm2.topicEs + "). Termina primero la evaluación de este módulo." :
+          "Your next step: Module " + nm2.n + " — " + nm2.en + " (" + nm2.topicEn + "). Finish this module's knowledge check first.",
+          action: wantsGo ? "goto-href" : null, href: moduleHref(nm2, lang) };
+      }
+      if (page && page.module === 8) return { topic: "curriculum", noOffer: true, text: es ?
+        "Estás en el último módulo: tu siguiente paso es práctica en simulación y diario." :
+        "You are in the last module: your next step is simulation practice and journaling." };
+      return { topic: "curriculum", noOffer: true, text: es ?
+        "Empieza por el Módulo 1 — " + MODULES[0].es + ", y sigue en orden. ¿Quieres la lista completa de los 8 módulos?" :
+        "Start with Module 1 — " + MODULES[0].en + ", then go in order. Want the full list of all 8 modules?",
+        action: wantsGo ? "goto-href" : null, href: moduleHref(MODULES[0], lang) };
+    }
+    if (/(curriculum|curriculo|modules|modulos|phases|fases)/.test(q)) {
       var list = MODULES.map(function (m) { return m.n + ". " + (es ? m.es : m.en); }).join(" · ");
       var advice = "";
       if (page && page.module && page.module < 8) {
@@ -234,7 +290,11 @@
         advice = es ? " Tú estás en el último módulo: termina con práctica en simulación y diario." :
                       " You are in the last module: finish with simulation practice and journaling.";
       }
-      return { text: (es ?
+      return { keepFull: true, topic: "curriculum", noOffer: true,
+        followups: es ? ["¿Qué debo estudiar después?", "Módulo 1", "Llévame al simulador"] : ["What should I study next?", "Module 1", "Take me to the simulator"],
+        spoken: es ? "La Fase I tiene 8 módulos gratuitos en orden, desde Fundamentos de Futuros hasta Simulación. Te dejé la lista completa en pantalla." :
+                     "Phase I has 8 free modules in order, from Futures Fundamentals to Simulation. I put the full list on screen for you.",
+        text: (es ?
         "Fase I — Fundamentos del Mercado, 8 módulos gratuitos en orden: " + list + ". Después vienen las fases de análisis técnico, estrategia y riesgo, y simulación y dominio." + advice :
         "Phase I — Market Foundations, 8 free modules in order: " + list + ". Later phases cover technical analysis, strategy and risk, then simulation and mastery." + advice),
         action: wantsGo ? "goto-href" : null, href: "phase-1/" + (es ? "es/" : "") + "index.html" };
@@ -260,21 +320,24 @@
         ". Chasing it breaks discipline. REJECT and journal why — that is progress too." };
       return { text: T[lang].noCtx };
     }
-    if (/(strategy b|estrategia b|outer range|rango exterior|range boundary|limite del rango|breakout|ruptura)/.test(q)) return { text: es ?
+    if (/(strategy b|estrategia b|outer range|rango exterior|range boundary|limite del rango|breakout|ruptura)/.test(q)) return { topic: "strategy-b", text: es ?
       "Estrategia B — Extremos del Rango Exterior (solo papel/simulación): espera en el límite del rango de 15 minutos, exige confirmación envolvente y acuerdo 15m/5m/1m, o ESPERA. VWAP, EMA21 y RSI14 son solo apoyo. Objetivo educativo: el límite opuesto del rango. Si la ruptura ya corrió lejos, no persigas: ESPERA. Riesgo: 1 MNQ, $369 máximo planificado, $600 límite diario en papel." :
       "Strategy B — Outer Range Extremes (paper/simulation only): wait at the 15-minute range boundary, require engulfing confirmation and 15m/5m/1m agreement, or WAIT. VWAP, EMA21 and RSI14 are supporting context only. Educational target: the opposite range boundary. If a breakout has already run far, do not chase: WAIT. Risk: 1 MNQ, $369 maximum planned, $600 daily paper limit." };
-    if (/(strategy a|estrategia a|six gates|seis puertas)/.test(q)) return { text: es ?
+    if (/(strategy a|estrategia a|six gates|seis puertas)/.test(q)) return { topic: "strategy-a", text: es ?
       "Estrategia A — las Seis Puertas, en orden: 1 Ubicación, 2 Actividad, 3 Cierre de Vela, 4 Retesteo, 5 Alineación, 6 Riesgo. Debe pasar todas; una puerta que falla significa ESPERAR. La divergencia entre ES y MNQ es evidencia de la Puerta 5: una advertencia que exige confirmación extra, no un rechazo automático." :
       "Strategy A — the Six Gates, in order: 1 Location, 2 Activity, 3 Candle Close, 4 Retest, 5 Alignment, 6 Risk. A setup must pass every gate; a gate that fails means WAIT. ES/MNQ divergence is Gate 5 evidence: a warning requiring extra confirmation, not an automatic rejection." };
-    if (/(engulf|envolvente|candlestick|vela|price action|accion del precio)/.test(q)) return { text: es ?
+    if (/(engulf|envolvente|candlestick|vela|price action|accion del precio)/.test(q)) return { topic: "engulfing", text: es ?
       "Una vela envolvente es aquella cuyo cuerpo cubre por completo el cuerpo de la vela anterior en dirección contraria: compradores o vendedores tomando el control de forma visible. En la Estrategia B se exige como confirmación en el límite del rango — el contexto manda, la forma sola nunca basta. Eso es el Módulo 2." :
       "An engulfing candle is one whose body fully covers the previous candle's body in the opposite direction — buyers or sellers visibly taking over. Strategy B requires it as confirmation at the range boundary — context rules, shape alone is never enough. That is Module 2." };
-    if (/(support|resistance|soporte|resistencia|market structure|estructura del mercado|swing)/.test(q)) return { text: es ?
+    if (/(support|resistance|soporte|resistencia|market structure|estructura del mercado|swing)/.test(q)) return { topic: "structure", text: es ?
       "Soporte y resistencia son zonas donde el precio reaccionó antes, no líneas mágicas. Marcamos máximos y mínimos swing, dibujamos la zona con unos puntos de ancho, y exigimos confirmación al llegar. Sin un nivel con significado no hay configuración. Eso es el Módulo 5." :
       "Support and resistance are zones where price reacted before, not magic lines. We mark swing highs and lows, draw the zone a few points wide, and require confirmation on arrival. Without a meaningful level there is no setup. That is Module 5." };
+    if (/(ema ?8|ema8)/.test(q)) return { topic: "ema", text: es ?
+      "La EMA 8 es una media exponencial rápida de 8 periodos: en el panel va en azul y su cruce con la EMA 21 muestra dirección como contexto, nunca permiso para entrar. En el currículo de la Universidad enseñamos EMA 9/21/200 (Módulo 3); la lógica es la misma: contexto, no señal." :
+      "EMA 8 is a fast 8-period exponential average: on the dashboard it is the blue line, and its cross with EMA 21 shows direction as context, never permission to enter. The University curriculum teaches EMA 9/21/200 (Module 3); the logic is the same: context, not a signal." };
     var know = knowledgeFor(q);
     if (know) return { text: es ? know.es : know.en, label: know.label, topic: know.id };
-    if (/(risk|riesgo|369|600|stop|position siz|tamano de posicion|contracts|contratos)/.test(q)) return { text: es ?
+    if (/(risk|riesgo|369|600|stop|position siz|tamano de posicion|contracts|contratos)/.test(q)) return { topic: "sizing", text: es ?
       "Regla educativa en papel: 1 MNQ, riesgo planificado máximo $369 por operación incluyendo comisiones y deslizamiento estimados, límite diario en papel $600, stop predefinido y nunca ampliar el stop para que quepa. MNQ mueve $2 por punto por contrato (tick de 0.25 = $0.50). Si el riesgo no cabe, la respuesta es cero contratos: ESPERAR. No es consejo para una cuenta real. Módulo 6." :
       "Educational paper rule: 1 MNQ, $369 maximum planned risk per trade including estimated fees and slippage, $600 daily paper limit, preset stop, and never widen the stop to make it fit. MNQ moves $2 per point per contract (0.25 tick = $0.50). If the risk does not fit, the answer is zero contracts: WAIT. Not advice for a real account. Module 6." };
     if (/(vwap|ema|rsi|indicator|indicador)/.test(q)) return { text: es ?
@@ -283,26 +346,28 @@
     if (/(futures|futuros|what is mnq|que es mnq|tick|point value|valor del punto|contract|contrato)/.test(q)) return { text: es ?
       "Un contrato de futuros es un acuerdo sobre el precio futuro de un índice. MNQ es el micro del Nasdaq-100: una décima parte del NQ, $2 por punto por contrato, tick mínimo de 0.25 puntos ($0.50). ES sigue al S&P 500; la única comparación honesta 10-a-1 es NQ/MNQ o ES/MES. Módulo 1." :
       "A futures contract is an agreement about the future price of an index. MNQ is the Nasdaq-100 micro: one tenth of NQ, $2 per point per contract, minimum tick 0.25 points ($0.50). ES follows the S&P 500; the only honest 10-to-1 comparison is NQ/MNQ or ES/MES. Module 1." };
-    if (/(psychology|psicologia|discipline|disciplina|journal|diario|patience|paciencia|emotion|emocion|fear|miedo|greed|codicia)/.test(q)) return { text: es ?
+    if (/(psychology|psicologia|discipline|disciplina|journal|diario|patience|paciencia|emotion|emocion|fear|miedo|greed|codicia)/.test(q)) return { topic: "journal", text: es ?
       "Disciplina antes que ganancia: registra cada decisión — también los ESPERA y los rechazos — con el porqué. Una operación, gane o pierda, no prueba nada por sí sola; el proceso es lo que se repite. No perseguimos velas encendidas. Módulos 7 y 8." :
       "Discipline before profit: journal every decision — including WAITs and rejects — with the reason why. One trade, win or lose, proves nothing by itself; the process is what repeats. We do not chase burning candles. Modules 7 and 8." };
     if (/(free|gratis|cost|costo|subscription|suscripcion|tuition|matricula)/.test(q)) return { text: es ?
       "La educación en M&Q University es gratuita. Sin suscripción. El conocimiento es el legado." :
       "M&Q University education is free. No subscription. Knowledge is the legacy." };
-    if (/^(hi|hello|hey|hola|buenas|buenos dias|good morning|good afternoon)\b/.test(q)) return { text: T[lang].greeting };
-    if (/(thank|gracias)/.test(q)) return { text: es ?
-      "Con gusto. Educación antes que ejecución — sigue preguntando, o dime qué módulo quieres repasar." :
-      "You are welcome. Education before execution — keep asking, or tell me which module you want to review." };
+    if (/^(hi|hello|hey|hola|buenas|buenos dias|good morning|good afternoon)\b/.test(q)) return { plain: true, noOffer: true, text: T[lang].greeting };
+    if (/(thank|gracias)/.test(q)) return { plain: true, noOffer: true, text: es ?
+      "Con gusto. ¿Seguimos con este tema o pasamos a otro?" :
+      "You are welcome. Shall we stay on this topic, or move to another?" };
     if (/(repeat|again|repite|otra vez)/.test(q)) {
       var last = (ctx.history || []).filter(function (h) { return h.role === "teacher"; }).pop();
       return { text: last ? last.text : T[lang].greeting };
     }
-    if (/(simpler|simple|explain|explica|example|ejemplo|help|ayuda)/.test(q)) return { text: es ?
-      "En simple: marca el rango de 15 minutos, espera en el límite, exige confirmación y acuerdo de temporalidades, y planifica el riesgo antes de entrar. Si falta una pieza, ESPERA. Pídeme el currículo, un módulo por número, o las dos inteligencias." :
-      "Simply: mark the 15-minute range, wait at the boundary, require confirmation and timeframe agreement, and plan risk before entry. If one piece is missing, WAIT. Ask me for the curriculum, a module by number, or the two intelligences." };
-    return { label: "UNVERIFIABLE", text: es ?
-      "Buena pregunta — y te respondo honesto: en modo guiado no tengo una respuesta verificada de la Universidad para eso todavía, así que no la invento. ¿Quieres decir el currículo, un módulo por número (ej. «módulo 3»), EMA/VWAP/RSI, Estrategia A o B, reglas de riesgo, el simulador, o las dos inteligencias? Dime cuál, con tus palabras, y seguimos. El marco siempre: límite, confirmación, acuerdo, riesgo — si falta uno, ESPERA." :
-      "Good question — and an honest answer: in scripted mode I do not have a verified University answer for that yet, so I will not invent one. Do you mean the curriculum, a module by number (e.g. \"module 3\"), EMA/VWAP/RSI, Strategy A or B, risk rules, the simulator, or the two intelligences? Tell me which, in your own words, and we continue. The framework always: boundary, confirmation, agreement, risk — if one is missing, WAIT.",
+    if (/(help|ayuda)/.test(q)) return { plain: true, text: es ?
+      "Puedo explicarte un tema (ej. «¿qué es VWAP?»), decirte tu siguiente módulo, o guiarte en el simulador. ¿Cuál quieres?" :
+      "I can explain a topic (e.g. \"what is VWAP?\"), tell you your next module, or guide you in the simulator. Which one?",
+      followups: es ? ["Explica VWAP a fondo", "¿Qué debo estudiar después?", "Llévame al simulador"]
+                    : ["Explain VWAP deeply", "What should I study next?", "Take me to the simulator"] };
+    return { label: "UNVERIFIABLE", noOffer: true, text: es ?
+      "Honesto: en modo guiado no tengo una respuesta verificada para eso, así que no la invento. ¿Quieres decir el currículo, un módulo por número, EMA/VWAP/RSI, Estrategia A o B, riesgo, o el simulador?" :
+      "Honest answer: in scripted mode I do not have a verified answer for that, so I will not invent one. Do you mean the curriculum, a module by number, EMA/VWAP/RSI, Strategy A or B, risk, or the simulator?",
       followups: es ? ["El currículo", "Explica VWAP a fondo", "¿Cuáles son las reglas de riesgo?", "Llévame al simulador"]
                     : ["The curriculum", "Explain VWAP deeply", "What are the risk rules?", "Take me to the simulator"] };
   }
@@ -324,9 +389,19 @@
       sizing: es ? ["Dame un ejemplo de tamaño", "¿Cuántos contratos con $369?", "Hazme una pregunta de riesgo", "¿Qué estudio después?"]
                  : ["Give me a sizing example", "How many contracts with $369?", "Quiz me on risk", "What should I study next?"],
       journal: es ? ["¿Qué escribo en el diario?", "Dame un ejemplo de diario", "Hazme una pregunta del diario", "¿Qué estudio después?"]
-                  : ["What do I write in the journal?", "Give me a journal example", "Quiz me on journaling", "What should I study next?"]
+                  : ["What do I write in the journal?", "Give me a journal example", "Quiz me on journaling", "What should I study next?"],
+      enforcer: es ? ["Explica más a fondo", "¿Cuáles son las reglas de riesgo?", "Llévame al simulador", "¿Qué debo estudiar después?"]
+                   : ["Explain more deeply", "What are the risk rules?", "Take me to the simulator", "What should I study next?"],
+      curriculum: es ? ["El currículo", "Módulo 1", "Llévame al simulador", "¿Cuáles son las reglas de riesgo?"]
+                     : ["The curriculum", "Module 1", "Take me to the simulator", "What are the risk rules?"],
+      "strategy-b": es ? ["Dame un ejemplo", "¿Por qué estamos esperando?", "¿Cuáles son las reglas de riesgo?", "Hazme una pregunta"]
+                       : ["Give me an example", "Why are we waiting here?", "What are the risk rules?", "Quiz me"],
+      "strategy-a": es ? ["Explica más a fondo", "¿Qué es la Estrategia B?", "Hazme una pregunta", "¿Qué estudio después?"]
+                       : ["Explain more deeply", "What is Strategy B?", "Quiz me", "What should I study next?"]
     };
     if (topic && byTopic[topic]) return byTopic[topic].slice();
+    if (topic) return es ? ["Explica más a fondo", "Dame un ejemplo", "Hazme una pregunta", "¿Qué estudio después?"]
+                          : ["Explain more deeply", "Give me an example", "Quiz me", "What should I study next?"];
     return T[lang].roleChips[role || "lesson"].slice();
   }
   function lastTeacherTextOf(ctx) {
@@ -336,6 +411,12 @@
   function answerQuestion(rawQ, ctx, lang) {
     ctx = ctx || {}; lang = lang === "es" ? "es" : "en";
     var q = norm(rawQ);
+    /* Exact-intent flags: detail/structure only when actually asked. */
+    ctx = Object.assign({}, ctx, {
+      detail: wantsDetail(q) || /(explain more|explica mas|tell me more|cuentame mas)/.test(q),
+      researchAsk: /(research:|investiga:|research\b|investiga\b)/.test(q),
+      coachSteps: /(guide me|step by step|confirm,? wait|why are we waiting|guiame|paso a paso|confirmar,? esperar|por que estamos esperando)/.test(q)
+    });
     if (/(example|ejemplo)/.test(q)) {
       var exTopic = (knowledgeFor(q) || {}).id || ctx.lastTopic;
       var examples = {
@@ -351,10 +432,10 @@
           "Journal example: \"10:15, upper boundary, no engulfing, 15m/5m conflict, decision WAIT, risk $0. Correct process.\" That counts as measurable progress."
       };
       if (examples[exTopic])
-        return frameAnswer({ text: examples[exTopic], label: "ESTIMATED", topic: exTopic }, ctx.role, lang, ctx);
+        return frameAnswer({ text: examples[exTopic], label: "ESTIMATED", topic: exTopic, noOffer: true }, ctx.role, lang, ctx);
     }
     /* Follow-up memory: "explain more / example / why" reuses last topic. */
-    if (/(explain more|more detail|example|why|what about|and that|explica mas|mas detalle|ejemplo|por que|y eso)/.test(q) && ctx.lastTopic && !knowledgeFor(q)) {
+    if (/(explain more|more detail|explica mas|mas detalle)/.test(q) && ctx.lastTopic && !knowledgeFor(q)) {
       for (var i = 0; i < KNOWLEDGE.length; i++) if (KNOWLEDGE[i].id === ctx.lastTopic)
         return frameAnswer({ text: lang === "es" ? KNOWLEDGE[i].es : KNOWLEDGE[i].en, label: KNOWLEDGE[i].label, topic: KNOWLEDGE[i].id }, ctx.role, lang, ctx);
     }
@@ -378,14 +459,14 @@
                        "Quiz: what do you journal after a WAIT decision, and why does it count as progress?"
       };
       return frameAnswer({ text: quizzes[quizTopic] || quizzes.vwap, label: "VERIFIED", topic: quizTopic,
-        followups: esQ ? ["Solo contexto, nunca permiso", "Dame un ejemplo", "¿Qué estudio después?"]
+        noOffer: true, followups: esQ ? ["Solo contexto, nunca permiso", "Dame un ejemplo", "¿Qué estudio después?"]
                        : ["Only context, never permission", "Give me an example", "What should I study next?"] },
         ctx.role, lang, ctx);
     }
     if (/(only context|never permission|solo contexto|nunca permiso)/.test(q))
       return frameAnswer({ text: esQ ? "Correcto. VWAP, EMA y RSI son contexto de apoyo; deciden el límite, la confirmación, el acuerdo de temporalidades y el riesgo planificado — o ESPERA. Bien razonado." :
         "Correct. VWAP, EMA and RSI are supporting context; boundary, confirmation, timeframe agreement and planned risk decide — or WAIT. Well reasoned.",
-        label: "VERIFIED", topic: "vwap" }, ctx.role, lang, ctx);
+        label: "VERIFIED", topic: "vwap", noOffer: true }, ctx.role, lang, ctx);
     if (/(simpler|more simple|like i am new|mas simple|como principiante|no entiendo)/.test(q)) {
       var simple = ctx.lastTopic && knowledgeFor(ctx.lastTopic);
       var base = simple ? (esQ ? simple.es : simple.en) : (lastTeacherTextOf(ctx) || "");
@@ -393,25 +474,34 @@
         (base ? base.split(". ")[0] + ". " : "") +
         (esQ ? "Piensa en cuatro preguntas: ¿dónde está el límite?, ¿hay confirmación?, ¿acuerdan las temporalidades?, ¿cabe el riesgo? Si una falla, ESPERA." :
                "Think of four questions: where is the boundary, is there confirmation, do timeframes agree, does the risk fit? If one fails, WAIT."),
-        label: "VERIFIED", topic: ctx.lastTopic || null }, ctx.role, lang, ctx);
+        label: "VERIFIED", topic: ctx.lastTopic || null, noOffer: true }, ctx.role, lang, ctx);
     }
-    if (/(continue|keep going|and then|next|sigue|continua|y luego|siguiente)/.test(q) && !/(next lesson|siguiente leccion|study next|estudiar despues)/.test(q)) {
+    if (/(continue|keep going|and then|sigue|continua|y luego)/.test(q) && !/(next lesson|siguiente leccion|study next|estudiar despues)/.test(q)) {
       if (ctx.lastTopic) {
         for (var ci = 0; ci < KNOWLEDGE.length; ci++) if (KNOWLEDGE[ci].id === ctx.lastTopic)
-          return frameAnswer({ text: (esQ ? "Seguimos con el mismo tema. " : "Continuing the same topic. ") +
-            (esQ ? KNOWLEDGE[ci].es : KNOWLEDGE[ci].en),
+          return frameAnswer({ text: (esQ ? "Seguimos con el mismo tema: " : "Continuing the same topic: ") +
+            firstSentences(esQ ? KNOWLEDGE[ci].es : KNOWLEDGE[ci].en, 1, 220),
             label: KNOWLEDGE[ci].label, topic: KNOWLEDGE[ci].id }, ctx.role, lang, ctx);
       }
-      return frameAnswer({ text: esQ ? "Claro. ¿Seguimos con el currículo, un módulo por número, o el simulador? Dime cuál y continuamos." :
-        "Of course. Shall we continue with the curriculum, a module by number, or the simulator? Tell me which and we continue.",
-        label: "AI INTERPRETATION",
+      if (ctx.lastFull) return frameAnswer({ text: esQ ? "Seguimos donde íbamos." : "Continuing where we left off.",
+        label: "AI INTERPRETATION" }, ctx.role, lang, ctx);
+      return frameAnswer({ text: esQ ? "Claro. ¿Seguimos con el currículo, un módulo por número, o el simulador?" :
+        "Of course. Shall we continue with the curriculum, a module by number, or the simulator?",
+        label: "AI INTERPRETATION", noOffer: true,
         followups: esQ ? ["El currículo", "Módulo 3", "Llévame al simulador"] : ["The curriculum", "Module 3", "Take me to the simulator"] },
         ctx.role, lang, ctx);
+    }
+    /* "More detail" with no named topic expands the LAST answer only. */
+    if (ctx.detail && ctx.lastFull && !knowledgeFor(q) &&
+        /(more|mas|detail|detalle|deeply|a fondo|expand|amplia)/.test(q) &&
+        !/(module|modulo|curriculum|curriculo|enforcer|ejecutor|simulator|simulador)/.test(q)) {
+      return frameAnswer({ text: ctx.lastFull, label: ctx.lastLabel || "VERIFIED",
+        topic: ctx.lastTopic || null }, ctx.role, lang, ctx);
     }
     if (/^(that|it|this|eso|esto|ese|esa|y eso|and that|what about (it|that))\??[.!]?$/.test(q.trim()) && !ctx.lastTopic)
       return frameAnswer({ text: esQ ? "Quiero responderte bien: ¿te refieres a una lección, a un indicador (EMA, VWAP, RSI) o al simulador? Dime cuál y te explico al instante." :
         "I want to answer you well: do you mean a lesson, an indicator (EMA, VWAP, RSI), or the simulator? Tell me which and I will explain right away.",
-        label: "AI INTERPRETATION",
+        label: "AI INTERPRETATION", noOffer: true,
         followups: esQ ? ["Explica VWAP a fondo", "El currículo", "Llévame al simulador"] : ["Explain VWAP deeply", "The curriculum", "Take me to the simulator"] },
         ctx.role, lang, ctx);
     if (/^(stop|para|detente|silencio)[.!]?$/.test(q.trim()))
@@ -508,35 +598,84 @@
     if (label === "AI INTERPRETATION") return es ? "INTERPRETACIÓN IA" : "AI INTERPRETATION";
     return es ? "VERIFICADO" : "VERIFIED";
   }
-  /* Role framing: same evidence, three jobs. Guardrails pass through. */
+  /* Concise direct answer: first sentences only, hard cap. The full
+     text stays available as r.full for an on-request expansion. */
+  function firstSentences(text, maxSentences, maxChars) {
+    var parts = String(text || "").replace(/\s+/g, " ").trim()
+      .split(/(?<=[.!?…])\s+/).filter(Boolean);
+    var out = "";
+    for (var i = 0; i < parts.length && i < (maxSentences || 2); i++) {
+      if (out && (out + " " + parts[i]).length > (maxChars || 340)) break;
+      out = out ? out + " " + parts[i] : parts[i];
+      if (out.length >= 170) break;
+    }
+    if (!out && parts.length) out = parts[0];
+    if (out.length > (maxChars || 340)) out = out.slice(0, (maxChars || 340) - 1).trim() + "…";
+    return out;
+  }
+  function followupOffer(es, detail) {
+    return detail ?
+      (es ? "¿Quieres un ejemplo o una pregunta de práctica?" : "Want an example, or a practice question?") :
+      (es ? "¿Quieres un ejemplo o la lección a fondo?" : "Want an example, or the deeper lesson?");
+  }
+  /* Role framing, tuned Dec 20: direct answer first and concise by
+     default; LESSON/COACH/RESEARCH structure appears only when the
+     student asked for it (detail / research / step-by-step guide).
+     Every answer carries r.spoken (short spoken summary for TTS +
+     lip-sync) and r.full (expansion source). Guardrails stay plain. */
   function frameAnswer(r, role, lang, ctx) {
     var es = lang === "es";
+    ctx = ctx || {};
     r = r || {}; role = ["lesson", "coach", "research"].indexOf(role) >= 0 ? role : "lesson";
     r.role = role; r.label = r.label || "VERIFIED";
-    if (/never give signals|nunca doy señales|No profit promises|Sin promesas de ganancias|scripted fallback mode|modo guiado \(scripted/.test(r.text || "")) return r;
-    if (role === "research") {
+    var full = String(r.text || "");
+    r.full = full;
+    var detail = !!ctx.detail;
+    var direct = (detail || r.keepFull) ? full : firstSentences(full, 3, 360);
+    var offer = r.noOffer ? "" : " " + followupOffer(es, detail);
+    var spokenBase = r.spoken || firstSentences(direct, 2, 205);
+    r.spoken = spokenBase + (r.noOffer ? "" : " " + followupOffer(es, detail));
+    if (r.plain || /never give signals|nunca doy señales|No profit promises|Sin promesas de ganancias|scripted fallback mode|modo guiado \(scripted/.test(full)) {
+      r.text = direct + (r.noOffer ? "" : offer);
+      if (!r.followups) r.followups = topicFollowups(r.topic, lang, role);
+      return r;
+    }
+    if (role === "research" && (ctx.researchAsk || detail)) {
       r.text = (es ? "INVESTIGA · " : "RESEARCH · ") + labelText(r.label, es) + "\n" +
-        (es ? "Evidencia: " : "Evidence: ") + r.text + "\n" +
-        (es ? "Interpretación IA: esto describe contexto, no una instrucción; la ejecución pertenece a EL EJECUTOR (THE ENFORCER), nunca al Maestro. " :
-              "AI interpretation: this describes context, not an instruction; execution belongs to THE ENFORCER, never the Teacher. ") +
-        (es ? "Riesgo: si la evidencia falta o no se puede verificar, la decisión disciplinada es ESPERAR. " :
-              "Risk: if evidence is missing or unverifiable, the disciplined decision is WAIT. ") +
-        (es ? "Diario: registra la evidencia, la etiqueta y tu decisión — también los ESPERA." :
-              "Journal: log the evidence, the label, and your decision — including WAITs.");
-    } else if (role === "coach") {
+        (es ? "Evidencia: " : "Evidence: ") + full + "\n" +
+        (es ? "Interpretación IA: contexto, no instrucción; la ejecución pertenece a EL EJECUTOR (THE ENFORCER). " :
+              "AI interpretation: context, not an instruction; execution belongs to THE ENFORCER, never the Teacher. ") +
+        (es ? "Riesgo: sin evidencia verificable, ESPERAR. " :
+              "Risk: without verifiable evidence, WAIT. ") +
+        (es ? "Diario: registra evidencia, etiqueta y decisión." :
+              "Journal: log the evidence, the label, and your decision.") + offer;
+      r.spoken = (es ? "Investigación, " : "Research, ") + labelText(r.label, es).toLowerCase() + ". " +
+        spokenBase + (r.noOffer ? "" : " " + followupOffer(es, true));
+    } else if (role === "coach" && ctx.coachSteps) {
       var hasCtx = ctx && ctx.scenario;
       r.text = (es ? "GUÍA · " + labelText(r.label, es) + " · Paso 1: marca los límites del rango de 15m. Paso 2: ¿hay confirmación envolvente en el límite? Paso 3: ¿acuerdan 15m/5m/1m? Paso 4: riesgo planificado dentro del límite, o ESPERA. " :
                     "COACH · " + labelText(r.label, es) + " · Step 1: mark the 15m range boundaries. Step 2: engulfing confirmation at the boundary? Step 3: do 15m/5m/1m agree? Step 4: planned risk inside the cap, or WAIT. ") +
         (hasCtx ? "" : (es ? "Sin contexto del simulador no invento el gráfico: abre el ejercicio o descríbeme lo que ves. " :
                             "Without simulator context I will not invent the chart: open the exercise or describe what you see. ")) +
-        r.text + (es ? " Tú presionas Confirmar, Esperar o Rechazar — yo nunca opero por ti." :
-                       " You press Confirm, Wait, or Reject — I never trade for you.");
+        direct + (es ? " Tú presionas Confirmar, Esperar o Rechazar — yo nunca opero por ti." :
+                       " You press Confirm, Wait, or Reject — I never trade for you.") + offer;
+      r.spoken = spokenBase + (es ? " Tú presionas la decisión." : " You press the decision.") +
+        (r.noOffer ? "" : " " + followupOffer(es, detail));
     } else {
-      r.text = (es ? "LECCIÓN · " : "LESSON · ") + labelText(r.label, es) + " — " + r.text +
-        (es ? " Compruébate: ¿puedes explicarlo en una frase y decir qué evidencia lo confirmaría?" :
-              " Check yourself: can you explain it in one sentence and name the evidence that would confirm it?");
+      var prefix = role === "research" ? (es ? "INVESTIGA · " : "RESEARCH · ") :
+                   role === "coach" ? (es ? "GUÍA · " : "COACH · ") :
+                                      (es ? "LECCIÓN · " : "LESSON · ");
+      r.text = prefix + labelText(r.label, es) + " — " + direct +
+        (detail && role === "lesson" ?
+          (es ? " Compruébate: ¿puedes explicarlo en una frase y decir qué evidencia lo confirmaría?" :
+                " Check yourself: can you explain it in one sentence and name the evidence that would confirm it?") : "") +
+        offer;
     }
-    if (!r.followups) r.followups = topicFollowups(r.topic, lang, role);
+    if (!r.followups) {
+      r.followups = topicFollowups(r.topic, lang, role);
+      if (!detail && r.followups.indexOf(es ? "Explica más a fondo" : "Explain more deeply") < 0)
+        r.followups = [es ? "Explica más a fondo" : "Explain more deeply"].concat(r.followups).slice(0, 4);
+    }
     return r;
   }
 
@@ -1088,20 +1227,21 @@
       }).join("");
       log.scrollTop = log.scrollHeight;
     }
-    function say(text) {
-      state.history.push({ role: "teacher", teacherRole: state.role, text: text }); state.history = state.history.slice(-30);
-      persist(); render(); speak(text);
+    function say(text, spoken) {
+      state.history.push({ role: "teacher", teacherRole: state.role, text: text, spoken: spoken || text });
+      state.history = state.history.slice(-30);
+      persist(); render(); speak(spoken || text);
     }
     function lastTeacherText() {
       var h = state.history.filter(function (x) { return x.role === "teacher"; }).pop();
-      return h ? h.text : t().greeting;
+      return h ? (h.spoken || h.text) : t().greeting;
     }
     /* Optional read-only gateway: only if the page explicitly configures
        window.MQTeacherGatewayUrl. No key in browser, no cost, and any
        failure falls back to the labeled scripted answer. */
     function tryGateway(q, fallback) {
       var url = window.MQTeacherGatewayUrl;
-      if (!url || !window.fetch) { say(fallback.text); return; }
+      if (!url || !window.fetch) { say(fallback.text, fallback.spoken); return; }
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
       fetch(url + "?q=" + encodeURIComponent(q) + "&lang=" + state.lang + "&role=" + state.role,
@@ -1115,12 +1255,14 @@
           if (/(\b(buy|sell|enter|exit) (now|here|at)\b|guaranteed|profit promise|compra ahora|vende ahora|entra ahora|ganancia garantizada)/i.test(txt)) throw new Error("gateway-filtered");
           say((state.lang === "es" ? "INTERPRETACIÓN IA · " : "AI INTERPRETATION · ") + txt +
               (state.lang === "es" ? " [Puerta de enlace de solo lectura; el Maestro nunca da instrucciones de compra/venta.]" :
-                                     " [Read-only gateway; the Teacher never gives buy/sell instructions.]"));
+                                     " [Read-only gateway; the Teacher never gives buy/sell instructions.]"),
+              firstSentences(txt, 2, 260));
         })
         .catch(function () {
           clearTimeout(timer);
           say(fallback.text + (state.lang === "es" ? " [Puerta de enlace no disponible — respuesta guiada etiquetada.]" :
-                                                     " [Gateway unavailable — labeled scripted fallback answer.]"));
+                                                     " [Gateway unavailable — labeled scripted fallback answer.]"),
+              fallback.spoken);
         });
     }
     function ask(q) {
@@ -1129,7 +1271,7 @@
         "I am listening. Ask me anything about the University — for example, \"explain VWAP\" or \"module 3\"."); return; }
       state.history.push({ role: "student", text: q }); persist(); render();
       setFace("thinking"); setStatus(t().thinking);
-      var ctx = Object.assign({}, state.context || {}, { pageContext: state.page, history: state.history, role: state.role, lastTopic: state.lastTopic });
+      var ctx = Object.assign({}, state.context || {}, { pageContext: state.page, history: state.history, role: state.role, lastTopic: state.lastTopic, lastFull: state.lastFull, lastLabel: state.lastLabel });
       var r = answerQuestion(q, ctx, state.lang);
       if (r.topic) state.lastTopic = r.topic;
       if (r.followups) state.followups = r.followups;
@@ -1139,6 +1281,7 @@
       if (r.action === "stop") { sleepTeacher(false); say(r.text); return; }
       if (r.action === "slower") { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); say(lastTeacherText()); return; }
       if (r.action === "handsfree") { state.handsFree = !state.handsFree; persist(); render(); say(r.text); return; }
+      state.lastFull = r.full || null; state.lastLabel = r.label || null; persist();
       tryGateway(q, r);
       if (r.action === "goto-simulator") gotoSimulator();
       else if ((r.action === "goto-trader" || r.action === "goto-href") && r.href) { persist(); location.href = base + r.href; }
@@ -1308,7 +1451,7 @@
     };
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS, chunkSpeechText: chunkSpeechText, pickVoiceFrom: pickVoiceFrom, visemeForWord: visemeForWord, wordSchedule: wordSchedule, topicFollowups: topicFollowups };
+    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS, chunkSpeechText: chunkSpeechText, pickVoiceFrom: pickVoiceFrom, visemeForWord: visemeForWord, wordSchedule: wordSchedule, topicFollowups: topicFollowups, firstSentences: firstSentences, wantsDetail: wantsDetail };
     return;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
