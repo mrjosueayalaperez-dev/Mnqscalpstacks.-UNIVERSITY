@@ -157,11 +157,24 @@ function renderLessons(){const d=doneSet();$("lessons").innerHTML=LESSONS.map((l
 document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>{const i=+b.dataset.lesson;speak(lang==="es"?LESSONS[i][4]:LESSONS[i][3]);const s=doneSet();s.add(i);saveDone(s);renderLessons();renderLearning();});}
 function pickVoice(){const vs=speechSynthesis.getVoices();const male=["david","christopher","eric","jorge","raul","raúl","pablo","daniel","male","masculino"],female=["zira","aria","jenny","paulina","lucia","sabina","female","femenina","google español","google us english"];
 let best=null,bs=-1e9;vs.forEach(v=>{if(!v.lang.toLowerCase().startsWith(lang))return;let s=0,n=(v.name+" "+v.voiceURI).toLowerCase();male.forEach(h=>{if(n.includes(h))s+=90});female.forEach(h=>{if(n.includes(h))s-=110});if(s>bs){bs=s;best=v}});return best}
-function speak(text){if(!("speechSynthesis" in window)){$("voiceNote").textContent="No speech on this device — read the text.";return}
-speechSynthesis.cancel();const v=pickVoice();$("voiceNote").textContent="Voice: "+(v?v.name:"default")+" · pitch 0.78";
-text.split(/(?<=[.!?])\s+/).forEach(part=>{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="es"?"es-MX":"en-US";if(v)u.voice=v;u.pitch=.78;u.rate=lang==="es"?.86:.88;speechSynthesis.speak(u)});}
+function speak(text){
+  /* Shared Teacher voice engine (floating teacher lip-syncs too):
+     volume 1, same-language voice, cancel-beat, chunking,
+     silent-failure retry, autoplay queue. Honest fallback note. */
+  if(window.MQTeacherVoice){
+    window.MQTeacherVoice.speak(text,{lang:lang,rate:lang==="es"?.92:.95,pitch:.86,
+      onStart:v=>{$("voiceNote").textContent=(lang==="es"?"Voz: ":"Voice: ")+(v?v.name:(lang==="es"?"predeterminada":"default"))+" · "+(lang==="es"?"hablando":"speaking")},
+      onError:()=>{$("voiceNote").textContent=lang==="es"?"La voz no arrancó en este dispositivo — lee el texto, revisa el volumen o toca el botón de voz para reintentar.":"Voice did not start on this device — read the text, check volume, or tap the voice button to retry."},
+      onBlocked:()=>{$("voiceNote").textContent=lang==="es"?"Toca el botón de voz una vez para activar el sonido.":"Tap the voice button once to enable sound."}});
+    return;
+  }
+  if(!("speechSynthesis" in window)){$("voiceNote").textContent=lang==="es"?"Sin voz en este dispositivo — lee el texto.":"No speech on this device — read the text.";return}
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  const v=pickVoice();$("voiceNote").textContent="Voice: "+(v?v.name:"default");
+  setTimeout(()=>{text.split(/(?<=[.!?])\s+/).forEach(part=>{const u=new SpeechSynthesisUtterance(part);u.volume=1;u.lang=lang==="es"?"es-MX":"en-US";if(v)u.voice=v;u.pitch=.86;u.rate=lang==="es"?.92:.95;speechSynthesis.speak(u)})},80);
+}
 $("unlock").onclick=()=>speak(lang==="es"?"Hola, soy tu maestro de M y Q University. El conocimiento es el legado.":"Hello, I am your M and Q University teacher. Knowledge is the legacy.");
-$("stop").onclick=()=>speechSynthesis.cancel();
+$("stop").onclick=()=>{if(window.MQTeacherVoice)window.MQTeacherVoice.stop();else if("speechSynthesis" in window)speechSynthesis.cancel()};
 $("langBtn").onclick=()=>{lang=lang==="en"?"es":"en";document.documentElement.lang=lang;$("langBtn").textContent=lang==="en"?"ES":"EN";
 document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset[lang]);renderLessons();renderLearning();draw();};
 /* simulator */

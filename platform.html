@@ -770,27 +770,41 @@ var profAudio=null;
 function speak(text){
   $("speech").textContent=text;
   if(!$("speakChk").checked) return;
-  if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(window.MQTeacherVoice) window.MQTeacherVoice.stop();
+  else if("speechSynthesis" in window) speechSynthesis.cancel();
   if(profAudio){ try{ profAudio.pause(); }catch(e){} profAudio=null; $("avatarBox").classList.remove("speaking"); }
   var src=VOICE_MAP[lang+"|"+text];
   if(src){
     var a=new Audio(src); profAudio=a;
     try{ a.playbackRate=RATES[rateIdx]||1; }catch(e){}
-    a.onplay=()=>$("avatarBox").classList.add("speaking");
-    a.onended=()=>{ $("avatarBox").classList.remove("speaking"); if(profAudio===a) profAudio=null; };
-    a.onerror=()=>{ $("avatarBox").classList.remove("speaking"); if(profAudio===a) profAudio=null; speakTTS(text); };
+    a.onplay=()=>{ $("avatarBox").classList.add("speaking"); if(window.MQTeacherVoice) window.MQTeacherVoice.lipStart(text,RATES[rateIdx]||1); };
+    a.onended=()=>{ $("avatarBox").classList.remove("speaking"); if(window.MQTeacherVoice) window.MQTeacherVoice.lipStop(); if(profAudio===a) profAudio=null; };
+    a.onerror=()=>{ $("avatarBox").classList.remove("speaking"); if(window.MQTeacherVoice) window.MQTeacherVoice.lipStop(); if(profAudio===a) profAudio=null; speakTTS(text); };
     var p=a.play(); if(p&&p.catch) p.catch(()=>{ if(profAudio===a) profAudio=null; speakTTS(text); });
     return;
   }
   speakTTS(text);
 }
 function speakTTS(text){
+  /* Shared Teacher voice engine: volume 1, same-language voice,
+     cancel-beat, chunking, silent-failure retry, autoplay queue,
+     lip-sync on the professor photo. Honest fallback if blocked. */
+  if(window.MQTeacherVoice){
+    window.MQTeacherVoice.speak(text,{lang:lang,rate:RATES[rateIdx]||1,pitch:0.88,
+      onStart:()=>$("avatarBox").classList.add("speaking"),
+      onEnd:()=>$("avatarBox").classList.remove("speaking"),
+      onError:()=>{ $("avatarBox").classList.remove("speaking");
+        $("speech").textContent=text+(lang==="es"?" [La voz no arrancó en este dispositivo: lee el texto, revisa el volumen o toca 🔊 Léeme para reintentar.]":" [Voice did not start on this device: read the text, check volume, or tap 🔊 Read to me to retry.]"); },
+      onBlocked:()=>{ $("speech").textContent=text+(lang==="es"?" [Toca 🔊 Léeme una vez para activar la voz.]":" [Tap 🔊 Read to me once to enable voice.]"); }});
+    return;
+  }
   if(!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang= lang==="es"? "es-US":"en-US"; u.rate=RATES[rateIdx];
-  const pv= lang==="es"? profVoice.es : profVoice.en; if(pv) u.voice=pv; u.pitch=0.9;
-  u.onstart=()=>$("avatarBox").classList.add("speaking"); u.onend=()=>$("avatarBox").classList.remove("speaking");
-  speechSynthesis.speak(u);
+  if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.volume=1; u.lang= lang==="es"? "es-MX":"en-US"; u.rate=RATES[rateIdx];
+  const pv= lang==="es"? profVoice.es : profVoice.en; if(pv) u.voice=pv; u.pitch=0.88;
+  u.onstart=()=>$("avatarBox").classList.add("speaking");
+  u.onend=u.onerror=()=>$("avatarBox").classList.remove("speaking");
+  setTimeout(()=>speechSynthesis.speak(u),80);
 }
 function renderStatic(){
   document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i"); if(S[lang][k]) el.textContent=S[lang][k];});

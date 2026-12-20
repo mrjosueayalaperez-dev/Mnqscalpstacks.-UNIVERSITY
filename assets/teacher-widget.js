@@ -30,7 +30,7 @@
 (function () {
   "use strict";
   var STORE = "mqu.teacher.session.v2";
-  var state = { lang: "en", lesson: null, phase: null, context: null, page: null, history: [], muted: false, minimized: false, role: "lesson", handsFree: false, rate: 1, lastTopic: null, followups: null };
+  var state = { lang: "en", lesson: null, phase: null, context: null, page: null, history: [], muted: false, minimized: false, role: "lesson", handsFree: false, awake: false, rate: 1, lastTopic: null, followups: null };
   try { var saved = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (saved) state = Object.assign(state, saved); } catch (e) {}
   function persist() { try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
   function norm(s) {
@@ -113,6 +113,14 @@
       roleDesc: { lesson: "Teach me the curriculum, deep.", coach: "Guide my simulator practice step by step — I press the decision.", research: "Evidence, interpretation, risk, journal — labeled." },
       thinking: "Thinking…", repeat: "Repeat", slower: "Slower", handsFree: "Hands-free", you: "You",
       mute: "Mute", unmute: "Unmute", minimize: "Minimize", hide: "Hide", face: "M&Q Teacher — not THE ENFORCER",
+      wake: "Hello, I am your M&Q University teacher. I am listening — ask me anything about the University, by voice or text. Education before execution. Knowledge is the legacy.",
+      voiceBtn: "🔊 Tap to hear my voice", voiceReady: "🔊 Voice ready — tap to hear me again",
+      voiceTap: "Tap the teacher once to enable voice — browsers block autoplay sound.",
+      voiceNone: "No voice started on this device — read my answer above, check volume, or tap 🔊 to retry.",
+      mutedNote: "Muted — tap Unmute or tap my picture to wake me with voice.",
+      lipNote: "Lip-sync: word-timed estimate, boundary-synced when your device reports it. Scripted fallback — not live AI.",
+      chipsLabel: "Or tap a topic (optional):", awake: "Awake — hands-free listening after I speak. Tap my picture again or Stop to sleep.",
+      asleep: "Asleep. Tap my picture once to wake me — I greet you and listen hands-free.",
       chips: ["What is the curriculum?", "Explain VWAP deeply", "Why are we waiting here?", "What are the risk rules?"],
       roleChips: { lesson: ["Explain VWAP deeply", "What is DOM depth?", "Teach me journaling", "What should I study next?"],
         coach: ["Guide me step by step", "Why are we waiting here?", "Confirm, wait, or reject?", "Take me to the simulator"],
@@ -129,6 +137,14 @@
       roleDesc: { lesson: "Enséñame el currículo, a fondo.", coach: "Guía mi práctica en el simulador paso a paso — yo presiono la decisión.", research: "Evidencia, interpretación, riesgo, diario — etiquetado." },
       thinking: "Pensando…", repeat: "Repetir", slower: "Más lento", handsFree: "Manos libres", you: "Tú",
       mute: "Silenciar", unmute: "Activar voz", minimize: "Minimizar", hide: "Ocultar", face: "Maestro M&Q — no es EL EJECUTOR",
+      wake: "Hola, soy tu maestro de M&Q University. Te escucho — pregúntame lo que sea de la Universidad, por voz o texto. Educación antes que ejecución. El conocimiento es el legado.",
+      voiceBtn: "🔊 Toca para escuchar mi voz", voiceReady: "🔊 Voz lista — toca para escucharme otra vez",
+      voiceTap: "Toca al maestro una vez para activar la voz — el navegador bloquea el sonido automático.",
+      voiceNone: "No arrancó la voz en este dispositivo — lee mi respuesta arriba, revisa el volumen o toca 🔊 para reintentar.",
+      mutedNote: "Silenciado — toca Activar voz o toca mi foto para despertarme con voz.",
+      lipNote: "Sincronización labial: estimación por palabras, sincronizada por límites cuando tu dispositivo los reporta. Modo guiado — no es IA en vivo.",
+      chipsLabel: "O toca un tema (opcional):", awake: "Despierto — escucho manos libres después de hablar. Toca mi foto otra vez o Detener para dormir.",
+      asleep: "Dormido. Toca mi foto una vez para despertarme — te saludo y escucho manos libres.",
       chips: ["¿Cuál es el currículo?", "Explica VWAP a fondo", "¿Por qué estamos esperando?", "¿Cuáles son las reglas de riesgo?"],
       roleChips: { lesson: ["Explica VWAP a fondo", "¿Qué es la profundidad DOM?", "Enséñame el diario", "¿Qué debo estudiar después?"],
         coach: ["Guíame paso a paso", "¿Por qué estamos esperando?", "¿Confirmar, esperar o rechazar?", "Llévame al simulador"],
@@ -284,19 +300,120 @@
     if (/(simpler|simple|explain|explica|example|ejemplo|help|ayuda)/.test(q)) return { text: es ?
       "En simple: marca el rango de 15 minutos, espera en el límite, exige confirmación y acuerdo de temporalidades, y planifica el riesgo antes de entrar. Si falta una pieza, ESPERA. Pídeme el currículo, un módulo por número, o las dos inteligencias." :
       "Simply: mark the 15-minute range, wait at the boundary, require confirmation and timeframe agreement, and plan risk before entry. If one piece is missing, WAIT. Ask me for the curriculum, a module by number, or the two intelligences." };
-    return { text: es ?
-      "Buena pregunta. En modo guiado respondo desde el currículo publicado, así que prueba con: el currículo, un módulo por número (ej. «módulo 3»), EMA/VWAP/RSI, Estrategia A o B, reglas de riesgo, el simulador, o las dos inteligencias. Y recuerda el marco: límite, confirmación, acuerdo, riesgo — si falta uno, ESPERA." :
-      "Good question. In scripted mode I answer from the published curriculum, so try: the curriculum, a module by number (e.g. \"module 3\"), EMA/VWAP/RSI, Strategy A or B, risk rules, the simulator, or the two intelligences. And remember the framework: boundary, confirmation, agreement, risk — if one is missing, WAIT." };
+    return { label: "UNVERIFIABLE", text: es ?
+      "Buena pregunta — y te respondo honesto: en modo guiado no tengo una respuesta verificada de la Universidad para eso todavía, así que no la invento. ¿Quieres decir el currículo, un módulo por número (ej. «módulo 3»), EMA/VWAP/RSI, Estrategia A o B, reglas de riesgo, el simulador, o las dos inteligencias? Dime cuál, con tus palabras, y seguimos. El marco siempre: límite, confirmación, acuerdo, riesgo — si falta uno, ESPERA." :
+      "Good question — and an honest answer: in scripted mode I do not have a verified University answer for that yet, so I will not invent one. Do you mean the curriculum, a module by number (e.g. \"module 3\"), EMA/VWAP/RSI, Strategy A or B, risk rules, the simulator, or the two intelligences? Tell me which, in your own words, and we continue. The framework always: boundary, confirmation, agreement, risk — if one is missing, WAIT.",
+      followups: es ? ["El currículo", "Explica VWAP a fondo", "¿Cuáles son las reglas de riesgo?", "Llévame al simulador"]
+                    : ["The curriculum", "Explain VWAP deeply", "What are the risk rules?", "Take me to the simulator"] };
   }
 
+
+  /* Natural conversation: topic follow-ups (chips are secondary — the
+     student can always just talk or type), thread memory via
+     ctx.lastTopic / ctx.history, clarifying questions instead of
+     silence, and honest labels on every answer. */
+  function topicFollowups(topic, lang, role) {
+    var es = lang === "es";
+    var byTopic = {
+      vwap: es ? ["Dame un ejemplo de VWAP", "¿Por qué importa el ancla?", "Hazme una pregunta de VWAP", "¿Qué estudio después?"]
+               : ["Give me a VWAP example", "Why does the anchor matter?", "Quiz me on VWAP", "What should I study next?"],
+      ema: es ? ["Dame un ejemplo de EMA", "¿EMA 9 o EMA 21?", "Hazme una pregunta de EMA", "¿Qué estudio después?"]
+              : ["Give me an EMA example", "EMA 9 or EMA 21?", "Quiz me on EMA", "What should I study next?"],
+      rsi: es ? ["Dame un ejemplo de RSI", "Explica la divergencia otra vez", "Hazme una pregunta de RSI", "¿Qué estudio después?"]
+              : ["Give me an RSI example", "Explain divergence again", "Quiz me on RSI", "What should I study next?"],
+      sizing: es ? ["Dame un ejemplo de tamaño", "¿Cuántos contratos con $369?", "Hazme una pregunta de riesgo", "¿Qué estudio después?"]
+                 : ["Give me a sizing example", "How many contracts with $369?", "Quiz me on risk", "What should I study next?"],
+      journal: es ? ["¿Qué escribo en el diario?", "Dame un ejemplo de diario", "Hazme una pregunta del diario", "¿Qué estudio después?"]
+                  : ["What do I write in the journal?", "Give me a journal example", "Quiz me on journaling", "What should I study next?"]
+    };
+    if (topic && byTopic[topic]) return byTopic[topic].slice();
+    return T[lang].roleChips[role || "lesson"].slice();
+  }
+  function lastTeacherTextOf(ctx) {
+    var h = ((ctx && ctx.history) || []).filter(function (x) { return x.role === "teacher"; });
+    return h.length ? h[h.length - 1].text : null;
+  }
   function answerQuestion(rawQ, ctx, lang) {
     ctx = ctx || {}; lang = lang === "es" ? "es" : "en";
     var q = norm(rawQ);
+    if (/(example|ejemplo)/.test(q)) {
+      var exTopic = (knowledgeFor(q) || {}).id || ctx.lastTopic;
+      var examples = {
+        vwap: lang === "es" ? "Ejemplo VWAP: sesión simulada, VWAP en 27,500 y precio en 27,560. El comprador promedio va ganando 60 puntos: contexto alcista, no permiso. Si el precio llega al límite superior del rango sin confirmación envolvente, la decisión sigue siendo ESPERA." :
+          "VWAP example: simulated session, VWAP at 27,500 and price at 27,560. The average buyer is up 60 points: bullish context, not permission. If price reaches the upper range boundary without engulfing confirmation, the decision is still WAIT.",
+        ema: lang === "es" ? "Ejemplo EMA: EMA 9 sobre EMA 21 y ambas subiendo = contexto de tendencia; planas y enredadas = rango, donde manda el límite. El cruce solo nunca es la configuración." :
+          "EMA example: EMA 9 above EMA 21, both rising = trend context; flat and tangled = range, where the boundary rules. The cross alone is never the setup.",
+        rsi: lang === "es" ? "Ejemplo RSI: precio hace un máximo más alto pero RSI baja de 68 a 61: divergencia, advertencia de impulso cansado. Exige confirmación extra; no es venta automática." :
+          "RSI example: price makes a higher high but RSI falls from 68 to 61: divergence, a tiring-momentum warning. Require extra confirmation; it is not an automatic sell.",
+        sizing: lang === "es" ? "Ejemplo de tamaño (costos de marcador, NO APROBADO, solo educación): stop de 15 puntos = $30 de riesgo de precio por MNQ antes de costos. Con la regla en papel de 1 MNQ y $369 máximo planificado, si el riesgo total no cabe, cero contratos: ESPERA." :
+          "Sizing example (placeholder costs, NOT APPROVED, education only): a 15-point stop = $30 price risk per MNQ before costs. With the paper rule of 1 MNQ and $369 maximum planned, if total risk does not fit, zero contracts: WAIT.",
+        journal: lang === "es" ? "Ejemplo de diario: «10:15, límite superior, sin envolvente, 15m/5m en conflicto, decisión ESPERA, riesgo $0. Proceso correcto.» Eso cuenta como progreso medible." :
+          "Journal example: \"10:15, upper boundary, no engulfing, 15m/5m conflict, decision WAIT, risk $0. Correct process.\" That counts as measurable progress."
+      };
+      if (examples[exTopic])
+        return frameAnswer({ text: examples[exTopic], label: "ESTIMATED", topic: exTopic }, ctx.role, lang, ctx);
+    }
     /* Follow-up memory: "explain more / example / why" reuses last topic. */
-    if (/(explain more|more detail|example|why|explica mas|mas detalle|ejemplo|por que)/.test(q) && ctx.lastTopic && !knowledgeFor(q)) {
+    if (/(explain more|more detail|example|why|what about|and that|explica mas|mas detalle|ejemplo|por que|y eso)/.test(q) && ctx.lastTopic && !knowledgeFor(q)) {
       for (var i = 0; i < KNOWLEDGE.length; i++) if (KNOWLEDGE[i].id === ctx.lastTopic)
         return frameAnswer({ text: lang === "es" ? KNOWLEDGE[i].es : KNOWLEDGE[i].en, label: KNOWLEDGE[i].label, topic: KNOWLEDGE[i].id }, ctx.role, lang, ctx);
     }
+    var esQ = lang === "es";
+    if (/(speak spanish|habla espanol|en espanol|spanish please)/.test(q))
+      return { text: "Claro, seguimos en español. Pregúntame lo que sea de la Universidad — te escucho manos libres.", action: "lang-es", role: ctx.role || "lesson", label: "VERIFIED" };
+    if (/(speak english|habla ingles|en ingles|english please)/.test(q))
+      return { text: "Of course, we continue in English. Ask me anything about the University — I am listening hands-free.", action: "lang-en", role: ctx.role || "lesson", label: "VERIFIED" };
+    if (/(quiz me|test me|ask me a question|hazme una pregunta|examiname|preguntame)/.test(q)) {
+      var quizTopic = ctx.lastTopic || "vwap";
+      var quizzes = {
+        vwap: esQ ? "Pregunta: el precio está sobre el VWAP de sesión. ¿Eso es permiso para entrar, o solo contexto? Responde con tus palabras." :
+                    "Quiz: price is above session VWAP. Is that permission to enter, or only context? Answer in your own words.",
+        ema: esQ ? "Pregunta: la EMA 9 cruza sobre la EMA 21 en el centro del rango. ¿Configuración válida o ESPERA? ¿Por qué?" :
+                   "Quiz: EMA 9 crosses above EMA 21 mid-range. Valid setup or WAIT? Why?",
+        rsi: esQ ? "Pregunta: RSI marca 72 en una tendencia fuerte. ¿Vendes por eso solo? Explica." :
+                   "Quiz: RSI reads 72 in a strong trend. Do you sell on that alone? Explain.",
+        sizing: esQ ? "Pregunta: tu stop es de 20 puntos en MNQ. ¿Cuánto riesgo de precio es por contrato, antes de costos?" :
+                      "Quiz: your MNQ stop is 20 points. How much price risk is that per contract, before costs?",
+        journal: esQ ? "Pregunta: ¿qué registras después de una decisión de ESPERA, y por qué cuenta como progreso?" :
+                       "Quiz: what do you journal after a WAIT decision, and why does it count as progress?"
+      };
+      return frameAnswer({ text: quizzes[quizTopic] || quizzes.vwap, label: "VERIFIED", topic: quizTopic,
+        followups: esQ ? ["Solo contexto, nunca permiso", "Dame un ejemplo", "¿Qué estudio después?"]
+                       : ["Only context, never permission", "Give me an example", "What should I study next?"] },
+        ctx.role, lang, ctx);
+    }
+    if (/(only context|never permission|solo contexto|nunca permiso)/.test(q))
+      return frameAnswer({ text: esQ ? "Correcto. VWAP, EMA y RSI son contexto de apoyo; deciden el límite, la confirmación, el acuerdo de temporalidades y el riesgo planificado — o ESPERA. Bien razonado." :
+        "Correct. VWAP, EMA and RSI are supporting context; boundary, confirmation, timeframe agreement and planned risk decide — or WAIT. Well reasoned.",
+        label: "VERIFIED", topic: "vwap" }, ctx.role, lang, ctx);
+    if (/(simpler|more simple|like i am new|mas simple|como principiante|no entiendo)/.test(q)) {
+      var simple = ctx.lastTopic && knowledgeFor(ctx.lastTopic);
+      var base = simple ? (esQ ? simple.es : simple.en) : (lastTeacherTextOf(ctx) || "");
+      return frameAnswer({ text: (esQ ? "En simple: " : "Simply put: ") +
+        (base ? base.split(". ")[0] + ". " : "") +
+        (esQ ? "Piensa en cuatro preguntas: ¿dónde está el límite?, ¿hay confirmación?, ¿acuerdan las temporalidades?, ¿cabe el riesgo? Si una falla, ESPERA." :
+               "Think of four questions: where is the boundary, is there confirmation, do timeframes agree, does the risk fit? If one fails, WAIT."),
+        label: "VERIFIED", topic: ctx.lastTopic || null }, ctx.role, lang, ctx);
+    }
+    if (/(continue|keep going|and then|next|sigue|continua|y luego|siguiente)/.test(q) && !/(next lesson|siguiente leccion|study next|estudiar despues)/.test(q)) {
+      if (ctx.lastTopic) {
+        for (var ci = 0; ci < KNOWLEDGE.length; ci++) if (KNOWLEDGE[ci].id === ctx.lastTopic)
+          return frameAnswer({ text: (esQ ? "Seguimos con el mismo tema. " : "Continuing the same topic. ") +
+            (esQ ? KNOWLEDGE[ci].es : KNOWLEDGE[ci].en),
+            label: KNOWLEDGE[ci].label, topic: KNOWLEDGE[ci].id }, ctx.role, lang, ctx);
+      }
+      return frameAnswer({ text: esQ ? "Claro. ¿Seguimos con el currículo, un módulo por número, o el simulador? Dime cuál y continuamos." :
+        "Of course. Shall we continue with the curriculum, a module by number, or the simulator? Tell me which and we continue.",
+        label: "AI INTERPRETATION",
+        followups: esQ ? ["El currículo", "Módulo 3", "Llévame al simulador"] : ["The curriculum", "Module 3", "Take me to the simulator"] },
+        ctx.role, lang, ctx);
+    }
+    if (/^(that|it|this|eso|esto|ese|esa|y eso|and that|what about (it|that))\??[.!]?$/.test(q.trim()) && !ctx.lastTopic)
+      return frameAnswer({ text: esQ ? "Quiero responderte bien: ¿te refieres a una lección, a un indicador (EMA, VWAP, RSI) o al simulador? Dime cuál y te explico al instante." :
+        "I want to answer you well: do you mean a lesson, an indicator (EMA, VWAP, RSI), or the simulator? Tell me which and I will explain right away.",
+        label: "AI INTERPRETATION",
+        followups: esQ ? ["Explica VWAP a fondo", "El currículo", "Llévame al simulador"] : ["Explain VWAP deeply", "The curriculum", "Take me to the simulator"] },
+        ctx.role, lang, ctx);
     if (/^(stop|para|detente|silencio)[.!]?$/.test(q.trim()))
       return { text: lang === "es" ? "Detenido. Escribe o toca el micrófono cuando quieras seguir." : "Stopped. Type or tap the mic when you want to continue.", action: "stop", role: ctx.role || "lesson" };
     if (/(slower|mas lento|despacio)/.test(q))
@@ -322,13 +439,13 @@
     { id: "ai-interpretation", label: "AI INTERPRETATION", re: /(your opinion|what do you think|interpretation|interpretacion|que opinas|tu opinion)/,
       en: "AI INTERPRETATION is my reading of the context you described — it is not evidence and not a signal. Evidence is what the chart and rules show; interpretation is one possible story about it. State both separately, name what would prove the story wrong, and let the gates decide: boundary, confirmation, agreement, planned risk — or WAIT.",
       es: "INTERPRETACIÓN IA es mi lectura del contexto que describiste — no es evidencia ni una señal. La evidencia es lo que muestran el gráfico y las reglas; la interpretación es una historia posible sobre eso. Declara ambas por separado, nombra qué probaría que la historia es falsa, y deja que decidan las compuertas: límite, confirmación, acuerdo, riesgo planificado — o ESPERA." },
-    { id: "vwap", label: "VERIFIED", re: /(vwap|volume weighted|precio promedio ponderado)/,
+    { id: "vwap", label: "VERIFIED", re: /(\bvwap\b|volume weighted|precio promedio ponderado)/,
       en: "VWAP is the volume-weighted average price: where the average contract actually traded, not just where price visited. M&Q teaches the 9:30 AM-4:00 PM ET session anchor; a different anchor gives a different line, so always state your anchor. Above VWAP, buyers who traded today are on average in profit; below it, they are underwater — that is context about who is comfortable, never permission to enter. In Strategy B, VWAP is supporting evidence only: boundary plus engulfing confirmation plus 15m/5m/1m agreement decide, or WAIT. Module 4.",
       es: "VWAP es el precio promedio ponderado por volumen: dónde se negoció en promedio cada contrato, no solo dónde visitó el precio. M&Q enseña el ancla de la sesión 9:30 AM-4:00 PM ET; otro ancla da otra línea, así que declara siempre tu ancla. Sobre VWAP, los compradores de hoy están en promedio en ganancia; debajo, están bajo el agua — eso es contexto de quién está cómodo, nunca permiso para entrar. En la Estrategia B, VWAP es solo apoyo: deciden el límite, la confirmación envolvente y el acuerdo 15m/5m/1m, o ESPERA. Módulo 4." },
-    { id: "ema", label: "VERIFIED", re: /(ema|exponential moving|media movil exponencial|moving average)/,
+    { id: "ema", label: "VERIFIED", re: /(\bema\b|exponential moving|media movil exponencial|moving average)/,
       en: "EMA is an exponentially weighted moving average — recent closes count more, which is why EMA 9 reacts faster than EMA 21, and EMA 200 describes the long trend, not today's entry. Stacked, sloping EMAs describe trend context; flat, tangled EMAs describe a range, where boundary discipline matters more. An EMA cross alone is not a setup and never overrides a missing boundary or confirmation. Module 3.",
       es: "EMA es una media móvil ponderada exponencialmente — los cierres recientes pesan más, por eso la EMA 9 reacciona más rápido que la EMA 21, y la EMA 200 describe la tendencia larga, no la entrada de hoy. EMAs ordenadas e inclinadas describen contexto de tendencia; EMAs planas y enredadas describen un rango, donde manda la disciplina del límite. Un cruce de EMA solo no es una configuración y nunca reemplaza un límite o una confirmación que falta. Módulo 3." },
-    { id: "rsi", label: "VERIFIED", re: /(rsi|relative strength|divergence|divergencia)/,
+    { id: "rsi", label: "VERIFIED", re: /(\brsi\b|relative strength|divergence|divergencia)/,
       en: "RSI 14 measures momentum on a 0-100 scale: how strong recent gains are versus recent losses. Divergence — price makes a new extreme, RSI does not — is a warning that momentum is tiring, and in M&Q it is Gate 5 evidence requiring extra confirmation, never an automatic rejection and never an entry by itself. In a strong trend RSI can stay 'overbought' for hours; the number describes momentum, it does not schedule reversals. Module 4.",
       es: "RSI 14 mide el impulso en una escala 0-100: qué tan fuertes son las ganancias recientes contra las pérdidas recientes. La divergencia — el precio hace un nuevo extremo, RSI no — es una advertencia de que el impulso se cansa, y en M&Q es evidencia de la Puerta 5 que exige confirmación extra, nunca un rechazo automático ni una entrada por sí sola. En una tendencia fuerte RSI puede quedarse 'sobrecomprado' por horas; el número describe impulso, no programa reversiones. Módulo 4." },
     { id: "dom", label: "UNVERIFIABLE", re: /(dom|depth of market|order book|profundidad|libro de ordenes|liquidity|liquidez)/,
@@ -355,6 +472,25 @@
     { id: "session", label: "VERIFIED", re: /(session|sesion|market hours|horario|when.*(open|trade)|cuando.*(abre|operar)|overnight|globex)/,
       en: "MNQ trades nearly around the clock on CME Globex with a daily pause, but M&Q teaching anchors to the 9:30 AM-4:00 PM ET cash session, when volume and VWAP meaning are strongest. Thin overnight hours move on less participation, so the same pattern carries weaker evidence. Paper practice here follows session discipline: planned entries only inside the session window, flat by the close. Always verify current exchange hours before relying on them.",
       es: "MNQ opera casi todo el día en CME Globex con una pausa diaria, pero la enseñanza M&Q se ancla a la sesión 9:30 AM-4:00 PM ET, cuando el volumen y el significado de VWAP son más fuertes. Las horas nocturnas delgadas se mueven con menos participación, así que el mismo patrón lleva evidencia más débil. La práctica en papel aquí sigue disciplina de sesión: entradas planificadas solo dentro de la ventana de sesión, plano al cierre. Verifica siempre el horario actual de la bolsa antes de confiar en él." },
+
+    { id: "join", label: "VERIFIED", re: /(how.*(join|enroll|sign up|start)|join|enroll|sign up|inscrib|unirme|registr|como empiezo|how do i start)/,
+      en: "Start free, in order: open Phase I Module 1, work each module and its knowledge check, then practice in Training Mode simulation. No subscription and no broker account are needed for University education. Tell me 'module 1' or 'take me to the simulator' and I will guide you.",
+      es: "Empieza gratis y en orden: abre el Módulo 1 de la Fase I, trabaja cada módulo y su evaluación, y luego practica en la simulación del Modo de Entrenamiento. No necesitas suscripción ni cuenta de bróker para la educación de la Universidad. Dime «módulo 1» o «llévame al simulador» y te guío." },
+    { id: "certificate", label: "UNVERIFIABLE", re: /(certificate|certification|diploma|certificado|certificacion|accredit)/,
+      en: "Honest label: I have no verified information that M&Q University issues an accredited certificate today, so I will not promise one. What is verifiable here is the curriculum, knowledge checks, simulation practice and your journal — knowledge is the legacy. For anything official, ask the founder through the University contact channels.",
+      es: "Etiqueta honesta: no tengo información verificada de que M&Q University emita hoy un certificado acreditado, así que no prometo uno. Lo verificable aquí es el currículo, las evaluaciones, la práctica en simulación y tu diario — el conocimiento es el legado. Para algo oficial, pregunta al fundador por los canales de contacto de la Universidad." },
+    { id: "margin-leverage", label: "VERIFIED", re: /(margin|margen|leverage|apalancamiento|notional|nocional)/,
+      en: "Margin is the deposit a broker requires to hold a position — it is not the contract price and not your risk. Your risk is defined by stop distance times contract size: MNQ is $2 per point, so a 20-point stop is $40 of price risk per contract before costs. Leverage magnifies both directions, which is why Module 1 and Module 6 come before any strategy. Simulation only here.",
+      es: "El margen es el depósito que un bróker exige para mantener una posición — no es el precio del contrato ni tu riesgo. Tu riesgo lo define la distancia del stop por el tamaño del contrato: MNQ es $2 por punto, así que un stop de 20 puntos es $40 de riesgo de precio por contrato antes de costos. El apalancamiento magnifica en ambas direcciones, por eso el Módulo 1 y el 6 van antes que cualquier estrategia. Aquí solo simulación." },
+    { id: "trend-range", label: "VERIFIED", re: /(trend|tendencia|range market|mercado en rango|pullback|retroceso|volatility|volatilidad)/,
+      en: "Trend means swing highs and lows marching one direction; range means price rotating between a floor and a ceiling. Strategy B is a range-boundary discipline: wait at the 15-minute boundary, require engulfing confirmation and timeframe agreement, or WAIT. A pullback is a temporary move against the trend — where it stops (higher low or lower high) is the evidence, not the pullback itself. Volatility only says how far price travels; it never says which direction.",
+      es: "Tendencia significa máximos y mínimos swing avanzando en una dirección; rango significa precio rotando entre un piso y un techo. La Estrategia B es disciplina de límite de rango: espera en el límite de 15 minutos, exige confirmación envolvente y acuerdo de temporalidades, o ESPERA. Un retroceso es un movimiento temporal contra la tendencia — dónde se detiene (mínimo más alto o máximo más bajo) es la evidencia, no el retroceso en sí. La volatilidad solo dice cuánto viaja el precio; nunca dice la dirección." },
+    { id: "prop-eval", label: "UNVERIFIABLE", re: /(prop firm|prop-firm|evaluation|evaluacion|apex|funded account|cuenta fondeada)/,
+      en: "Honest label: prop-firm rules differ by firm and change, and I cannot verify any firm's current terms from this page — always get the firm's written rules before paying anything. What M&Q teaches here is simulation discipline: planned risk, journaling, and WAIT as a valid decision. The Teacher never trades, never automates, and never gives signals; any evaluation is the student's own manual responsibility.",
+      es: "Etiqueta honesta: las reglas de las prop firms difieren por firma y cambian, y no puedo verificar los términos actuales de ninguna firma desde esta página — consigue siempre las reglas por escrito antes de pagar algo. Lo que M&Q enseña aquí es disciplina en simulación: riesgo planificado, diario y ESPERA como decisión válida. El Maestro nunca opera, nunca automatiza y nunca da señales; cualquier evaluación es responsabilidad manual del estudiante." },
+    { id: "studio-surfaces", label: "VERIFIED", re: /(teacher studio|estudio del maestro|learning center|centro de aprendizaje|risk lab|laboratorio de riesgo|morning brief|resumen de la manana)/,
+      en: "Your University surfaces: Phase I modules (the curriculum), the Learning Center (lessons, simulator, Risk Lab), the 3D Teacher Studio (spoken lessons), and Training Mode (simulated Command Center classroom where you press Confirm, Wait, or Reject). I stay with you in the corner tile on every page — one tap wakes me, I greet you, and I listen hands-free.",
+      es: "Tus superficies de la Universidad: los módulos de la Fase I (el currículo), el Centro de Aprendizaje (lecciones, simulador, Laboratorio de Riesgo), el Estudio del Maestro 3D (lecciones habladas) y el Modo de Entrenamiento (aula simulada del Command Center donde presionas Confirmar, Esperar o Rechazar). Yo sigo contigo en el cuadro de la esquina en cada página — un toque me despierta, te saludo y escucho manos libres." },
     { id: "confirm-wait-reject", label: "VERIFIED", re: /(confirm.*wait.*reject|confirmar.*esperar.*rechazar|decision framework|marco de decision)/,
       en: "Confirm / Wait / Reject is the decision framework: CONFIRM only at a range boundary with engulfing confirmation, 15m/5m/1m agreement, and planned risk inside the cap. WAIT when a piece is missing — mid-range, no confirmation, conflicting timeframes. REJECT when the move is over-extended or chasing would break discipline. You press the decision; I coach the reasoning. Journal all three.",
       es: "Confirmar / Esperar / Rechazar es el marco de decisión: CONFIRMA solo en el límite del rango con confirmación envolvente, acuerdo 15m/5m/1m y riesgo planificado dentro del límite. ESPERA cuando falta una pieza — centro del rango, sin confirmación, temporalidades en conflicto. RECHAZA cuando el movimiento está sobreextendido o perseguir rompería la disciplina. Tú presionas la decisión; yo guío el razonamiento. Registra las tres." }
@@ -389,8 +525,8 @@
               "Journal: log the evidence, the label, and your decision — including WAITs.");
     } else if (role === "coach") {
       var hasCtx = ctx && ctx.scenario;
-      r.text = (es ? "GUÍA · Paso 1: marca los límites del rango de 15m. Paso 2: ¿hay confirmación envolvente en el límite? Paso 3: ¿acuerdan 15m/5m/1m? Paso 4: riesgo planificado dentro del límite, o ESPERA. " :
-                    "COACH · Step 1: mark the 15m range boundaries. Step 2: engulfing confirmation at the boundary? Step 3: do 15m/5m/1m agree? Step 4: planned risk inside the cap, or WAIT. ") +
+      r.text = (es ? "GUÍA · " + labelText(r.label, es) + " · Paso 1: marca los límites del rango de 15m. Paso 2: ¿hay confirmación envolvente en el límite? Paso 3: ¿acuerdan 15m/5m/1m? Paso 4: riesgo planificado dentro del límite, o ESPERA. " :
+                    "COACH · " + labelText(r.label, es) + " · Step 1: mark the 15m range boundaries. Step 2: engulfing confirmation at the boundary? Step 3: do 15m/5m/1m agree? Step 4: planned risk inside the cap, or WAIT. ") +
         (hasCtx ? "" : (es ? "Sin contexto del simulador no invento el gráfico: abre el ejercicio o descríbeme lo que ves. " :
                             "Without simulator context I will not invent the chart: open the exercise or describe what you see. ")) +
         r.text + (es ? " Tú presionas Confirmar, Esperar o Rechazar — yo nunca opero por ti." :
@@ -400,28 +536,214 @@
         (es ? " Compruébate: ¿puedes explicarlo en una frase y decir qué evidencia lo confirmaría?" :
               " Check yourself: can you explain it in one sentence and name the evidence that would confirm it?");
     }
-    if (!r.followups) r.followups = T[lang].roleChips[role].slice();
+    if (!r.followups) r.followups = topicFollowups(r.topic, lang, role);
     return r;
   }
 
-  /* ---- Voice out (browser TTS; honest fallback) ---- */
-  function pickVoice() {
-    if (!("speechSynthesis" in window)) return null;
-    var male = ["david","christopher","eric","jorge","raul","pablo","daniel","male","masculino"];
-    var female = ["zira","aria","jenny","paulina","lucia","sabina","female","femenina","google espanol","google us english"];
+  /* ---- Voice out + lip-sync (browser TTS; honest fallback) ----
+     No-cost, on-device: device TTS voices only, no keys, no network.
+     Audibility fixes (Dec 20, founder: "no voice"):
+       1. Never cancel()+speak() in the same tick — Android Chrome
+          swallows that utterance. Cancel only when actually speaking,
+          then wait a beat before queueing.
+       2. volume is always 1; rate/pitch stay in a natural band.
+       3. Voices load async: cache + voiceschanged + timed refreshes;
+          pick a same-language voice (male teacher preferred) but
+          audibility beats gender — a wrong-language voice is never
+          forced, and no voice means u.lang lets the device choose.
+       4. Silent-failure watchdog + onerror retry once with the device
+          default voice; after that, an honest on-screen fallback —
+          never silent.
+       5. Autoplay unlock: speech attempted before any user gesture is
+          queued (not dropped) and flushed on the first tap/keypress,
+          with a visible "tap to enable voice" status meanwhile.
+       6. Long answers are chunked (<=180 chars) and a keep-alive
+          resume() defeats Chrome's long-utterance pause bug.
+     Lip-sync: a feathered jaw layer (the teacher's own photo, mouth/
+     chin region) + a soft mouth-opening shade, driven per word.
+     Word timing comes from utterance boundary events when the device
+     reports them; otherwise an honest word-timed estimate from the
+     text and rate. Visemes: closed for m/b/p, wide for e/i, round
+     for o/u, open for a. Idle / listening / thinking / speaking are
+     distinct face states. This is an estimate, labeled as such. */
+  function chunkSpeechText(text, max) {
+    max = max || 180;
+    var sentences = String(text || "").replace(/\s+/g, " ").trim()
+      .split(/(?<=[.!?…])\s+/).filter(Boolean);
+    var chunks = [];
+    sentences.forEach(function (s) {
+      while (s.length > max) {
+        var cut = s.lastIndexOf(", ", max);
+        if (cut < max * 0.4) cut = s.lastIndexOf("; ", max);
+        if (cut < max * 0.4) cut = s.lastIndexOf(" ", max);
+        if (cut <= 0) cut = max;
+        chunks.push(s.slice(0, cut + 1).trim());
+        s = s.slice(cut + 1).trim();
+      }
+      if (s) chunks.push(s);
+    });
+    return chunks.filter(Boolean);
+  }
+  function pickVoiceFrom(voices, lang) {
+    lang = lang === "es" ? "es" : "en";
+    var male = ["david", "christopher", "eric", "guy", "jorge", "raul", "pablo",
+      "diego", "carlos", "daniel", "alex", "fred", "male", "masculino", "hombre"];
+    var female = ["zira", "aria", "jenny", "samantha", "paulina", "lucia",
+      "sabina", "maria", "helena", "female", "femenina", "mujer",
+      "google espanol", "google us english"];
     var best = null, bs = -1e9;
-    speechSynthesis.getVoices().forEach(function (v) {
-      if (!v.lang.toLowerCase().startsWith(state.lang)) return;
-      var s = 0, n = norm(v.name + " " + v.voiceURI);
+    (voices || []).forEach(function (v) {
+      if (!v || !v.lang || v.lang.toLowerCase().indexOf(lang) !== 0) return;
+      var s = 0, n = norm(v.name + " " + (v.voiceURI || ""));
       male.forEach(function (h) { if (n.indexOf(h) >= 0) s += 90; });
       female.forEach(function (h) { if (n.indexOf(h) >= 0) s -= 110; });
+      var vl = v.lang.toLowerCase();
+      if (lang === "es" && (vl === "es-mx" || vl === "es-us")) s += 25;
+      if (lang === "en" && vl === "en-us") s += 25;
+      if (v.localService) s += 8;
+      if (v.default) s += 4;
       if (s > bs) { bs = s; best = v; }
     });
     return best;
   }
+  function visemeForWord(word) {
+    var w = norm(word).replace(/[^a-z]/g, "");
+    if (!w) return { open: 0, width: 0.9, round: 0 };
+    if (/^[mbp]/.test(w)) return { open: 0.07, width: 0.82, round: 0 };
+    var dom = null, i, ch;
+    for (i = 0; i < w.length; i++) { ch = w[i]; if ("aeiou".indexOf(ch) >= 0) { dom = ch; break; } }
+    if (!dom) return { open: 0.35, width: 0.95, round: 0 };
+    if (dom === "a") return { open: 1, width: 0.95, round: 0 };
+    if (dom === "e") return { open: 0.58, width: 1.12, round: 0 };
+    if (dom === "i") return { open: 0.42, width: 1.18, round: 0 };
+    if (dom === "o") return { open: 0.68, width: 0.58, round: 1 };
+    return { open: 0.46, width: 0.48, round: 1 };
+  }
+  function wordSchedule(text, rate) {
+    rate = rate || 1;
+    var words = [], re = /\S+/g, m, t = 0;
+    while ((m = re.exec(String(text || ""))) !== null) {
+      var w = m[0];
+      var ms = Math.min(540, Math.max(175, 135 + w.replace(/[^A-Za-zÀ-ÿ]/g, "").length * 40)) / rate;
+      words.push({ word: w, index: m.index, start: t, ms: ms, viseme: visemeForWord(w) });
+      t += ms;
+      if (/[,;:]$/.test(w)) t += 130 / rate;
+      if (/[.!?…]$/.test(w)) t += 270 / rate;
+    }
+    return { words: words, total: t };
+  }
+
   var statusEl = null, rootEl = null;
   function setStatus(s) { if (statusEl) statusEl.textContent = s; }
+
+  /* Lip-sync faces: every attached teacher photo on the page. */
+  var lipFaces = [];
+  var lip = { raf: 0, seq: 0, words: [], total: 0, t0: 0, rate: 1,
+    boundary: false, cur: -1, wordT0: 0, open: 0, width: 1, round: 0,
+    state: "idle", text: "" };
+  function lipRender(open, width, round) {
+    lipFaces.forEach(function (f) {
+      f.jaw.style.transform = "translateY(" + (open * 2.3).toFixed(2) +
+        "%) scaleY(" + (1 + open * 0.045).toFixed(3) + ")";
+      f.mouth.style.opacity = (open * 0.52).toFixed(3);
+      f.mouth.style.transform = "translate(-50%,-50%) scale(" +
+        (width * (1 - round * 0.38)).toFixed(3) + "," + (0.22 + open).toFixed(3) + ")";
+    });
+  }
+  function setLipState(s) {
+    lip.state = s;
+    lipFaces.forEach(function (f) {
+      f.wrap.dataset.face = s;
+      f.wrap.classList.toggle("mq-speaking", s === "speaking");
+      f.wrap.classList.toggle("mq-listening", s === "listening");
+      f.wrap.classList.toggle("mq-thinking", s === "thinking");
+    });
+    if (s !== "speaking") { lip.open = 0; lipRender(0, 1, 0); }
+  }
+  function lipAttach(img, mx, my) {
+    if (!img || img.dataset.mqLip || typeof document === "undefined") return null;
+    img.dataset.mqLip = "1";
+    var wrap = document.createElement("div");
+    wrap.className = "mq-lipwrap";
+    wrap.dataset.face = lip.state;
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+    img.style.animation = "none";
+    var jaw = document.createElement("img");
+    jaw.className = "mq-jaw"; jaw.alt = ""; jaw.setAttribute("aria-hidden", "true");
+    jaw.src = img.currentSrc || img.src;
+    var mask = "radial-gradient(ellipse 28% 17% at " + mx + "% " + (my + 3) +
+      "%, #000 58%, transparent 98%)";
+    jaw.style.webkitMaskImage = mask; jaw.style.maskImage = mask;
+    jaw.style.transformOrigin = mx + "% " + (my - 8) + "%";
+    var mouth = document.createElement("div");
+    mouth.className = "mq-mouth"; mouth.setAttribute("aria-hidden", "true");
+    mouth.style.left = mx + "%"; mouth.style.top = my + "%";
+    wrap.appendChild(jaw); wrap.appendChild(mouth);
+    var face = { wrap: wrap, img: img, jaw: jaw, mouth: mouth, mx: mx, my: my };
+    lipFaces.push(face);
+    lipRender(lip.open, lip.width, lip.round);
+    return face;
+  }
+  function lipTick(seq) {
+    if (seq !== lip.seq) return;
+    var now = performance.now(), target = { open: 0, width: 1, round: 0 };
+    if (lip.words.length) {
+      var idx, prog;
+      if (lip.boundary && lip.cur >= 0) {
+        idx = lip.cur;
+        prog = Math.min(1, (now - lip.wordT0) / Math.max(120, lip.words[idx].ms));
+      } else {
+        var el = now - lip.t0;
+        if (el > lip.total + 200) { lip.t0 = now; el = 0; }
+        idx = -1;
+        for (var i = 0; i < lip.words.length; i++) {
+          if (el >= lip.words[i].start && el <= lip.words[i].start + lip.words[i].ms) { idx = i; break; }
+        }
+        prog = idx >= 0 ? (el - lip.words[idx].start) / lip.words[idx].ms : 0;
+      }
+      if (idx >= 0) {
+        var v = lip.words[idx].viseme;
+        var env = 0.38 + 0.62 * Math.sin(Math.PI * Math.min(1, Math.max(0, prog)));
+        target = { open: v.open * env, width: v.width, round: v.round };
+      }
+    }
+    lip.open += (target.open - lip.open) * 0.42;
+    lip.width += (target.width - lip.width) * 0.34;
+    lip.round += (target.round - lip.round) * 0.34;
+    lipRender(lip.open, lip.width, lip.round);
+    lip.raf = requestAnimationFrame(function () { lipTick(seq); });
+  }
+  function lipStart(text, rate) {
+    lip.seq++;
+    var sched = wordSchedule(text, rate || 1);
+    lip.words = sched.words; lip.total = sched.total;
+    lip.rate = rate || 1; lip.text = String(text || "");
+    lip.boundary = false; lip.cur = -1; lip.t0 = performance.now();
+    setLipState("speaking");
+    if (lip.raf) cancelAnimationFrame(lip.raf);
+    var seq = lip.seq;
+    lip.raf = requestAnimationFrame(function () { lipTick(seq); });
+  }
+  function lipBoundary(charIndex) {
+    if (!lip.words.length || typeof charIndex !== "number") return;
+    var idx = -1;
+    for (var i = 0; i < lip.words.length; i++) {
+      if (lip.words[i].index <= charIndex) idx = i; else break;
+    }
+    if (idx >= 0 && idx !== lip.cur) {
+      lip.cur = idx; lip.boundary = true; lip.wordT0 = performance.now();
+    }
+  }
+  function lipStop() {
+    lip.seq++;
+    if (lip.raf) cancelAnimationFrame(lip.raf);
+    lip.raf = 0; lip.words = []; lip.cur = -1; lip.boundary = false;
+    lip.open = 0; lipRender(0, 1, 0);
+    if (lip.state === "speaking") setLipState("idle");
+  }
   function setFace(face) {
+    setLipState(face);
     if (!rootEl) return;
     rootEl.dataset.face = face;
     rootEl.classList.toggle("speaking", face === "speaking");
@@ -430,36 +752,202 @@
     var b = rootEl.querySelector(".badge");
     if (b) b.textContent = t().face + " · " + (face === "listening" ? t().listening : face === "speaking" ? t().speaking : face === "thinking" ? t().thinking : t().idle);
   }
-  function speak(text) {
-    if (state.muted || !("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    var v = pickVoice();
-    String(text).split(/(?<=[.!?])\s+/).forEach(function (part) {
-      if (!part.trim()) return;
-      var u = new SpeechSynthesisUtterance(part);
-      u.lang = state.lang === "es" ? "es-MX" : "en-US";
-      if (v) u.voice = v;
-      u.pitch = 0.82; u.rate = (state.lang === "es" ? 0.86 : 0.88) * (state.rate || 1);
-      u.onstart = function () { setStatus(t().speaking); setFace("speaking"); };
-      u.onend = function () {
-        if (!("speechSynthesis" in window) || !speechSynthesis.speaking) {
-          setStatus(t().idle); setFace("idle");
-          if (state.handsFree && !state.muted && window.__mqTeacherListen) setTimeout(window.__mqTeacherListen, 350);
+
+  /* Robust device-TTS speaker shared by every Teacher surface. */
+  var voiceCache = [], voiceUnlocked = false, pendingSpeak = null;
+  var speakSeq = 0, keepAliveTimer = null;
+  function refreshVoices() {
+    try {
+      if (typeof window !== "undefined" && "speechSynthesis" in window)
+        voiceCache = window.speechSynthesis.getVoices() || [];
+    } catch (e) { voiceCache = []; }
+    return voiceCache;
+  }
+  function pickVoiceFor(lang) {
+    return pickVoiceFrom(voiceCache.length ? voiceCache : refreshVoices(), lang);
+  }
+  function pickVoice() { return pickVoiceFor(state.lang); }
+  function clearKeepAlive() {
+    if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+  }
+  function speakCore(text, opts) {
+    opts = opts || {};
+    var lang = opts.lang === "es" ? "es" : (opts.lang === "en" ? "en" : state.lang);
+    if (opts.muted) return false;
+    if (typeof window === "undefined" || !("speechSynthesis" in window) ||
+        typeof SpeechSynthesisUtterance === "undefined") {
+      if (opts.onError) opts.onError("unsupported");
+      return false;
+    }
+    var chunks = chunkSpeechText(text, 180);
+    if (!chunks.length) return false;
+    var ua = (typeof navigator !== "undefined" && navigator.userActivation) || null;
+    if (!voiceUnlocked && ua && !ua.hasBeenActive) {
+      pendingSpeak = { text: text, opts: opts };
+      if (opts.onBlocked) opts.onBlocked();
+      return false;
+    }
+    voiceUnlocked = true;
+    var synth = window.speechSynthesis;
+    var seq = ++speakSeq;
+    clearKeepAlive();
+    var wasSpeaking = synth.speaking || synth.pending;
+    if (wasSpeaking) { try { synth.cancel(); } catch (e) {} }
+    try { if (synth.paused) synth.resume(); } catch (e) {}
+    var rate = Math.min(1.15, Math.max(0.55, opts.rate || (lang === "es" ? 0.92 : 0.95)));
+    var pitch = opts.pitch || 0.86;
+    var retried = false;
+    function queue(usePickedVoice) {
+      if (seq !== speakSeq) return;
+      var picked = usePickedVoice ? pickVoiceFor(lang) : null;
+      var started = false, watchdog = null;
+      chunks.forEach(function (chunk, idx) {
+        var u = new SpeechSynthesisUtterance(chunk);
+        u.volume = 1; u.rate = rate; u.pitch = pitch;
+        if (picked) { u.voice = picked; u.lang = picked.lang; }
+        else u.lang = lang === "es" ? "es-MX" : "en-US";
+        u.onstart = function () {
+          if (seq !== speakSeq) return;
+          started = true; voiceUnlocked = true;
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          lipStart(chunk, rate);
+          if (opts.onStart) opts.onStart(picked, chunk, idx);
+        };
+        u.onboundary = function (ev) {
+          if (seq === speakSeq && ev && typeof ev.charIndex === "number")
+            lipBoundary(ev.charIndex);
+        };
+        u.onend = function () {
+          if (seq !== speakSeq || idx !== chunks.length - 1) return;
+          clearKeepAlive(); lipStop();
+          if (opts.onEnd) opts.onEnd();
+        };
+        u.onerror = function (ev) {
+          if (seq !== speakSeq) return;
+          var err = ev && ev.error ? String(ev.error) : "";
+          if (err === "interrupted" || err === "canceled" || err === "cancelled") return;
+          if (!started && !retried) {
+            retried = true;
+            try { synth.cancel(); } catch (e) {}
+            setTimeout(function () { queue(false); }, 80);
+            return;
+          }
+          clearKeepAlive(); lipStop();
+          if (opts.onError) opts.onError(err || "error");
+        };
+        try { synth.speak(u); } catch (e) {
+          if (!started && !retried) {
+            retried = true;
+            setTimeout(function () { queue(false); }, 80);
+          } else if (opts.onError) opts.onError("speak-failed");
         }
-      };
-      speechSynthesis.speak(u);
+      });
+      keepAliveTimer = setInterval(function () {
+        if (seq !== speakSeq) { clearKeepAlive(); return; }
+        try { if (synth.paused) synth.resume(); } catch (e) {}
+      }, 8000);
+      watchdog = setTimeout(function () {
+        if (seq !== speakSeq || started) return;
+        if (synth.speaking || synth.pending) return;
+        if (!retried) {
+          retried = true;
+          try { synth.cancel(); } catch (e) {}
+          setTimeout(function () { queue(false); }, 80);
+        } else {
+          clearKeepAlive(); lipStop();
+          if (opts.onError) opts.onError("silent");
+        }
+      }, 1700);
+    }
+    if (wasSpeaking) setTimeout(function () { queue(true); }, 80);
+    else queue(true);
+    return true;
+  }
+  function speak(text, opts) {
+    opts = opts || {};
+    if (state.muted && !opts.force) {
+      setStatus(t().mutedNote);
+      return false;
+    }
+    var userOnStart = opts.onStart, userOnEnd = opts.onEnd,
+        userOnError = opts.onError, userOnBlocked = opts.onBlocked;
+    return speakCore(text, {
+      lang: state.lang,
+      rate: (state.lang === "es" ? 0.92 : 0.95) * (state.rate || 1),
+      pitch: 0.86,
+      onStart: function (voice) {
+        setStatus(t().speaking + (voice ? " · " + voice.name : ""));
+        setFace("speaking");
+        if (userOnStart) userOnStart(voice);
+      },
+      onEnd: function () {
+        setStatus(t().idle); setFace("idle");
+        if (userOnEnd) userOnEnd();
+        else if (state.handsFree && !state.muted && window.__mqTeacherListen)
+          setTimeout(window.__mqTeacherListen, 350);
+      },
+      onBlocked: function () {
+        setStatus(t().voiceTap);
+        if (userOnBlocked) userOnBlocked();
+      },
+      onError: function (err) {
+        setStatus(t().voiceNone); setFace("idle");
+        if (userOnError) userOnError(err);
+        else if (state.handsFree && !state.muted && window.__mqTeacherListen)
+          setTimeout(window.__mqTeacherListen, 600);
+      }
     });
   }
   function stopSpeaking() {
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    speakSeq++; pendingSpeak = null; clearKeepAlive();
+    try {
+      if (typeof window !== "undefined" && "speechSynthesis" in window)
+        window.speechSynthesis.cancel();
+    } catch (e) {}
+    lipStop();
     setFace("idle");
     setStatus(t().idle);
+  }
+  if (typeof window !== "undefined" && typeof document !== "undefined") {
+    refreshVoices();
+    if ("speechSynthesis" in window) {
+      try {
+        if (typeof window.speechSynthesis.addEventListener === "function")
+          window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+      } catch (e) {}
+      setTimeout(refreshVoices, 300);
+      setTimeout(refreshVoices, 1200);
+    }
+    var unlockOnGesture = function () {
+      var was = voiceUnlocked;
+      voiceUnlocked = true;
+      refreshVoices();
+      try {
+        if ("speechSynthesis" in window && window.speechSynthesis.paused)
+          window.speechSynthesis.resume();
+      } catch (e) {}
+      if (!was && pendingSpeak) {
+        var p = pendingSpeak; pendingSpeak = null;
+        speakCore(p.text, p.opts);
+      }
+    };
+    document.addEventListener("pointerdown", unlockOnGesture, true);
+    document.addEventListener("keydown", unlockOnGesture, true);
+    window.MQTeacherVoice = {
+      speak: speakCore, stop: stopSpeaking,
+      lipStart: lipStart, lipStop: lipStop, lipBoundary: lipBoundary,
+      setState: setLipState, attach: lipAttach,
+      refreshVoices: refreshVoices, pickVoiceFor: pickVoiceFor,
+      isUnlocked: function () { return voiceUnlocked; },
+      chunkSpeechText: chunkSpeechText, version: "lipsync-voice-dec20"
+    };
   }
 
   /* ---- Floating tile UI (~1.5in corner avatar, sway, draggable) ---- */
   function build() {
     if (document.getElementById("mq-teacher")) return;
     var base = (document.currentScript && document.currentScript.src || "").replace(/assets\/teacher-widget\.js.*$/, "");
+    state.awake = false; state.handsFree = false; /* one tap wakes, every session */
     state.page = detectPageContext(location.pathname + location.search);
     if (state.page.langHint) state.lang = state.page.langHint;
     var css = document.createElement("style");
@@ -492,7 +980,34 @@
       "#mq-teacher video{width:100%;max-height:150px;object-fit:cover;border-radius:10px;background:#000}" +
       "#mq-teacher button[aria-pressed=true]{background:#7fd4ff;color:#111}" +
       "@media (prefers-reduced-motion:reduce){#mq-teacher .tile img{animation:none!important;transform:none}}" +
-      "#mq-teacher .log p{margin:.4em 0}@media(max-width:480px){#mq-teacher .tile{width:112px;height:112px}}";
+      "#mq-teacher .log p{margin:.4em 0}@media(max-width:480px){#mq-teacher .tile{width:112px;height:112px}}" +
+      /* Lip-sync layers on every Teacher photo (floating, training,
+         studio, platform). Jaw = teacher's own mouth/chin region,
+         feather-masked; mouth = soft opening shade. */
+      ".mq-lipwrap{position:relative;overflow:hidden;transform-origin:50% 85%;animation:mqLipSway 7s ease-in-out infinite;will-change:transform}" +
+      "@keyframes mqLipSway{0%,100%{transform:translate(-3px,0) rotate(-1.1deg) scale(1.03)}50%{transform:translate(3px,-2px) rotate(1.1deg) scale(1.03)}}" +
+      ".mq-lipwrap>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}" +
+      ".mq-lipwrap .mq-jaw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none;will-change:transform}" +
+      ".mq-lipwrap .mq-mouth{position:absolute;width:17%;height:7.5%;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:multiply;background:radial-gradient(ellipse at center,rgba(74,22,18,.92) 0%,rgba(96,34,28,.55) 55%,transparent 78%);transform:translate(-50%,-50%) scale(1,.22)}" +
+      ".mq-lipwrap.mq-speaking{animation-duration:3.4s}" +
+      ".mq-lipwrap.mq-listening{filter:brightness(1.07) saturate(1.12)}" +
+      ".mq-lipwrap.mq-thinking{filter:brightness(.93) saturate(.92)}" +
+      "#mq-teacher .tile .mq-lipwrap{position:absolute;inset:0}" +
+      "#mq-teacher .badge{bottom:2px;font-size:9px;opacity:.94;z-index:3}" +
+      "#avatarRow .mq-lipwrap>img{width:100%!important;height:100%!important;border:0!important;box-shadow:none!important;animation:none!important}" +
+      "#mqSim .teacher-rail .mq-lipwrap>img{width:100%!important;height:100%!important;margin:0!important;border:0!important;animation:none!important}" +
+      "#avatarRow .mq-lipwrap{width:144px;height:144px;flex:0 0 144px;border-radius:50%;border:3px solid var(--acc,#d4af37);box-shadow:0 16px 44px rgba(0,0,0,.6)}" +
+      "@media(max-width:560px){#avatarRow .mq-lipwrap{width:104px;height:104px;flex-basis:104px}}" +
+      "@media(max-width:420px){#avatarRow .mq-lipwrap{width:72px;height:72px;flex-basis:72px}}" +
+      ".teacher .frame .mq-lipwrap{width:100%}" +
+      ".teacher .frame .mq-lipwrap>img{height:auto;aspect-ratio:4/4.55}" +
+      "#avatarBox .mq-lipwrap{width:118px;flex:0 0 118px;border-radius:12px;border:1px solid #24272d}" +
+      "#avatarBox .mq-lipwrap>img{height:auto;aspect-ratio:2/3}" +
+      "#mqSim .teacher-rail .mq-lipwrap{width:144px;height:144px;max-width:100%;border-radius:4px;margin:0 auto 10px;border:1px solid #24272d}" +
+      "@media(max-width:760px){#mqSim .teacher-rail .mq-lipwrap{width:96px;height:96px;margin:0}}" +
+      "#mq-teacher .chipsLabel{font-size:11px;color:#9a937e;margin:8px 0 2px}" +
+      "#mq-teacher .voiceNote{font-size:11px;color:#cfc9b8;margin:4px 0}" +
+      "@media (prefers-reduced-motion:reduce){.mq-lipwrap{animation:none!important;transform:none}}";
     document.head.appendChild(css);
     var root = document.createElement("div");
     root.id = "mq-teacher"; rootEl = root;
@@ -500,14 +1015,16 @@
       '<div class="panel" role="dialog" aria-label="M&Q Teacher">' +
       '<video id="mq-video" controls playsinline preload="metadata" poster="' + base + 'gv2-en.jpg" src="' + base + 'professor-greeting-v2-EN.mp4"></video>' +
       '<div class="mode" id="mq-mode"></div><div class="ctx" id="mq-ctx"></div>' +
+      '<div><button id="mq-voice" style="width:100%"></button></div>' +
+      '<div class="voiceNote" id="mq-voiceNote" aria-live="polite"></div>' +
       '<div class="tabs" role="tablist"><button role="tab" data-role="lesson"></button><button role="tab" data-role="coach"></button><button role="tab" data-role="research"></button></div>' +
       '<div class="roleDesc" id="mq-roleDesc"></div>' +
       '<div class="log" id="mq-log" aria-live="polite"></div>' +
-      '<div id="mq-chips"></div>' +
       '<label class="mode" id="mq-status"></label>' +
       '<input id="mq-q" type="text" autocomplete="off">' +
       '<div><button id="mq-ask"></button><button class="ghost" id="mq-mic"></button>' +
       '<button class="ghost" id="mq-stop"></button><button class="ghost" id="mq-lang">ES</button></div>' +
+      '<div class="chipsLabel" id="mq-chipsLabel"></div><div id="mq-chips"></div>' +
       '<div><button class="ghost" id="mq-repeat"></button><button class="ghost" id="mq-slower"></button>' +
       '<button class="ghost" id="mq-hands" aria-pressed="false"></button></div>' +
       '<div><button id="mq-sim" style="width:100%"></button></div>' +
@@ -551,7 +1068,13 @@
       var vid = root.querySelector("#mq-video");
       var wantSrc = base + (state.lang === "es" ? "professor-greeting-v2-ES.mp4" : "professor-greeting-v2-EN.mp4");
       if (vid && vid.getAttribute("src") !== wantSrc) vid.setAttribute("src", wantSrc);
-      input.placeholder = t().ask; setStatus(t().idle);
+      input.placeholder = t().ask;
+      root.querySelector("#mq-voice").textContent = voiceUnlocked ? t().voiceReady : t().voiceBtn;
+      var vn = root.querySelector("#mq-voiceNote");
+      var pv = pickVoice();
+      vn.textContent = t().lipNote + (pv ? " " + (state.lang === "es" ? "Voz: " : "Voice: ") + pv.name + "." : "");
+      root.querySelector("#mq-chipsLabel").textContent = t().chipsLabel;
+      if (!root.dataset.face || root.dataset.face === "idle") setStatus(state.awake ? t().awake : t().idle);
       var chips = root.querySelector("#mq-chips");
       chips.innerHTML = "";
       (state.followups && state.followups.length ? state.followups : t().roleChips[state.role]).forEach(function (label) {
@@ -601,14 +1124,19 @@
         });
     }
     function ask(q) {
-      q = String(q || "").trim(); if (!q) return;
+      q = String(q || "").trim();
+      if (!q) { say(state.lang === "es" ? "Te escucho. Pregúntame lo que sea de la Universidad — por ejemplo, «explica VWAP» o «módulo 3»." :
+        "I am listening. Ask me anything about the University — for example, \"explain VWAP\" or \"module 3\"."); return; }
       state.history.push({ role: "student", text: q }); persist(); render();
       setFace("thinking"); setStatus(t().thinking);
       var ctx = Object.assign({}, state.context || {}, { pageContext: state.page, history: state.history, role: state.role, lastTopic: state.lastTopic });
       var r = answerQuestion(q, ctx, state.lang);
       if (r.topic) state.lastTopic = r.topic;
       if (r.followups) state.followups = r.followups;
-      if (r.action === "stop") { state.handsFree = false; stopSpeaking(); say(r.text); return; }
+      if (r.action === "lang-es" || r.action === "lang-en") {
+        state.lang = r.action === "lang-es" ? "es" : "en"; persist(); render(); say(r.text); return;
+      }
+      if (r.action === "stop") { sleepTeacher(false); say(r.text); return; }
       if (r.action === "slower") { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); say(lastTeacherText()); return; }
       if (r.action === "handsfree") { state.handsFree = !state.handsFree; persist(); render(); say(r.text); return; }
       tryGateway(q, r);
@@ -623,9 +1151,33 @@
       else location.href = base + "training-mode.html";
     }
     var tile = root.querySelector("#mq-tile");
+    /* One tap wakes the Teacher: panel opens, he greets out loud with
+       lip-sync, then listens hands-free — no extra button. Tapping
+       the picture again (or Stop) puts him to sleep. */
+    function wakeTeacher() {
+      state.awake = true; state.handsFree = true; state.muted = false;
+      root.classList.add("open"); persist(); render();
+      state.history.push({ role: "teacher", teacherRole: state.role, text: t().wake });
+      state.history = state.history.slice(-30); persist(); render();
+      speak(t().wake, { force: true,
+        onEnd: function () { if (state.awake && state.handsFree) setTimeout(listen, 300); },
+        onError: function () { setStatus(t().voiceNone); if (state.awake) setTimeout(listen, 300); },
+        onBlocked: function () { setStatus(t().voiceTap); }
+      });
+    }
+    function sleepTeacher(closePanel) {
+      state.awake = false; state.handsFree = false;
+      if (recognizer) { try { recognizer.abort(); } catch (e) {} recognizer = null; }
+      stopSpeaking();
+      if (closePanel) root.classList.remove("open");
+      persist(); render(); setStatus(t().asleep); setFace("idle");
+    }
+    window.__mqTeacherWake = wakeTeacher;
+    window.__mqTeacherSleep = sleepTeacher;
     tile.addEventListener("click", function () {
-      root.classList.toggle("open");
-      if (root.classList.contains("open") && !state.history.length) say(t().greeting);
+      if (drag && drag.moved) return;
+      if (state.awake && root.classList.contains("open")) sleepTeacher(true);
+      else wakeTeacher();
     });
     tile.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tile.click(); } });
     var drag = null;
@@ -640,52 +1192,114 @@
     tile.addEventListener("click", function (e) { if (drag && drag.moved) e.stopImmediatePropagation(); }, true);
     root.querySelector("#mq-ask").onclick = function () { ask(input.value); input.value = ""; };
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") root.querySelector("#mq-ask").click(); });
-    root.querySelector("#mq-stop").onclick = function () { state.handsFree = false; persist(); render(); stopSpeaking(); };
+    root.querySelector("#mq-stop").onclick = function () { sleepTeacher(false); };
     root.querySelectorAll(".tabs button").forEach(function (b) {
       b.onclick = function () { state.role = b.dataset.role; state.followups = null; persist(); render(); say(t().roles[state.role] + " — " + t().roleDesc[state.role]); };
     });
     root.querySelector("#mq-repeat").onclick = function () { speak(lastTeacherText()); };
     root.querySelector("#mq-slower").onclick = function () { state.rate = Math.max(0.6, (state.rate || 1) * 0.8); persist(); speak(lastTeacherText()); };
     root.querySelector("#mq-hands").onclick = function () {
-      state.handsFree = !state.handsFree; persist(); render();
+      state.handsFree = !state.handsFree;
+      if (state.handsFree) state.awake = true;
+      persist(); render();
       if (state.handsFree) listen();
+      else if (recognizer) { try { recognizer.abort(); } catch (e) {} recognizer = null; setFace("idle"); }
     };
     root.querySelector("#mq-sim").onclick = function () { ask(state.lang === "es" ? "Maestro, llévame al simulador" : "Teacher, take me to the simulator"); };
     root.querySelector("#mq-trader").onclick = function () {
       say(twoIntelligences(state.lang === "es"));
       persist(); location.href = base + "training-mode.html#p-real-dashboard";
     };
-    root.querySelector("#mq-lang").onclick = function () { state.lang = state.lang === "en" ? "es" : "en"; persist(); render(); };
-    root.querySelector("#mq-mute").onclick = function () { state.muted = !state.muted; if (state.muted) stopSpeaking(); persist(); render(); };
+    root.querySelector("#mq-lang").onclick = function () {
+      state.lang = state.lang === "en" ? "es" : "en"; persist(); render();
+      say(state.lang === "es" ? "Seguimos en español. Te escucho." : "We continue in English. I am listening.");
+    };
+    root.querySelector("#mq-voice").onclick = function () {
+      state.muted = false; persist(); render();
+      speak(t().wake, { force: true,
+        onEnd: function () { if (state.awake && state.handsFree) setTimeout(listen, 300); } });
+    };
+    root.querySelector("#mq-mute").onclick = function () {
+      state.muted = !state.muted;
+      if (state.muted) { state.handsFree = false; stopSpeaking(); }
+      persist(); render();
+      if (!state.muted) speak(t().wake, { force: true });
+    };
     root.querySelector("#mq-min").onclick = function () { root.classList.toggle("min"); };
     root.querySelector("#mq-hide").onclick = function () { root.classList.remove("open"); };
+    var recognizer = null;
     function listen() {
+      if (!state.awake && !state.handsFree) return;
       stopSpeaking(); /* interrupt: student voice wins */
       var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!R) { state.handsFree = false; persist(); render(); say(t().unsupportedMic); input.focus(); return; }
-      var r = new R(); r.lang = state.lang === "es" ? "es-MX" : "en-US"; r.interimResults = false;
+      if (!R) {
+        state.handsFree = false; persist(); render();
+        say(t().unsupportedMic); input.focus(); return;
+      }
+      if (recognizer) { try { recognizer.abort(); } catch (e) {} }
+      var r = new R(); recognizer = r;
+      r.lang = state.lang === "es" ? "es-MX" : "en-US";
+      r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
       setStatus(t().listening); setFace("listening");
-      r.onresult = function (e) { setFace("thinking"); ask(e.results[0][0].transcript); };
-      r.onerror = function (e) {
-        setFace("idle"); setStatus(t().idle);
-        if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) {
-          state.handsFree = false; persist(); render(); say(t().micDenied); input.focus();
+      var gotFinal = false;
+      r.onresult = function (e) {
+        var interim = "", finalText = "";
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+          else interim += e.results[i][0].transcript;
+        }
+        if (interim) input.value = interim;
+        if (finalText.trim()) {
+          gotFinal = true; input.value = "";
+          setFace("thinking"); setStatus(t().thinking);
+          ask(finalText.trim());
         }
       };
-      r.onend = function () { if (root.dataset.face === "listening") { setFace("idle"); setStatus(t().idle); } };
-      try { r.start(); } catch (e) { setFace("idle"); say(t().unsupportedMic); input.focus(); }
+      r.onerror = function (e) {
+        if (recognizer === r) recognizer = null;
+        var err = e && e.error ? String(e.error) : "";
+        if (err === "not-allowed" || err === "service-not-allowed") {
+          state.handsFree = false; persist(); render();
+          say(t().micDenied); input.focus();
+        } else if (err === "no-speech" && state.awake && state.handsFree) {
+          setTimeout(function () { if (state.awake && state.handsFree && !gotFinal) listen(); }, 600);
+        } else if (err !== "aborted") {
+          setFace("idle"); setStatus(t().idle);
+          if (state.awake && state.handsFree)
+            setTimeout(function () { if (state.awake && state.handsFree) listen(); }, 900);
+        }
+      };
+      r.onend = function () {
+        if (recognizer === r) recognizer = null;
+        if (!gotFinal && root.dataset.face === "listening") { setFace("idle"); setStatus(state.awake ? t().awake : t().idle); }
+      };
+      try { r.start(); } catch (e) {
+        recognizer = null; setFace("idle");
+        say(t().unsupportedMic); input.focus();
+      }
     }
     window.__mqTeacherListen = listen;
     root.querySelector("#mq-mic").onclick = listen;
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = function () {};
     render(); persist(); setFace("idle");
+    /* Attach lip-sync to every Teacher photo on this page. Mouth
+       coordinates measured on gv2-en.jpg (mouth center ~48% x, 50% y
+       of the full portrait); square cover-crops show the top 2/3, so
+       the mouth sits at ~75% height there; studio frame ~66%. */
+    lipAttach(root.querySelector("#mq-tile img"), 48, 75);
+    lipAttach(document.getElementById("avatar"), 48, 75);
+    var studioImg = document.querySelector(".teacher .frame img");
+    if (studioImg) lipAttach(studioImg, 48, 66);
+    lipAttach(document.getElementById("profAvatar"), 48, 50);
+    var railImg = document.querySelector("#mqSim .teacher-rail img");
+    if (railImg) lipAttach(railImg, 48, 75);
     window.MQTeacher = {
       setContext: function (ctx) { state.context = ctx; persist(); render(); },
       getContext: function () { return state.context; },
       setLesson: function (lesson, phase) { state.lesson = lesson; state.phase = phase; persist(); render(); },
       setLanguage: function (lang) { if (lang === "en" || lang === "es") { state.lang = lang; persist(); render(); } },
       getPageContext: function () { return state.page; },
-      ask: ask, say: say, stop: stopSpeaking, listen: listen,
+      ask: ask, say: say, stop: stopSpeaking, listen: listen, wake: wakeTeacher, sleep: sleepTeacher,
       setRole: function (role) { if (["lesson", "coach", "research"].indexOf(role) >= 0) { state.role = role; state.followups = null; persist(); render(); } },
       getRole: function () { return state.role; },
       mode: "scripted-fallback",
@@ -694,7 +1308,7 @@
     };
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS };
+    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS, chunkSpeechText: chunkSpeechText, pickVoiceFrom: pickVoiceFrom, visemeForWord: visemeForWord, wordSchedule: wordSchedule, topicFollowups: topicFollowups };
     return;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();

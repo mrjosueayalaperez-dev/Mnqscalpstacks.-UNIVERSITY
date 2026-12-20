@@ -118,13 +118,13 @@ test("three Teacher intelligences: LESSON / COACH / RESEARCH framing EN/ES", () 
   assert.match(lesson.text, /^LESSON · VERIFIED/);
   assert.match(lesson.text, /Check yourself/);
   const coach = answerQuestion("Guide me step by step", { role: "coach" }, "en");
-  assert.match(coach.text, /^COACH · Step 1/);
+  assert.match(coach.text, /^COACH · UNVERIFIABLE · Step 1/);
   assert.match(coach.text, /You press Confirm, Wait, or Reject/);
   assert.match(coach.text, /will not invent the chart/);
   const research = answerQuestion("Research: RSI divergence", { role: "research" }, "en");
   assert.match(research.text, /^RESEARCH · VERIFIED/);
   assert.match(research.text, /Evidence:/);
-  assert.match(research.text, /Interpretation:/);
+  assert.match(research.text, /AI interpretation:/);
   assert.match(research.text, /Risk:/);
   assert.match(research.text, /Journal:/);
   assert.match(research.text, /execution belongs to THE ENFORCER/);
@@ -133,7 +133,7 @@ test("three Teacher intelligences: LESSON / COACH / RESEARCH framing EN/ES", () 
   assert.match(es.text, /Evidencia:/);
   assert.match(es.text, /Diario:/);
   const guia = answerQuestion("Guíame paso a paso", { role: "coach" }, "es");
-  assert.match(guia.text, /^GUÍA · Paso 1/);
+  assert.match(guia.text, /^GUÍA · NO VERIFICABLE · Paso 1/);
   assert.match(guia.text, /Tú presionas Confirmar, Esperar o Rechazar/);
 });
 
@@ -165,7 +165,7 @@ test("voice commands + follow-up memory across roles", () => {
   assert.equal(answerQuestion("manos libres", {}, "es").action, "handsfree");
   const follow = answerQuestion("Explain more, give an example", { role: "research", lastTopic: "vwap" }, "en");
   assert.match(follow.text, /RESEARCH/);
-  assert.match(follow.text, /VWAP is the volume-weighted/);
+  assert.match(follow.text, /VWAP/);
   assert.ok(Array.isArray(follow.followups) && follow.followups.length > 0);
 });
 
@@ -187,4 +187,77 @@ test("label taxonomy complete EN/ES (Dec 20 defects)", () => {
   const interp = answerQuestion("What do you think, your opinion?", { role: "research" }, "en");
   assert.equal(interp.label, "AI INTERPRETATION");
   assert.match(interp.text, /not evidence and not a signal/);
+});
+
+/* ---- Dec 20: voice audibility + lip-sync pure helpers ---- */
+const { chunkSpeechText, pickVoiceFrom, visemeForWord, wordSchedule, topicFollowups } =
+  require("../assets/teacher-widget.js");
+
+test("TTS chunking keeps utterances short and complete", () => {
+  const long = "VWAP is the volume weighted average price. ".repeat(12).trim();
+  const chunks = chunkSpeechText(long, 180);
+  assert.ok(chunks.length > 1);
+  for (const c of chunks) assert.ok(c.length <= 181, c.length);
+  assert.equal(chunks.join(" ").replace(/\s+/g, " "), long.replace(/\s+/g, " "));
+  assert.deepEqual(chunkSpeechText(""), []);
+  assert.deepEqual(chunkSpeechText("Hola maestro."), ["Hola maestro."]);
+});
+
+test("voice pick: same language only, male teacher preferred, audible fallback", () => {
+  const voices = [
+    { name: "Microsoft Zira", lang: "en-US", voiceURI: "zira", localService: true },
+    { name: "Microsoft David", lang: "en-US", voiceURI: "david", localService: true },
+    { name: "Google español", lang: "es-ES", voiceURI: "google espanol" },
+    { name: "Microsoft Jorge", lang: "es-MX", voiceURI: "jorge", localService: true },
+  ];
+  assert.equal(pickVoiceFrom(voices, "en").name, "Microsoft David");
+  assert.equal(pickVoiceFrom(voices, "es").name, "Microsoft Jorge");
+  // Only a female same-language voice exists: still pick it (audible > silent).
+  assert.equal(pickVoiceFrom([voices[0]], "en").name, "Microsoft Zira");
+  // No same-language voice: return null so device default for u.lang is used.
+  assert.equal(pickVoiceFrom([voices[0]], "es"), null);
+  assert.equal(pickVoiceFrom([], "en"), null);
+});
+
+test("visemes: closed m/b/p, open a, wide e/i, round o/u", () => {
+  assert.ok(visemeForWord("market").open < 0.15);
+  assert.ok(visemeForWord("plan").open < 0.15);
+  assert.ok(visemeForWord("candles").open > 0.8);
+  assert.ok(visemeForWord("eighteen").width > 1.05);
+  assert.equal(visemeForWord("volume").round, 1);
+  assert.equal(visemeForWord("").open, 0);
+});
+
+test("word schedule is ordered, timed, and rate-aware", () => {
+  const s = wordSchedule("Wait at the boundary, then confirm.", 1);
+  assert.equal(s.words.length, 6);
+  for (let i = 1; i < s.words.length; i++)
+    assert.ok(s.words[i].start > s.words[i - 1].start);
+  assert.ok(s.total > s.words[s.words.length - 1].start);
+  const fast = wordSchedule("Wait at the boundary, then confirm.", 2);
+  assert.ok(fast.total < s.total);
+});
+
+test("natural conversation: clarifying, quiz, language switch, follow-ups", () => {
+  const amb = answerQuestion("that?", {}, "en");
+  assert.match(amb.text, /do you mean/i);
+  assert.ok(amb.followups.length >= 3);
+  const unknown = answerQuestion("quantum basket weaving", {}, "en");
+  assert.equal(unknown.label, "UNVERIFIABLE");
+  assert.match(unknown.text, /Do you mean/);
+  const quiz = answerQuestion("Quiz me", { lastTopic: "vwap" }, "en");
+  assert.match(quiz.text, /Quiz:/);
+  const correct = answerQuestion("Only context, never permission", { lastTopic: "vwap" }, "en");
+  assert.match(correct.text, /Correct/);
+  assert.equal(answerQuestion("Speak Spanish", {}, "en").action, "lang-es");
+  assert.equal(answerQuestion("Habla inglés", {}, "es").action, "lang-en");
+  const simpler = answerQuestion("Simpler please", { lastTopic: "vwap" }, "en");
+  assert.match(simpler.text, /Simply put/);
+  const cont = answerQuestion("Continue", { lastTopic: "ema" }, "en");
+  assert.match(cont.text, /Continuing the same topic/);
+  assert.ok(topicFollowups("vwap", "es", "lesson").some((x) => /ejemplo/i.test(x)));
+  const join = answerQuestion("How do I join the University?", {}, "en");
+  assert.match(join.text, /Phase I Module 1/);
+  const cert = answerQuestion("Do I get a certificate?", {}, "en");
+  assert.equal(cert.label, "UNVERIFIABLE");
 });

@@ -735,6 +735,7 @@ function clearSpeechTimers(){
 function finishSpeech(seq){
   if(seq!==speechSeq)return;
   clearSpeechTimers();currentSpeech=null;
+  if(window.MQTeacherVoice)window.MQTeacherVoice.lipStop();
   $("teacherCard").classList.remove("speaking");
   $("teacherStatus").textContent=t().ready;
 }
@@ -769,9 +770,11 @@ function speak(text,allowRetry){
       u.onstart=function(){
         if(seq!==speechSeq)return;
         state.started=true;setVoiceUnlocked(true);
+        if(window.MQTeacherVoice)window.MQTeacherVoice.lipStart(chunk,.95);
         $("teacherCard").classList.add("speaking");
         $("teacherStatus").textContent=t().speaking;
       };
+      u.onboundary=function(ev){if(window.MQTeacherVoice&&ev&&typeof ev.charIndex==="number")window.MQTeacherVoice.lipBoundary(ev.charIndex)};
       u.onend=function(){if(idx===chunks.length-1)finishSpeech(seq)};
       u.onerror=function(ev){
         if(seq!==speechSeq)return;
@@ -815,6 +818,7 @@ function unlockVoice(){
 }
 function stopSpeak(){
   speechSeq++;clearSpeechTimers();currentSpeech=null;
+  if(window.MQTeacherVoice)window.MQTeacherVoice.lipStop();
   if("speechSynthesis" in window)window.speechSynthesis.cancel();
   $("teacherCard").classList.remove("speaking");
   $("teacherStatus").textContent=t().ready;
@@ -947,13 +951,14 @@ $("micBtn").onclick=function(){
   if(!SR){$("lessonBody").textContent=t().micNo;speak(t().micNo);return}
   var r=new SR();r.lang=lang==="es"?"es-US":"en-US";r.interimResults=false;
   $("teacherStatus").textContent=t().listening;
-  $("teacherCard").classList.add("speaking");
+  if(window.MQTeacherVoice)window.MQTeacherVoice.setState("listening");
   r.onresult=function(e){
     $("askInput").value=e.results[0][0].transcript;
-    $("teacherCard").classList.remove("speaking");$("teacherStatus").textContent=t().ready;
+    if(window.MQTeacherVoice)window.MQTeacherVoice.setState("thinking");
+    $("teacherStatus").textContent=t().ready;
     ask();
   };
-  r.onerror=r.onend=function(){$("teacherCard").classList.remove("speaking");$("teacherStatus").textContent=t().ready};
+  r.onerror=r.onend=function(){if(window.MQTeacherVoice)window.MQTeacherVoice.setState("idle");$("teacherCard").classList.remove("speaking");$("teacherStatus").textContent=t().ready};
   r.start();
 };
 
