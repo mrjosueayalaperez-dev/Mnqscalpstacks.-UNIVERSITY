@@ -48,6 +48,22 @@
    Suggestion chips rotate and are secondary: ask anything, in your
    own words, by voice or text. Each mode (LESSON / COACH / RESEARCH)
    carries 12+ contextual actions, rotating — never only 3 choices.
+   Advanced reasoning v2 (Dec 20, founder: "still the same — make it
+   more advanced"): a scripted reasoning engine over the same verified
+   curriculum — multi-step teach (1 Concept -> 2 simulated Example ->
+   3 Check yourself), generalized compare / why / how for any two
+   known topics, follow-ups that remember the thread ("why does that
+   matter?", "compare it with RSI", "how do I practice that?",
+   "another example"), and a personalized study plan built from the
+   student's local profile (weak topics, modules seen, level, quiz
+   and journal outcomes). Concise first: the spoken answer is the
+   short verdict; the steps live on screen. Still honestly SCRIPTED:
+   no gateway is configured, no paid service, no key — the gateway
+   request shape (buildGatewayRequest) is structured and ready for a
+   future founder-approved server, with this engine as fallback.
+   Distinct Teacher voice: warm male profile EN/ES (lower pitch,
+   measured rate, robust same-language male-voice selection with
+   audible fallback) — the Teacher's own voice, not THE ENFORCER's.
    Safe learning loop (Dec 20): per-student browser-local profile
    (language, level, progress, weak topics, quiz/journal outcomes,
    feedback, corrections) scoped to this browser profile only; it
@@ -195,14 +211,16 @@
       "Strategy A or Strategy B?", "Why do we wait at the boundary?", "What is DOM depth?",
       "Teach me journaling", "What times does the session run?", "I keep chasing — help",
       "Module 5 in simple words", "What is gamma, honestly?", "Long vs short, explained",
-      "What should I study next?"],
+      "What should I study next?", "Teach me VWAP step by step", "Compare VWAP and RSI",
+      "Why does risk matter?", "My personalized study plan"],
     es: ["¿Qué te puedo preguntar?", "Explica VWAP como principiante", "EMA 8 vs EMA 21 — ¿qué cambia?",
       "¿Cuáles son las Seis Puertas?", "¿Cuánto vale un movimiento de 10 puntos en MNQ?", "Hazme un plan de estudio",
       "¿Qué es un tick?", "Hazme una pregunta de riesgo", "¿Cómo funciona el Modo de Entrenamiento?", "¿Qué es el deslizamiento?",
       "¿Estrategia A o Estrategia B?", "¿Por qué esperamos en el límite?", "¿Qué es la profundidad DOM?",
       "Enséñame el diario", "¿A qué hora es la sesión?", "Sigo persiguiendo el precio — ayuda",
       "Módulo 5 en palabras simples", "¿Qué es gamma, con honestidad?", "Largo vs corto, explicado",
-      "¿Qué debo estudiar después?"]
+      "¿Qué debo estudiar después?", "Enséñame VWAP paso a paso", "Compara VWAP y RSI",
+      "¿Por qué importa el riesgo?", "Mi plan de estudio personalizado"]
   };
   function rotatingChips(lang, count, role) {
     var pool = SUGGESTIONS[lang === "es" ? "es" : "en"];
@@ -221,34 +239,40 @@
         "Teach me journaling", "What is a tick?", "EMA 8 vs EMA 21 — what changes?",
         "Make me a study plan", "Quiz me on risk", "What should I study next?",
         "Long vs short, explained", "What is slippage?", "Explain the curriculum deeply",
-        "What are my weak topics?", "Remember: I am a beginner"],
+        "What are my weak topics?", "Remember: I am a beginner",
+        "Teach me VWAP step by step", "Compare VWAP and RSI", "My personalized study plan"],
       coach: ["Guide me step by step", "Why do we wait at the boundary?", "Confirm, wait, or reject?",
         "Take me to the simulator", "How does Training Mode work?", "What do I journal after a WAIT?",
         "I keep chasing — help", "Check my risk: 20-point stop", "What times does the session run?",
         "Quiz me on Strategy B", "What should I practice next?", "Explain my last decision framework",
-        "What are my weak topics?", "Helpful"],
+        "What are my weak topics?", "Helpful",
+        "Why does risk matter?", "How do I practice that?"],
       research: ["Research: bubbles and big trades", "Research: RSI divergence", "Research: gamma",
         "Research: position sizing", "Research: DOM depth", "Research: VWAP anchor evidence",
         "Research: EMA crosses", "Research: session volume", "Research: options greeks",
         "Research: news events and spreads", "Research: drawdown and expectancy",
-        "Research: trend vs range", "What can I ask you?", "Not helpful"]
+        "Research: trend vs range", "What can I ask you?", "Not helpful",
+        "Compare DOM and VWAP", "Why does gamma matter?"]
     },
     es: {
       lesson: ["Explica VWAP como principiante", "Módulo 5 en palabras simples", "¿Cuáles son las Seis Puertas?",
         "Enséñame el diario", "¿Qué es un tick?", "EMA 8 vs EMA 21 — ¿qué cambia?",
         "Hazme un plan de estudio", "Hazme una pregunta de riesgo", "¿Qué debo estudiar después?",
         "Largo vs corto, explicado", "¿Qué es el deslizamiento?", "Explica el currículo a fondo",
-        "¿Cuáles son mis temas débiles?", "Recuerda: soy principiante"],
+        "¿Cuáles son mis temas débiles?", "Recuerda: soy principiante",
+        "Enséñame VWAP paso a paso", "Compara VWAP y RSI", "Mi plan de estudio personalizado"],
       coach: ["Guíame paso a paso", "¿Por qué esperamos en el límite?", "¿Confirmar, esperar o rechazar?",
         "Llévame al simulador", "¿Cómo funciona el Modo de Entrenamiento?", "¿Qué registro después de un ESPERA?",
         "Sigo persiguiendo el precio — ayuda", "Revisa mi riesgo: stop de 20 puntos", "¿A qué hora es la sesión?",
         "Hazme una pregunta de Estrategia B", "¿Qué debo practicar después?", "Explica mi marco de decisión",
-        "¿Cuáles son mis temas débiles?", "Útil"],
+        "¿Cuáles son mis temas débiles?", "Útil",
+        "¿Por qué importa el riesgo?", "¿Cómo practico eso?"],
       research: ["Investiga: burbujas y operaciones grandes", "Investiga: divergencia RSI", "Investiga: gamma",
         "Investiga: tamaño de posición", "Investiga: profundidad DOM", "Investiga: evidencia del ancla VWAP",
         "Investiga: cruces EMA", "Investiga: volumen de sesión", "Investiga: griegas de opciones",
         "Investiga: noticias y spreads", "Investiga: drawdown y expectativa",
-        "Investiga: tendencia vs rango", "¿Qué te puedo preguntar?", "No útil"]
+        "Investiga: tendencia vs rango", "¿Qué te puedo preguntar?", "No útil",
+        "Compara DOM y VWAP", "¿Por qué importa gamma?"]
     }
   };
 
@@ -333,7 +357,7 @@
 
     /* Guardrails first: live price / signal / personal advice. */
     if (/(current price|price of mnq|precio actual|precio del mnq|where is mnq|donde esta el mnq|live quote|cotizacion en vivo)/.test(q) ||
-        /(should i (buy|sell|long|short|enter|trade)|debo (comprar|vender|entrar|operar)|give me a signal|dame una senal|signal now|senal ahora|buy or sell|comprar o vender)/.test(q)) {
+        /(should i (buy|sell|long|short|enter|trade)|debo (comprar|vender|entrar|operar)|(buy|sell|enter|exit) (now|here|today)|compra ahora|vende ahora|entra ahora|give me a signal|dame una senal|signal now|senal ahora|buy or sell|comprar o vender)/.test(q)) {
       return { plain: true, noOffer: true, text: es ?
         "No tengo precios en vivo y nunca doy señales. La ejecución pertenece a EL EJECUTOR (THE ENFORCER), no al Maestro. ¿Revisamos el marco — límite, confirmación, acuerdo y riesgo?" :
         "I have no live prices and I never give signals. Execution belongs to THE ENFORCER, not the Teacher. Shall we review the framework: boundary, confirmation, agreement, risk?" };
@@ -594,15 +618,8 @@
         pts + " puntos en MNQ = $" + dollars.toFixed(2) + " por contrato ($2 por punto; tick de 0.25 = $0.50), antes de comisiones y deslizamiento. Con 1 contrato en papel, ese es tu riesgo de precio si el stop está a " + pts + " puntos — compáralo siempre con el límite de $369." :
         pts + " MNQ points = $" + dollars.toFixed(2) + " per contract ($2 per point; 0.25 tick = $0.50), before fees and slippage. With the 1-contract paper rule, that is your price risk if your stop sits " + pts + " points away — always compare it to the $369 cap." };
     }
-    if (/(study plan|plan de estudio|how should i study|como debo estudiar|study schedule|horario de estudio)/.test(q))
-      return { keepFull: true, label: "VERIFIED", topic: "curriculum", noOffer: true,
-        followups: es ? ["Módulo 1", "Hazme una pregunta", "Llévame al simulador", "¿Qué debo estudiar después?"]
-                      : ["Module 1", "Quiz me", "Take me to the simulator", "What should I study next?"],
-        spoken: es ? "Plan simple: un módulo por sesión, en orden, con su evaluación y diez minutos de simulación registrada. Te dejé el plan en pantalla." :
-                     "Simple plan: one module per sitting, in order, with its knowledge check and ten minutes of journaled simulation. I put the plan on screen.",
-        text: es ?
-        "Plan de estudio M&Q: 1) Un módulo por sesión, en orden 1 a 8 — nunca saltes el riesgo (Módulo 6) ni la psicología (Módulo 7). 2) Cierra cada módulo con su evaluación; si fallas, repite el módulo, no el examen. 3) Diez minutos de Modo de Entrenamiento después de cada módulo, registrando cada Confirmar/Esperar/Rechazar y el porqué. 4) Una revisión semanal del diario: cumplimiento de reglas primero, resultado después. Práctica antes que rendimiento — el conocimiento es el legado." :
-        "M&Q study plan: 1) One module per sitting, in order 1 to 8 — never skip risk (Module 6) or psychology (Module 7). 2) Close each module with its knowledge check; if you miss, repeat the module, not just the quiz. 3) Ten minutes of Training Mode after each module, journaling every Confirm/Wait/Reject and why. 4) One weekly journal review: rule-following first, outcome second. Practice before performance — knowledge is the legacy." };
+    if (/(study plan|plan de estudio|how should i study|como debo estudiar|study schedule|horario de estudio|personalized plan|plan personalizado|plan for me|plan para mi|what should i focus on|en que me enfoco|que debo reforzar)/.test(q))
+      return personalizedStudyPlan(ctx.profile, lang, ctx.pageContext);
     if (/(session times|horario de la sesion|what times|a que hora|when does.*(session|market)|cuando.*(sesion|mercado)|last entry|ultima entrada|flatten|aplanar)/.test(q))
       return { label: "VERIFIED", topic: "session", text: es ?
         "Horarios que enseña M&Q (ET): sesión principal 9:30 AM–4:00 PM, el ancla de VWAP. Reglas de práctica en papel: última entrada del día 3:15 PM, plano 3:30 PM; sesión nocturna desde 6:00 PM, última entrada 3:45 AM, plano 4:00 AM. MNQ opera casi todo el día en Globex con una pausa diaria — verifica siempre el horario actual de la bolsa. Solo educación/simulación." :
@@ -672,6 +689,7 @@
       "strategy-a": es ? ["Explica más a fondo", "¿Qué es la Estrategia B?", "Hazme una pregunta", "¿Qué estudio después?"]
                        : ["Explain more deeply", "What is Strategy B?", "Quiz me", "What should I study next?"]
     };
+    if (topic && topicEntry(topic)) return reasoningFollowups(topic, es);
     if (topic && byTopic[topic]) return byTopic[topic].slice();
     if (topic) return es ? ["Explica más a fondo", "Dame un ejemplo", "Hazme una pregunta", "¿Qué estudio después?"]
                           : ["Explain more deeply", "Give me an example", "Quiz me", "What should I study next?"];
@@ -704,8 +722,19 @@
         journal: lang === "es" ? "Ejemplo de diario: «10:15, límite superior, sin envolvente, 15m/5m en conflicto, decisión ESPERA, riesgo $0. Proceso correcto.» Eso cuenta como progreso medible." :
           "Journal example: \"10:15, upper boundary, no engulfing, 15m/5m conflict, decision WAIT, risk $0. Correct process.\" That counts as measurable progress."
       };
+      var another = /(another|one more|otro|otra|uno mas)/.test(q);
+      var exEntry = exTopic && topicEntry(exTopic);
+      if (another && exEntry && exEntry.ex2)
+        return frameAnswer({ text: exEntry.ex2[lang === "es" ? 1 : 0], label: "ESTIMATED",
+          topic: exTopic, noOffer: true, reasoning: "example", engine: "scripted-reasoning-v2",
+          followups: reasoningFollowups(exTopic, lang === "es") }, ctx.role, lang, ctx);
       if (examples[exTopic])
         return frameAnswer({ text: examples[exTopic], label: "ESTIMATED", topic: exTopic, noOffer: true }, ctx.role, lang, ctx);
+      if (exEntry)
+        return frameAnswer({ text: (lang === "es" ? "Ejemplo (simulado): " : "Example (simulated): ") +
+          exEntry.ex[lang === "es" ? 1 : 0], label: "ESTIMATED", topic: exTopic, noOffer: true,
+          reasoning: "example", engine: "scripted-reasoning-v2",
+          followups: reasoningFollowups(exTopic, lang === "es") }, ctx.role, lang, ctx);
     }
     /* Follow-up memory: "explain more / example / why" reuses last topic. */
     if (/(explain more|more detail|explica mas|mas detalle)/.test(q) && ctx.lastTopic && !knowledgeFor(q)) {
@@ -801,6 +830,11 @@
       return { text: lang === "es" ? "Despierto y escuchando manos libres. Presiona mi foto otra vez o di «para» para dormir." : "Awake and listening hands-free. Press my picture again or say \"stop\" to sleep.", action: "handsfree", role: ctx.role || "lesson" };
     var open = answerOpen(rawQ, ctx, lang);
     if (open) return frameAnswer(open, ctx.role, lang, ctx);
+    /* Advanced reasoning v2: teach / compare / why / how / practice
+       follow-ups over the verified curriculum (scripted, labeled). */
+    var reasoned = reasoningAnswer(rawQ, ctx, lang);
+    if (reasoned) return frameAnswer(reasoned, ctx.role, lang,
+      Object.assign({}, ctx, { coachSteps: false }));
     return frameAnswer(answerCore(rawQ, ctx, lang), ctx.role, lang, ctx);
   }
   /* ---- Expanded local knowledge (beyond Phase I basics, EN/ES) ----
@@ -930,6 +964,604 @@
     for (var i = 0; i < KNOWLEDGE.length; i++) if (KNOWLEDGE[i].re.test(q)) return KNOWLEDGE[i];
     return null;
   }
+  /* ---- Advanced reasoning v2 (scripted, honestly labeled) ----
+     Multi-step teach, compare / why / how, thread follow-ups and a
+     personalized study plan, all reasoned over the verified
+     curriculum above. No live AI, no gateway configured, no key:
+     when a founder-approved server gateway exists it receives the
+     structured request from buildGatewayRequest() and this engine
+     remains the labeled fallback. Examples are simulated teaching
+     numbers, never market quotes or signals. */
+  var TOPIC_REASONING = {
+    vwap: { n: ["VWAP", "VWAP"], m: 4,
+      ex: ["Simulated session: VWAP 27,500, price 27,560. The average buyer today is up 60 points — comfortable buyers, bullish context, still not permission. At the upper boundary without engulfing confirmation the decision stays WAIT.",
+           "Sesión simulada: VWAP 27,500, precio 27,560. El comprador promedio de hoy va +60 puntos — compradores cómodos, contexto alcista, aún no es permiso. En el límite superior sin envolvente, la decisión sigue ESPERA."],
+      ex2: ["Another simulated case: price below VWAP all morning, then reclaims it on expanding volume. That changes who is comfortable — it does not create a setup. You still need a boundary, confirmation, agreement and planned risk.",
+            "Otro caso simulado: precio bajo VWAP toda la mañana y luego lo recupera con volumen creciente. Eso cambia quién está cómodo — no crea una configuración. Sigues necesitando límite, confirmación, acuerdo y riesgo planificado."],
+      ck: ["Price is above session VWAP at the upper range boundary, no engulfing candle. Permission, or context? What is missing?",
+           "Precio sobre el VWAP de sesión en el límite superior, sin vela envolvente. ¿Permiso o contexto? ¿Qué falta?"],
+      why: ["VWAP tells you who is winning today: above it, the average buyer is in profit and pullbacks get defended more often; below it, trapped buyers sell rallies. Ignoring it means trading blind to the session's cost basis.",
+            "VWAP te dice quién va ganando hoy: sobre él, el comprador promedio va en ganancia y los retrocesos se defienden más; debajo, compradores atrapados venden los repuntes. Ignorarlo es operar ciego al costo promedio de la sesión."],
+      how: ["1) State the anchor (9:30 AM-4:00 PM ET session). 2) Read price versus VWAP as comfort context only. 3) Let boundary, engulfing confirmation, 15m/5m/1m agreement and planned risk decide — or WAIT.",
+            "1) Declara el ancla (sesión 9:30 AM-4:00 PM ET). 2) Lee precio vs VWAP solo como contexto de comodidad. 3) Que decidan límite, envolvente, acuerdo 15m/5m/1m y riesgo planificado — o ESPERA."] },
+    ema: { n: ["EMA", "EMA"], m: 3,
+      ex: ["Simulated: EMA 9 above EMA 21, both sloping up, price pulling back toward them inside a range. Trend context — but mid-range location still means WAIT until a boundary speaks.",
+           "Simulado: EMA 9 sobre EMA 21, ambas subiendo, precio retrocediendo hacia ellas dentro de un rango. Contexto de tendencia — pero la ubicación en el centro sigue siendo ESPERA hasta que hable un límite."],
+      ex2: ["Another simulated case: EMA 9 and 21 flat and tangled for an hour. That is the market telling you 'range' — boundary discipline matters, crosses are noise.",
+            "Otro caso simulado: EMA 9 y 21 planas y enredadas por una hora. El mercado te dice «rango» — manda la disciplina del límite, los cruces son ruido."],
+      ck: ["EMA 9 crosses above EMA 21 mid-range. Setup or WAIT — and which gate fails first?",
+           "La EMA 9 cruza sobre la EMA 21 en el centro del rango. ¿Configuración o ESPERA — y qué puerta falla primero?"],
+      why: ["EMA compresses recent closes into a rhythm line: stacked and sloping means one side is consistently winning the short fight; flat and tangled means neither is. Without it you cannot tell trend context from range noise at a glance.",
+            "La EMA comprime cierres recientes en una línea de ritmo: ordenadas e inclinadas, un lado gana consistentemente la pelea corta; planas y enredadas, ninguno. Sin ella no distingues contexto de tendencia de ruido de rango de un vistazo."],
+      how: ["1) Check order and slope of EMA 9/21 (EMA 200 for the long trend). 2) Classify: trend context or range. 3) Never enter on a cross alone — boundary, confirmation, agreement, risk, or WAIT.",
+            "1) Revisa orden e inclinación de EMA 9/21 (EMA 200 para tendencia larga). 2) Clasifica: contexto de tendencia o rango. 3) Nunca entres solo por un cruce — límite, confirmación, acuerdo, riesgo, o ESPERA."] },
+    rsi: { n: ["RSI", "RSI"], m: 4,
+      ex: ["Simulated: price makes a higher high, RSI falls 68 to 61. Momentum is tiring — a Gate 5 warning demanding extra confirmation, not an automatic sell.",
+           "Simulado: precio hace máximo más alto, RSI baja de 68 a 61. El impulso se cansa — advertencia de Puerta 5 que exige confirmación extra, no venta automática."],
+      ex2: ["Another simulated case: strong trend, RSI pinned at 74 for two hours while price climbs. 'Overbought' described momentum; it never scheduled the reversal.",
+            "Otro caso simulado: tendencia fuerte, RSI fijo en 74 por dos horas mientras el precio sube. «Sobrecomprado» describió impulso; nunca programó la reversión."],
+      ck: ["RSI reads 72 in a strong uptrend at a range boundary. What does RSI prove, and what must still confirm?",
+           "RSI marca 72 en tendencia alcista fuerte en un límite del rango. ¿Qué prueba RSI y qué debe confirmar todavía?"],
+      why: ["RSI measures whether momentum agrees with price. Divergence is often the first crack in a move; ignoring it means demanding no extra evidence exactly when the move is tiring.",
+            "RSI mide si el impulso acuerda con el precio. La divergencia suele ser la primera grieta de un movimiento; ignorarla es no exigir evidencia extra justo cuando el movimiento se cansa."],
+      how: ["1) Read RSI 14 as momentum, 0-100. 2) Compare its extremes with price extremes for divergence. 3) Treat divergence as a warning needing confirmation — never an entry or exit by itself.",
+            "1) Lee RSI 14 como impulso, 0-100. 2) Compara sus extremos con los del precio buscando divergencia. 3) Trata la divergencia como advertencia que necesita confirmación — nunca entrada o salida por sí sola."] },
+    sizing: { n: ["position sizing and risk", "tamaño de posición y riesgo"], m: 6,
+      ex: ["Simulated paper math: 20-point stop on 1 MNQ = $40 price risk before fees and slippage, inside the $369 cap. A 200-point stop = $400 before costs — over the cap, so zero contracts: WAIT. Never widen the stop to fit.",
+           "Matemática simulada en papel: stop de 20 puntos en 1 MNQ = $40 de riesgo de precio antes de costos, dentro del límite de $369. Un stop de 200 puntos = $400 antes de costos — sobre el límite, cero contratos: ESPERA. Nunca amplíes el stop para que quepa."],
+      ex2: ["Another simulated case: two losses of $180 reach $360 of the $600 daily paper limit. The next setup, however beautiful, gets journaled as WAIT — the daily limit is a rule, not a suggestion.",
+            "Otro caso simulado: dos pérdidas de $180 suman $360 del límite diario en papel de $600. La siguiente configuración, por hermosa que sea, se registra como ESPERA — el límite diario es regla, no sugerencia."],
+      ck: ["Your stop is 25 points on MNQ. Price risk per contract before costs? And what decides if the trade exists at all?",
+           "Tu stop es de 25 puntos en MNQ. ¿Riesgo de precio por contrato antes de costos? ¿Y qué decide si la operación existe?"],
+      why: ["Risk sizing is what lets you survive being wrong. Without a pre-decided cap, one emotional trade can erase weeks of disciplined process — the cap turns survival into arithmetic instead of willpower.",
+            "El tamaño de riesgo es lo que te deja sobrevivir estar equivocado. Sin un límite predecidido, una operación emocional puede borrar semanas de proceso disciplinado — el límite convierte la supervivencia en aritmética, no fuerza de voluntad."],
+      how: ["1) Fix the cap first: 1 MNQ, $369 maximum planned including costs, $600 daily paper limit. 2) Compute stop points x $2 plus estimated fees/slippage. 3) If it does not fit, zero contracts: WAIT.",
+            "1) Fija primero el límite: 1 MNQ, $369 máximo planificado incluyendo costos, $600 límite diario en papel. 2) Calcula puntos del stop x $2 más costos estimados. 3) Si no cabe, cero contratos: ESPERA."] },
+    journal: { n: ["journaling", "el diario"], m: 7,
+      ex: ["Simulated entry: '10:15, upper boundary, no engulfing, 15m/5m conflict, decision WAIT, risk $0, process correct.' That WAIT is measurable progress.",
+           "Registro simulado: «10:15, límite superior, sin envolvente, conflicto 15m/5m, decisión ESPERA, riesgo $0, proceso correcto». Ese ESPERA es progreso medible."],
+      ex2: ["Another simulated entry: '11:02, boundary + engulfing + agreement, planned risk $64, outcome -$64, rules followed.' A rule-following loss is good execution — journal says so.",
+            "Otro registro simulado: «11:02, límite + envolvente + acuerdo, riesgo planificado $64, resultado -$64, reglas cumplidas». Una pérdida siguiendo reglas es buena ejecución — el diario lo dice."],
+      ck: ["After a WAIT, what four things do you write down — and why does that count as progress?",
+           "Después de un ESPERA, ¿qué cuatro cosas escribes — y por qué cuenta como progreso?"],
+      why: ["Memory edits itself; the journal does not. Without written evidence you cannot tell a good process with bad luck from a bad process with good luck — and only one of those survives.",
+            "La memoria se edita sola; el diario no. Sin evidencia escrita no distingues un buen proceso con mala suerte de un mal proceso con buena suerte — y solo uno sobrevive."],
+      how: ["1) Log evidence, rule applied, planned risk, decision (Confirm/Wait/Reject). 2) Add outcome later, separately. 3) Review weekly by rule-following rate first, profit second.",
+            "1) Registra evidencia, regla aplicada, riesgo planificado y decisión (Confirmar/Esperar/Rechazar). 2) Añade el resultado después, por separado. 3) Revisa semanalmente por cumplimiento de reglas primero, ganancia después."] },
+    psychology: { n: ["psychology and discipline", "psicología y disciplina"], m: 7,
+      ex: ["Simulated: you missed a breakout, price is 40 points gone, finger hovering. That urge has a name — FOMO. Procedure: journal 'chase urge, decision WAIT', stand up, next boundary.",
+           "Simulado: perdiste una ruptura, el precio ya se fue 40 puntos, dedo temblando. Ese impulso tiene nombre — FOMO. Procedimiento: registra «impulso de perseguir, decisión ESPERA», levántate, siguiente límite."],
+      ck: ["Two rule-following losses in a row. Revenge, double size, or journal and daily limit — and why?",
+           "Dos pérdidas siguiendo las reglas seguidas. ¿Venganza, tamaño doble, o diario y límite diario — y por qué?"],
+      why: ["Most accounts are not killed by bad analysis but by one undisciplined hour. Naming the emotion and following procedure is cheaper than any indicator.",
+            "La mayoría de las cuentas no mueren por mal análisis sino por una hora sin disciplina. Nombrar la emoción y seguir el procedimiento es más barato que cualquier indicador."],
+      how: ["1) Predefine risk and daily limit before the session. 2) Journal every decision including WAITs. 3) Stop at the limit — a disciplined WAIT is a successful decision.",
+            "1) Predefine riesgo y límite diario antes de la sesión. 2) Registra cada decisión incluyendo ESPERA. 3) Detente en el límite — un ESPERA disciplinado es una decisión exitosa."] },
+    dom: { n: ["DOM depth", "profundidad DOM"], m: 5,
+      ex: ["Simulated illustration: 500 contracts resting at a boundary look like a wall — until they vanish as price arrives. Displayed depth is intention that can be pulled, which is why this University labels DOM here ESTIMATED/UNVERIFIABLE, never true depth.",
+           "Ilustración simulada: 500 contratos en reposo en un límite parecen un muro — hasta que desaparecen cuando llega el precio. La profundidad mostrada es intención retirable, por eso esta Universidad la etiqueta ESTIMADA/NO VERIFICABLE, nunca profundidad real."],
+      ck: ["You see huge resting size in the DOM. What does it prove, what can happen to it, and what label applies here?",
+           "Ves tamaño enorme en reposo en el DOM. ¿Qué prueba, qué puede pasarle y qué etiqueta aplica aquí?"],
+      why: ["DOM matters because resting orders are where price must fight through supply and demand — but only executed trades prove commitment. Confusing intention with evidence is the expensive mistake.",
+            "El DOM importa porque las órdenes en reposo son donde el precio debe pelear contra oferta y demanda — pero solo las operaciones ejecutadas prueban compromiso. Confundir intención con evidencia es el error caro."],
+      how: ["1) Read bids below / offers above as resting intention. 2) Demand executed evidence (confirmation candle, agreement) before believing a wall. 3) Here, treat every depth display as ESTIMATED teaching data.",
+            "1) Lee compras abajo / ventas arriba como intención en reposo. 2) Exige evidencia ejecutada (vela de confirmación, acuerdo) antes de creer un muro. 3) Aquí, trata toda profundidad como dato didáctico ESTIMADO."] },
+    bubbles: { n: ["bubbles and big trades", "burbujas y operaciones grandes"], m: 5,
+      ex: ["Simulated illustration: big buy prints cluster exactly at the lower boundary as an engulfing candle closes. Location plus executed size supports the confirmation story. The same prints mid-range would prove little.",
+           "Ilustración simulada: compras grandes se agrupan justo en el límite inferior mientras cierra una envolvente. Ubicación más tamaño ejecutado apoyan la historia de confirmación. Las mismas impresiones en el centro probarían poco."],
+      ck: ["Big buy bubbles mid-range, no boundary. What do they prove and what do they not prove?",
+           "Burbujas de compra grandes en el centro, sin límite. ¿Qué prueban y qué no prueban?"],
+      why: ["Bubbles are executed size — evidence, unlike resting DOM intention. They matter most at a boundary, where they can confirm that real money defended the level.",
+            "Las burbujas son tamaño ejecutado — evidencia, a diferencia de la intención en reposo del DOM. Importan más en un límite, donde pueden confirmar que dinero real defendió el nivel."],
+      how: ["1) Note where big prints occur: boundary or mid-range. 2) Require candle confirmation and timeframe agreement anyway. 3) Here bubbles are ESTIMATED illustrations — no licensed feed, no live claim.",
+            "1) Nota dónde ocurren las impresiones grandes: límite o centro. 2) Exige igual confirmación de vela y acuerdo de temporalidades. 3) Aquí las burbujas son ilustraciones ESTIMADAS — sin feed con licencia, sin reclamo en vivo."] },
+    gamma: { n: ["gamma", "gamma"], m: 4,
+      ex: ["Simulated panel shows 'gamma +2.1B' with no data source, model or timestamp. Correct student response: UNVERIFIABLE — ask for data, model and time before it influences any decision.",
+           "Un panel simulado muestra «gamma +2.1B» sin fuente de datos, modelo ni hora. Respuesta correcta: NO VERIFICABLE — pide datos, modelo y hora antes de que influya en cualquier decisión."],
+      ck: ["A gamma number appears with no source. Evidence or interpretation — and your three questions?",
+           "Aparece un número gamma sin fuente. ¿Evidencia o interpretación — y tus tres preguntas?"],
+      why: ["Gamma matters as a concept because dealer hedging can dampen or amplify ranges — but an unsourced number is a story, not evidence. The discipline is asking how it was computed.",
+            "Gamma importa como concepto porque la cobertura de dealers puede amortiguar o amplificar rangos — pero un número sin fuente es una historia, no evidencia. La disciplina es preguntar cómo se calculó."],
+      how: ["1) Ask: what options data, what model, what timestamp? 2) Until answered, label UNVERIFIABLE. 3) Decide on boundary, confirmation, agreement and risk instead.",
+            "1) Pregunta: ¿qué datos de opciones, qué modelo, qué hora? 2) Hasta responder, etiqueta NO VERIFICABLE. 3) Decide por límite, confirmación, acuerdo y riesgo."] },
+    volume: { n: ["volume", "volumen"], m: 2,
+      ex: ["Simulated: a boundary breakout on double the usual volume for that time of day has agreement behind it; the same breakout on thin volume is a rumor. Compare like time with like time.",
+           "Simulado: una ruptura de límite con el doble del volumen usual a esa hora tiene acuerdo detrás; la misma ruptura con volumen débil es un rumor. Compara la misma hora con la misma hora."],
+      ck: ["Volume climax at the upper boundary, long upper wick. Participation proving what, exactly?",
+           "Clímax de volumen en el límite superior, mecha superior larga. ¿La participación prueba qué, exactamente?"],
+      why: ["Volume is participation — how many contracts actually changed hands. Price can drift on thin volume; conviction shows up as contracts traded.",
+            "El volumen es participación — cuántos contratos cambiaron de manos en realidad. El precio puede derivar con volumen débil; la convicción aparece como contratos negociados."],
+      how: ["1) Compare volume to the same time of day. 2) Ask if it confirms or questions the move. 3) Never let volume choose direction alone.",
+            "1) Compara el volumen con la misma hora del día. 2) Pregunta si confirma o cuestiona el movimiento. 3) Nunca dejes que el volumen elija dirección solo."] },
+    session: { n: ["session times", "horarios de sesión"], m: 1,
+      ex: ["Simulated: the same engulfing pattern at 10:00 AM ET (busy session) carries stronger evidence than at 2:00 AM ET (thin hours, wider spreads). Time is part of the evidence.",
+           "Simulado: el mismo patrón envolvente a las 10:00 AM ET (sesión activa) lleva evidencia más fuerte que a las 2:00 AM ET (horas delgadas, spreads anchos). La hora es parte de la evidencia."],
+      ck: ["What is the M&Q VWAP anchor, and why do thin hours weaken the same pattern?",
+           "¿Cuál es el ancla VWAP de M&Q y por qué las horas delgadas debilitan el mismo patrón?"],
+      why: ["Session time decides participation: the 9:30 AM-4:00 PM ET session concentrates volume and gives VWAP its meaning; thin hours move on less agreement and cost more in spread.",
+            "La hora de sesión decide la participación: la sesión 9:30 AM-4:00 PM ET concentra volumen y da significado a VWAP; las horas delgadas se mueven con menos acuerdo y cuestan más en spread."],
+      how: ["1) Anchor VWAP to 9:30 AM-4:00 PM ET. 2) Practice inside planned session windows; flat by the close. 3) Verify current exchange hours before relying on them.",
+            "1) Ancla VWAP a 9:30 AM-4:00 PM ET. 2) Practica dentro de ventanas planificadas; plano al cierre. 3) Verifica el horario actual de la bolsa antes de confiar."] },
+    "trend-range": { n: ["trend vs range", "tendencia vs rango"], m: 5,
+      ex: ["Simulated: highs and lows marching up = trend, pullbacks are the story. Price rotating floor-to-ceiling = range, boundaries are the story — and where Strategy B waits.",
+           "Simulado: máximos y mínimos avanzando = tendencia, los retrocesos son la historia. Precio rotando piso a techo = rango, los límites son la historia — y donde espera la Estrategia B."],
+      ck: ["Price has rotated between the same floor and ceiling four times. Trend tool or boundary discipline — why?",
+           "El precio rotó entre el mismo piso y techo cuatro veces. ¿Herramienta de tendencia o disciplina de límite — por qué?"],
+      why: ["Using trend logic inside a range means chasing the middle and buying the ceiling. Naming the regime first decides which evidence even counts.",
+            "Usar lógica de tendencia dentro de un rango es perseguir el centro y comprar el techo. Nombrar primero el régimen decide qué evidencia cuenta."],
+      how: ["1) Mark swing highs/lows. 2) Classify trend or range. 3) In a range, wait at boundaries with confirmation and agreement — or WAIT.",
+            "1) Marca máximos/mínimos swing. 2) Clasifica tendencia o rango. 3) En rango, espera en los límites con confirmación y acuerdo — o ESPERA."] },
+    "stop-target": { n: ["stop and target", "stop y objetivo"], m: 6,
+      ex: ["Simulated: boundary entry idea, stop 18 points beyond the boundary ($36 price risk), target the opposite boundary 55 points away. Both decided before entry; if the stop broke the $369 cap, the trade would not exist.",
+           "Simulado: idea en el límite, stop 18 puntos más allá ($36 de riesgo de precio), objetivo el límite opuesto a 55 puntos. Ambos decididos antes de entrar; si el stop rompiera el límite de $369, la operación no existiría."],
+      ck: ["Why is the stop never widened — what breaks the moment you move it?",
+           "¿Por qué nunca se amplía el stop — qué se rompe en el momento en que lo mueves?"],
+      why: ["The stop is the price of being wrong, decided while you are calm. Widening it mid-trade converts a planned lesson into an unplanned loss.",
+            "El stop es el precio de estar equivocado, decidido mientras estás calmado. Ampliarlo a mitad convierte una lección planificada en pérdida no planificada."],
+      how: ["1) Place stop from structure, before entry. 2) Target the opposite boundary (Strategy B). 3) Check total planned risk against $369 — or WAIT.",
+            "1) Coloca el stop desde la estructura, antes de entrar. 2) Objetivo: el límite opuesto (Estrategia B). 3) Revisa el riesgo total contra $369 — o ESPERA."] },
+    "tick-point": { n: ["tick and point value", "valor del tick y del punto"], m: 1,
+      ex: ["Simulated math: a 12.5-point MNQ move = 50 ticks = $25 per contract before costs. Know the dollar-per-point before any strategy discussion.",
+           "Matemática simulada: un movimiento MNQ de 12.5 puntos = 50 ticks = $25 por contrato antes de costos. Conoce el dólar por punto antes de cualquier estrategia."],
+      ck: ["How much is a 30-point MNQ move per contract, before costs?",
+           "¿Cuánto vale un movimiento MNQ de 30 puntos por contrato, antes de costos?"],
+      why: ["Points are abstract; dollars are consequences. Tick math converts chart distance into planned risk — without it, position sizing is guessing.",
+            "Los puntos son abstractos; los dólares son consecuencias. La matemática de ticks convierte distancia del gráfico en riesgo planificado — sin ella, el tamaño es adivinar."],
+      how: ["1) MNQ: 1 point = $2, tick 0.25 = $0.50 per contract. 2) Multiply stop points by $2. 3) Add estimated costs; compare with the $369 cap.",
+            "1) MNQ: 1 punto = $2, tick 0.25 = $0.50 por contrato. 2) Multiplica puntos del stop por $2. 3) Suma costos estimados; compara con el límite de $369."] },
+    "slippage-fees": { n: ["slippage and fees", "deslizamiento y comisiones"], m: 6,
+      ex: ["Simulated: expected fill 27,500, actual 27,501.5 in a fast move — 1.5 points ($3) of slippage before commissions. That is why planned risk includes costs, never the stop alone.",
+           "Simulado: llenado esperado 27,500, real 27,501.5 en movimiento rápido — 1.5 puntos ($3) de deslizamiento antes de comisiones. Por eso el riesgo planificado incluye costos, nunca el stop solo."],
+      ck: ["Why does the $369 cap include fees and slippage instead of stop distance alone?",
+           "¿Por qué el límite de $369 incluye comisiones y deslizamiento y no solo la distancia del stop?"],
+      why: ["Costs are the silent second opponent: they turn small edges negative and make overtrading expensive even when direction is right.",
+            "Los costos son el segundo oponente silencioso: vuelven negativos los bordes pequeños y encarecen sobreoperar aunque la dirección acierte."],
+      how: ["1) Estimate fees + slippage per contract. 2) Add to stop risk before deciding. 3) Treat placeholder cost numbers as PROPOSED until ratified.",
+            "1) Estima comisiones + deslizamiento por contrato. 2) Súmalos al riesgo del stop antes de decidir. 3) Trata los costos de marcador como PROPUESTOS hasta ratificarse."] },
+    "margin-leverage": { n: ["margin and leverage", "margen y apalancamiento"], m: 1,
+      ex: ["Simulated: margin required might be a few hundred dollars while a 100-point adverse move costs $200 per MNQ contract. Margin is the deposit; stop distance is the risk.",
+           "Simulado: el margen exigido puede ser unos cientos de dólares mientras un movimiento adverso de 100 puntos cuesta $200 por contrato MNQ. El margen es el depósito; la distancia del stop es el riesgo."],
+      ck: ["Margin is small, so risk is small — true or false, and what actually defines risk?",
+           "El margen es pequeño, así que el riesgo es pequeño — ¿verdadero o falso, y qué define el riesgo en realidad?"],
+      why: ["Leverage magnifies both directions equally. Students who confuse margin with risk discover the difference at the worst possible moment.",
+            "El apalancamiento magnifica ambas direcciones por igual. Quien confunde margen con riesgo descubre la diferencia en el peor momento."],
+      how: ["1) Separate deposit (margin) from risk (stop x $2/point). 2) Size from the $369 cap. 3) Simulation only here — no broker, no real money.",
+            "1) Separa depósito (margen) de riesgo (stop x $2/punto). 2) Dimensiona desde el límite de $369. 3) Aquí solo simulación — sin bróker, sin dinero real."] },
+    timeframes: { n: ["timeframes 15m/5m/1m", "temporalidades 15m/5m/1m"], m: 5,
+      ex: ["Simulated: beautiful 1m engulfing candle, but price is mid-range on the 15m. Location fails, so the answer is WAIT — zooming in never fixes wrong location.",
+           "Simulado: envolvente 1m hermosa, pero el precio está en el centro del rango 15m. La ubicación falla, así que la respuesta es ESPERA — acercar el zoom nunca arregla mala ubicación."],
+      ck: ["Which timeframe decides location, which decides confirmation detail?",
+           "¿Qué temporalidad decide la ubicación y cuál el detalle de confirmación?"],
+      why: ["Each timeframe answers a different question: 15m where, 5m what story, 1m exact confirmation. Agreement means the answers do not contradict each other.",
+            "Cada temporalidad responde otra pregunta: 15m dónde, 5m qué historia, 1m confirmación exacta. Acuerdo significa que las respuestas no se contradicen."],
+      how: ["1) 15m: mark range boundaries. 2) 5m: read the developing story. 3) 1m: demand engulfing confirmation at the boundary — agreement or WAIT.",
+            "1) 15m: marca los límites del rango. 2) 5m: lee la historia en desarrollo. 3) 1m: exige envolvente en el límite — acuerdo o ESPERA."] },
+    "strategy-a": { n: ["Strategy A — Six Gates", "Estrategia A — Seis Puertas"], m: 5,
+      c: ["Strategy A — the Six Gates, in order: 1 Location, 2 Activity, 3 Candle Close, 4 Retest, 5 Alignment, 6 Risk. A setup must pass every gate; a gate that fails means WAIT. ES/MNQ divergence is Gate 5 evidence: a warning requiring extra confirmation, not an automatic rejection.",
+          "Estrategia A — las Seis Puertas, en orden: 1 Ubicación, 2 Actividad, 3 Cierre de Vela, 4 Retesteo, 5 Alineación, 6 Riesgo. Debe pasar todas; una puerta que falla significa ESPERAR. La divergencia ES/MNQ es evidencia de la Puerta 5: advertencia que exige confirmación extra, no rechazo automático."],
+      ex: ["Simulated walk: price at a 15m boundary (Location pass), volume expanding (Activity), engulfing close (Candle Close), retest holds (Retest), ES agrees (Alignment), planned risk $58 inside cap (Risk). All six pass — in simulation, that is a Confirm candidate you press yourself.",
+           "Recorrido simulado: precio en límite 15m (Ubicación pasa), volumen creciente (Actividad), cierre envolvente (Cierre), retesteo aguanta (Retesteo), ES acuerda (Alineación), riesgo planificado $58 dentro del límite (Riesgo). Las seis pasan — en simulación, candidata a Confirmar que presionas tú."],
+      ck: ["Name the Six Gates in order. Gate 3 passes but Gate 6 fails — what is the decision?",
+           "Nombra las Seis Puertas en orden. La Puerta 3 pasa pero la 6 falla — ¿cuál es la decisión?"],
+      why: ["The gates force order: location before excitement, risk last but absolute. Skipping gates is how a good-looking candle becomes an unplanned loss.",
+            "Las puertas fuerzan orden: ubicación antes que emoción, riesgo al final pero absoluto. Saltar puertas convierte una vela bonita en pérdida no planificada."],
+      how: ["1) Walk the gates in order, out loud. 2) Any fail = WAIT, journal which gate. 3) All pass in simulation = your Confirm decision to press.",
+            "1) Recorre las puertas en orden, en voz alta. 2) Cualquier fallo = ESPERA, registra qué puerta. 3) Todas pasan en simulación = tu decisión de Confirmar."] },
+    "strategy-b": { n: ["Strategy B — Outer Range Extremes", "Estrategia B — Extremos del Rango Exterior"], m: 5,
+      c: ["Strategy B — Outer Range Extremes (paper/simulation only): wait at the 15-minute range boundary, require engulfing confirmation and 15m/5m/1m agreement, or WAIT. VWAP, EMA21 and RSI14 are supporting context only. Educational target: the opposite range boundary. Risk: 1 MNQ, $369 maximum planned, $600 daily paper limit.",
+          "Estrategia B — Extremos del Rango Exterior (solo papel/simulación): espera en el límite del rango de 15 minutos, exige confirmación envolvente y acuerdo 15m/5m/1m, o ESPERA. VWAP, EMA21 y RSI14 son solo apoyo. Objetivo educativo: el límite opuesto. Riesgo: 1 MNQ, $369 máximo planificado, $600 límite diario en papel."],
+      ex: ["Simulated: 15m range 27,480-27,560. Price reaches 27,558, engulfing candle closes down, 5m/1m agree, planned risk $44. That is the boundary discipline working. Same candle at 27,520 mid-range: WAIT.",
+           "Simulado: rango 15m 27,480-27,560. El precio llega a 27,558, envolvente cierra bajista, 5m/1m acuerdan, riesgo planificado $44. Esa es la disciplina del límite funcionando. La misma vela en 27,520, centro: ESPERA."],
+      ex2: ["Another simulated case: breakout runs 35 points past the boundary before any retest. Over-extended means WAIT — we do not chase burning candles.",
+            "Otro caso simulado: la ruptura corre 35 puntos más allá del límite sin retesteo. Sobreextendido significa ESPERA — no perseguimos velas encendidas."],
+      ck: ["Price mid-range, strong engulfing candle, indicators agree. Confirm, wait, or reject — which piece is missing?",
+           "Precio en el centro, envolvente fuerte, indicadores acuerdan. ¿Confirmar, esperar o rechazar — qué pieza falta?"],
+      why: ["The boundary is where the decision is testable: buyers and sellers already fought there, the stop has structural meaning, and the opposite boundary defines the target. Mid-range, none of that is true.",
+            "El límite es donde la decisión es comprobable: compradores y vendedores ya pelearon ahí, el stop tiene significado estructural y el límite opuesto define el objetivo. En el centro, nada de eso es cierto."],
+      how: ["1) Mark the 15m range boundaries. 2) Wait at the boundary for engulfing confirmation. 3) Check 15m/5m/1m agreement and planned risk inside $369 — or WAIT.",
+            "1) Marca los límites del rango 15m. 2) Espera en el límite la confirmación envolvente. 3) Revisa acuerdo 15m/5m/1m y riesgo dentro de $369 — o ESPERA."] },
+    engulfing: { n: ["engulfing candles", "velas envolventes"], m: 2,
+      c: ["An engulfing candle is one whose body fully covers the previous candle's body in the opposite direction — buyers or sellers visibly taking over. Strategy B requires it as confirmation at the range boundary — context rules, shape alone is never enough. Module 2.",
+          "Una vela envolvente es aquella cuyo cuerpo cubre por completo el cuerpo anterior en dirección contraria — compradores o vendedores tomando el control. La Estrategia B la exige como confirmación en el límite — el contexto manda, la forma sola nunca basta. Módulo 2."],
+      ex: ["Simulated: small green candle at the upper boundary, next candle's red body fully covers it and closes near its low. Sellers took the boundary — confirmation evidence, with agreement and risk still to check.",
+           "Simulado: vela verde pequeña en el límite superior, el cuerpo rojo siguiente la cubre por completo y cierra cerca de su mínimo. Los vendedores tomaron el límite — evidencia de confirmación, con acuerdo y riesgo aún por revisar."],
+      ck: ["Same engulfing shape, but mid-range. Why does location change its meaning?",
+           "La misma forma envolvente, pero en el centro. ¿Por qué la ubicación cambia su significado?"],
+      why: ["Engulfing matters because it is visible takeover: one side absorbed the other's entire candle. At a boundary that is confirmation; elsewhere it is just a candle.",
+            "La envolvente importa porque es toma visible: un lado absorbió toda la vela del otro. En un límite es confirmación; en otro lugar es solo una vela."],
+      how: ["1) Check location first: boundary or noise? 2) Verify the body fully covers the prior body. 3) Require timeframe agreement and planned risk — or WAIT.",
+            "1) Revisa primero la ubicación: ¿límite o ruido? 2) Verifica que el cuerpo cubra por completo el anterior. 3) Exige acuerdo de temporalidades y riesgo planificado — o ESPERA."] },
+    structure: { n: ["market structure", "estructura del mercado"], m: 5,
+      c: ["Support and resistance are zones where price reacted before, not magic lines. We mark swing highs and lows, draw the zone a few points wide, and require confirmation on arrival. Without a meaningful level there is no setup. Module 5.",
+          "Soporte y resistencia son zonas donde el precio reaccionó antes, no líneas mágicas. Marcamos máximos y mínimos swing, dibujamos la zona con unos puntos de ancho y exigimos confirmación al llegar. Sin nivel con significado no hay configuración. Módulo 5."],
+      ex: ["Simulated: price rejected 27,560 three times — that ceiling is a zone, not a line to the tick. Arrival there demands confirmation; it never owes you a bounce.",
+           "Simulado: el precio rechazó 27,560 tres veces — ese techo es una zona, no una línea al tick. Llegar ahí exige confirmación; nunca te debe un rebote."],
+      ck: ["Why draw zones a few points wide instead of exact lines?",
+           "¿Por qué dibujar zonas de unos puntos de ancho en vez de líneas exactas?"],
+      why: ["Structure gives location meaning: stops, targets and boundaries all come from where price actually reacted. Without it, every candle looks equally important.",
+            "La estructura da significado a la ubicación: stops, objetivos y límites salen de donde el precio reaccionó en realidad. Sin ella, cada vela parece igual de importante."],
+      how: ["1) Mark swing highs/lows. 2) Draw zones, not lines. 3) At a zone, demand confirmation and agreement — or WAIT.",
+            "1) Marca máximos/mínimos swing. 2) Dibuja zonas, no líneas. 3) En una zona, exige confirmación y acuerdo — o ESPERA."] },
+    curriculum: { n: ["the curriculum", "el currículo"], m: 1,
+      c: ["Phase I is 8 free modules in order: 1 Futures Fundamentals, 2 Candlesticks, 3 EMA, 4 VWAP & RSI, 5 Market Structure, 6 Risk Management, 7 Psychology, 8 Simulation Practice. Each builds on the one before; risk and psychology are never skipped.",
+          "La Fase I son 8 módulos gratuitos en orden: 1 Fundamentos de Futuros, 2 Velas, 3 EMA, 4 VWAP y RSI, 5 Estructura, 6 Gestión de Riesgo, 7 Psicología, 8 Simulación. Cada uno se apoya en el anterior; riesgo y psicología nunca se saltan."],
+      ex: ["Simulated study week: Module 4 Monday with its knowledge check, ten journaled Training Mode minutes after, Module 5 Wednesday. Order plus practice beats binge-watching.",
+           "Semana simulada: Módulo 4 el lunes con su evaluación, diez minutos registrados de Entrenamiento después, Módulo 5 el miércoles. Orden más práctica vence a maratonear videos."],
+      ck: ["Why does risk (Module 6) come before simulation mastery (Module 8)?",
+           "¿Por qué el riesgo (Módulo 6) va antes que el dominio en simulación (Módulo 8)?"],
+      why: ["Order is the pedagogy: contract math before indicators, indicators before structure, structure before strategy, risk before performance. Skipping ahead builds confidence without foundation.",
+            "El orden es la pedagogía: matemática del contrato antes que indicadores, indicadores antes que estructura, estructura antes que estrategia, riesgo antes que rendimiento. Saltar crea confianza sin fundamento."],
+      how: ["1) One module per sitting, in order. 2) Close with its knowledge check. 3) Ten journaled simulation minutes after each module.",
+            "1) Un módulo por sesión, en orden. 2) Cierra con su evaluación. 3) Diez minutos de simulación registrada después de cada módulo."] },
+    "confirm-wait-reject": { n: ["Confirm / Wait / Reject", "Confirmar / Esperar / Rechazar"], m: 8,
+      ex: ["Simulated trio: boundary + engulfing + agreement + risk fits = Confirm candidate. Mid-range = Wait. Over-extended chase = Reject. You press; I coach the reasoning.",
+           "Trío simulado: límite + envolvente + acuerdo + riesgo cabe = candidata a Confirmar. Centro = Esperar. Persecución sobreextendida = Rechazar. Tú presionas; yo guío el razonamiento."],
+      ck: ["Which decision is correct when one piece is missing — and how do you journal it?",
+           "¿Qué decisión es correcta cuando falta una pieza — y cómo la registras?"],
+      why: ["Three named decisions kill the fourth, unnamed one: impulsive. WAIT and REJECT being successes is what makes discipline measurable.",
+            "Tres decisiones con nombre matan la cuarta, sin nombre: la impulsiva. Que ESPERA y RECHAZAR sean éxitos hace medible la disciplina."],
+      how: ["1) Boundary? 2) Confirmation? 3) Agreement? 4) Risk fits? All yes = Confirm candidate; a piece missing = Wait; over-extended = Reject. Journal all three.",
+            "1) ¿Límite? 2) ¿Confirmación? 3) ¿Acuerdo? 4) ¿Riesgo cabe? Todo sí = candidata a Confirmar; falta una pieza = Esperar; sobreextendido = Rechazar. Registra las tres."] },
+    "drawdown-expectancy": { n: ["drawdown and expectancy", "drawdown y expectativa"], m: 6,
+      ex: ["Simulated: 40% win rate, average win 2R, average loss 1R. Expectancy = 0.4x2 - 0.6x1 = +0.2R per trade — a losing-most-of-the-time process can still be sound, if sizing survives the drawdown.",
+           "Simulado: 40% de acierto, ganancia media 2R, pérdida media 1R. Expectativa = 0.4x2 - 0.6x1 = +0.2R por operación — un proceso que pierde la mayoría puede ser sólido, si el tamaño sobrevive el drawdown."],
+      ck: ["Why does win rate alone prove nothing?",
+           "¿Por qué la tasa de acierto sola no prueba nada?"],
+      why: ["Expectancy connects win rate to payoff size; drawdown asks whether your sizing survives the losing streak that statistics guarantees will come.",
+            "La expectativa conecta acierto con tamaño de pago; el drawdown pregunta si tu tamaño sobrevive la racha perdedora que la estadística garantiza."],
+      how: ["1) Measure results in R (multiples of planned risk). 2) Compute expectancy from journaled simulation. 3) Size so the worst streak stays inside limits.",
+            "1) Mide resultados en R (múltiplos del riesgo planificado). 2) Calcula la expectativa desde la simulación registrada. 3) Dimensiona para que la peor racha quede dentro de los límites."] },
+    "opening-range": { n: ["the opening range", "el rango de apertura"], m: 5,
+      ex: ["Simulated: first 15 minutes box 27,480-27,560. Those boundaries become the locations Strategy B waits at — locations to demand confirmation, not lines that owe a bounce.",
+           "Simulado: caja de los primeros 15 minutos 27,480-27,560. Esos límites se vuelven las ubicaciones donde espera la Estrategia B — ubicaciones para exigir confirmación, no líneas que deben un rebote."],
+      ck: ["What does an opening-range boundary give you: a prediction, or a location?",
+           "¿Qué te da un límite del rango de apertura: una predicción o una ubicación?"],
+      why: ["The opening range is where the session's first real fight happened; its boundaries carry the memory of that fight all day.",
+            "El rango de apertura es donde ocurrió la primera pelea real de la sesión; sus límites cargan la memoria de esa pelea todo el día."],
+      how: ["1) Mark the first-15-minutes high/low. 2) Treat boundaries as locations. 3) Demand engulfing confirmation and agreement there — or WAIT.",
+            "1) Marca máximo/mínimo de los primeros 15 minutos. 2) Trata los límites como ubicaciones. 3) Exige envolvente y acuerdo ahí — o ESPERA."] },
+    correlation: { n: ["ES/MNQ correlation", "correlación ES/MNQ"], m: 1,
+      ex: ["Simulated: MNQ makes a new high, ES refuses. That divergence is Gate 5 alignment evidence — demand extra confirmation; it is a warning, not an automatic rejection.",
+           "Simulado: MNQ hace máximo nuevo, ES se niega. Esa divergencia es evidencia de alineación Puerta 5 — exige confirmación extra; es advertencia, no rechazo automático."],
+      ck: ["MNQ and ES disagree at a boundary. Automatic reject, or extra confirmation — which, and why?",
+           "MNQ y ES no acuerdan en un límite. ¿Rechazo automático o confirmación extra — cuál y por qué?"],
+      why: ["Two indexes usually confirm each other; when they refuse, one market is telling a different story and your evidence is weaker than it looks.",
+            "Dos índices suelen confirmarse; cuando se niegan, un mercado cuenta otra historia y tu evidencia es más débil de lo que parece."],
+      how: ["1) Compare MNQ and ES extremes. 2) Divergence = Gate 5 warning. 3) Require extra confirmation; compare sizes only 10-to-1 (NQ/MNQ, ES/MES).",
+            "1) Compara extremos MNQ y ES. 2) Divergencia = advertencia Puerta 5. 3) Exige confirmación extra; compara tamaños solo 10-a-1 (NQ/MNQ, ES/MES)."] },
+    "news-events": { n: ["news events", "noticias programadas"], m: 7,
+      ex: ["Simulated FOMC minute: range breaks both ways in 90 seconds, spreads triple. The disciplined student journaled WAIT before the release — procedure beat prediction.",
+           "Minuto FOMC simulado: el rango se rompe en ambas direcciones en 90 segundos, spreads se triplican. El estudiante disciplinado registró ESPERA antes del anuncio — el procedimiento venció a la predicción."],
+      ck: ["Around a scheduled release, what is the default decision and why?",
+           "Alrededor de un anuncio programado, ¿cuál es la decisión por defecto y por qué?"],
+      why: ["News reprices everything at once: stops slip, spreads widen, ranges fake. The risk you planned is not the risk you get.",
+            "Las noticias revalúan todo a la vez: stops deslizan, spreads se ensanchan, rangos fingen. El riesgo que planificaste no es el que recibes."],
+      how: ["1) Know the calendar (FOMC, CPI, jobs). 2) Default to WAIT around releases. 3) Verify event times from an official calendar — I have no live news feed here.",
+            "1) Conoce el calendario (FOMC, CPI, empleo). 2) ESPERA por defecto alrededor de anuncios. 3) Verifica horarios en un calendario oficial — no tengo feed de noticias en vivo aquí."] },
+    "candle-parts": { n: ["candle bodies and wicks", "cuerpos y mechas de velas"], m: 2,
+      ex: ["Simulated: long upper wick exactly at the range ceiling = rejection evidence. The same wick mid-range is mostly noise. Shape plus location plus confirmation.",
+           "Simulado: mecha superior larga justo en el techo del rango = evidencia de rechazo. La misma mecha en el centro es mayormente ruido. Forma más ubicación más confirmación."],
+      ck: ["What does a doji at a boundary say that a doji mid-range does not?",
+           "¿Qué dice un doji en un límite que un doji en el centro no dice?"],
+      why: ["Bodies show who won the close; wicks show where price traveled and got rejected. Reading both in context is reading the fight, not the shape.",
+            "Los cuerpos muestran quién ganó el cierre; las mechas, hasta dónde viajó el precio y fue rechazado. Leer ambos en contexto es leer la pelea, no la forma."],
+      how: ["1) Body: open-to-close winner. 2) Wicks: rejection travel. 3) Judge only at meaningful location, with confirmation.",
+            "1) Cuerpo: ganador apertura-cierre. 2) Mechas: viaje de rechazo. 3) Juzga solo en ubicación con significado, con confirmación."] },
+    "order-types": { n: ["order types", "tipos de orden"], m: 1,
+      ex: ["Simulated: a limit order at the boundary controls price but may never fill; a market order fills now at the ask, spread included. Match the order to the plan before you need it.",
+           "Simulado: una orden límite en el límite controla el precio pero puede nunca llenarse; una de mercado se llena ahora al ask, spread incluido. Ajusta la orden al plan antes de necesitarla."],
+      ck: ["Which order controls price, which controls speed — and what does each give up?",
+           "¿Qué orden controla el precio, cuál la velocidad — y qué sacrifica cada una?"],
+      why: ["Order type is where plan meets market mechanics: the wrong type silently adds spread and slippage to every decision.",
+            "El tipo de orden es donde el plan se encuentra con la mecánica del mercado: el tipo equivocado añade spread y deslizamiento en silencio a cada decisión."],
+      how: ["1) Market = now, best price. 2) Limit = your price or better, may not fill. 3) Stop = trigger that becomes market — how protective stops work. Practice in simulation.",
+            "1) Mercado = ahora, mejor precio. 2) Límite = tu precio o mejor, puede no llenarse. 3) Stop = gatillo que se vuelve mercado — así funcionan los stops protectores. Practica en simulación."] },
+    "bid-ask": { n: ["bid, ask and spread", "bid, ask y spread"], m: 1,
+      ex: ["Simulated: bid 27,500.00, ask 27,500.25 — a one-tick spread, $0.50 instant cost per MNQ contract round trip before commissions. News minute: spread four ticks, cost quadruples.",
+           "Simulado: bid 27,500.00, ask 27,500.25 — spread de un tick, $0.50 de costo instantáneo por contrato MNQ antes de comisiones. Minuto de noticias: spread de cuatro ticks, el costo se cuadruplica."],
+      ck: ["Why is a wide spread an instant cost even if price never moves?",
+           "¿Por qué un spread ancho es costo instantáneo aunque el precio no se mueva?"],
+      why: ["The spread is the market's toll booth. Ignoring it means your planned risk and target math are wrong from the first tick.",
+            "El spread es la caseta de peaje del mercado. Ignorarlo significa que tu matemática de riesgo y objetivo está mal desde el primer tick."],
+      how: ["1) Bid = best buyer, ask = best seller. 2) You buy at ask, sell at bid. 3) Wide spread = extra caution, especially thin hours and news.",
+            "1) Bid = mejor comprador, ask = mejor vendedor. 2) Compras al ask, vendes al bid. 3) Spread ancho = cautela extra, sobre todo horas delgadas y noticias."] },
+    "long-short": { n: ["long vs short", "largo vs corto"], m: 1,
+      ex: ["Simulated: long at a lower boundary with confirmation is a location story; short at the same lower boundary is fighting location. Direction is the last question, never the first.",
+           "Simulado: largo en un límite inferior con confirmación es historia de ubicación; corto en el mismo límite inferior pelea contra la ubicación. La dirección es la última pregunta, nunca la primera."],
+      ck: ["What four questions decide whether either direction is even allowed?",
+           "¿Qué cuatro preguntas deciden si alguna dirección está permitida?"],
+      why: ["Futures allow both directions, which doubles opportunity and doubles ways to be undisciplined. The framework, not the direction, is the edge you practice.",
+            "Los futuros permiten ambas direcciones, lo que duplica la oportunidad y las formas de ser indisciplinado. El marco, no la dirección, es el borde que practicas."],
+      how: ["1) Boundary, confirmation, agreement, planned risk first. 2) Direction follows location. 3) Simulation only here.",
+            "1) Límite, confirmación, acuerdo y riesgo planificado primero. 2) La dirección sigue a la ubicación. 3) Aquí solo simulación."] }
+  };
+  var TOPIC_PATTERNS = [
+    ["strategy-a", /(strategy a|estrategia a|six gates|seis puertas)/],
+    ["strategy-b", /(strategy b|estrategia b|outer range|rango exterior)/],
+    ["confirm-wait-reject", /(confirm.*wait.*reject|confirmar.*esperar.*rechazar|decision framework|marco de decision)/],
+    ["vwap", /(\bvwap\b|volume weighted|precio promedio ponderado)/],
+    ["ema", /(\bema\b|exponential moving|media movil exponencial|moving average)/],
+    ["rsi", /(\brsi\b|relative strength|divergence|divergencia)/],
+    ["dom", /(\bdom\b|depth of market|order book|profundidad|libro de ordenes)/],
+    ["bubbles", /(bubble|burbuja|big trade|operaciones grandes|order flow|flujo de ordenes|footprint)/],
+    ["gamma", /(gamma|dealer|options exposure|exposicion de opciones)/],
+    ["sizing", /(position sizing|tamano de posicion|how many contracts|cuantos contratos|risk rules|reglas de riesgo|\brisk\b|\briesgo\b|369|600)/],
+    ["journal", /(journal|diario|registrar)/],
+    ["psychology", /(psychology|psicologia|fomo|revenge|venganza|chasing|persiguiendo|discipline|disciplina|emotion|emocion|losing streak|racha)/],
+    ["session", /(session times|horario de la sesion|market hours|globex|overnight)/],
+    ["trend-range", /(trend|tendencia|range market|mercado en rango|pullback|retroceso)/],
+    ["stop-target", /(stop loss|stop-loss|take profit|take-profit|\bstop\b|\btarget\b|objetivo de ganancia)/],
+    ["tick-point", /(tick|point value|valor del punto|valor del tick)/],
+    ["slippage-fees", /(slippage|deslizamiento|commission|comision|fees)/],
+    ["margin-leverage", /(margin|margen|leverage|apalancamiento|notional)/],
+    ["timeframes", /(timeframe|temporalidad|15m|5m|1m|which chart|que grafico)/],
+    ["engulfing", /(engulf|envolvente)/],
+    ["structure", /(support|resistance|soporte|resistencia|market structure|estructura del mercado|swing)/],
+    ["volume", /(volume|volumen|participation|participacion)/],
+    ["drawdown-expectancy", /(drawdown|win rate|tasa de acierto|expectancy|expectativa|backtest)/],
+    ["opening-range", /(opening range|rango de apertura|premarket|premercado)/],
+    ["correlation", /(correlat|es and mnq|es y mnq|ten to one|10.to.1|diez a uno)/],
+    ["news-events", /(fomc|\bcpi\b|inflation report|news event|noticias|jobs report|nonfarm)/],
+    ["candle-parts", /(wick|mecha|doji|hammer|martillo|candle body|cuerpo de la vela|pin bar|candlestick|velas)/],
+    ["order-types", /(limit order|market order|stop order|orden limite|orden de mercado|orden stop|order types|tipos de orden)/],
+    ["bid-ask", /(\bbid\b|\bask\b|\bspread\b|oferta y demanda)/],
+    ["long-short", /(long vs short|largo vs corto|going long|going short|posicion larga|posicion corta)/],
+    ["curriculum", /(curriculum|curriculo|modules|modulos)/]
+  ];
+  function detectTopics(q) {
+    var found = [];
+    TOPIC_PATTERNS.forEach(function (pair) {
+      var m = pair[1].exec(q);
+      if (m) found.push({ id: pair[0], at: m.index });
+    });
+    found.sort(function (a, b) { return a.at - b.at; });
+    return found.map(function (f) { return f.id; });
+  }
+  function topicEntry(id) { return TOPIC_REASONING[id] || null; }
+  function topicName(id, es) {
+    var e = topicEntry(id);
+    return e ? e.n[es ? 1 : 0] : id;
+  }
+  function topicConcept(id, es) {
+    var e = topicEntry(id);
+    if (e && e.c) return e.c[es ? 1 : 0];
+    for (var i = 0; i < KNOWLEDGE.length; i++)
+      if (KNOWLEDGE[i].id === id) return es ? KNOWLEDGE[i].es : KNOWLEDGE[i].en;
+    return "";
+  }
+  function topicLabel(id) {
+    for (var i = 0; i < KNOWLEDGE.length; i++)
+      if (KNOWLEDGE[i].id === id) return KNOWLEDGE[i].label;
+    return "VERIFIED";
+  }
+  function reasoningFollowups(id, es) {
+    var name = topicName(id, es);
+    return es ? ["¿Por qué importa " + name + "?", "¿Cómo uso " + name + "?",
+                 "Dame otro ejemplo", "Hazme una pregunta"]
+              : ["Why does " + name + " matter?", "How do I use " + name + "?",
+                 "Give me another example", "Quiz me"];
+  }
+  function teachAnswer(id, lang) {
+    var es = lang === "es", e = topicEntry(id);
+    if (!e) return null;
+    var concept = topicConcept(id, es);
+    var steps = es ?
+      ["Paso 1 — Concepto: " + concept,
+       "Paso 2 — Ejemplo (simulado): " + e.ex[1],
+       "Paso 3 — Compruébate: " + e.ck[1]] :
+      ["Step 1 — Concept: " + concept,
+       "Step 2 — Example (simulated): " + e.ex[0],
+       "Step 3 — Check yourself: " + e.ck[0]];
+    return { text: steps.join("\n"), steps: steps, reasoning: "concept-example-check",
+      engine: "scripted-reasoning-v2", keepFull: true, noOffer: true,
+      label: topicLabel(id), topic: id, followups: reasoningFollowups(id, es),
+      spoken: (es ? "Paso 1, concepto: " : "Step 1, concept: ") +
+        firstSentences(concept, 1, 115) +
+        (es ? " En pantalla: un ejemplo simulado y una pregunta para comprobarte. Respóndela con tus palabras."
+            : " On screen: a simulated example and a check question. Answer it in your own words.") };
+  }
+  function compareAnswer(a, b, lang) {
+    var es = lang === "es";
+    if (!topicEntry(a) || !topicEntry(b) || a === b) return null;
+    var label = (topicLabel(a) === "UNVERIFIABLE" || topicLabel(b) === "UNVERIFIABLE")
+      ? "UNVERIFIABLE" : "VERIFIED";
+    var text = es ?
+      topicName(a, es) + " vs " + topicName(b, es) + " — no son rivales, son trabajos distintos. " +
+      topicName(a, es) + ": " + firstSentences(topicConcept(a, es), 2, 260) + " " +
+      topicName(b, es) + ": " + firstSentences(topicConcept(b, es), 2, 260) +
+      " Úsalos juntos así: " + topicEntry(a).how[1] +
+      " Ninguno de los dos es permiso por sí solo — deciden límite, confirmación, acuerdo y riesgo planificado, o ESPERA." :
+      topicName(a, es) + " vs " + topicName(b, es) + " — not rivals, different jobs. " +
+      topicName(a, es) + ": " + firstSentences(topicConcept(a, es), 2, 260) + " " +
+      topicName(b, es) + ": " + firstSentences(topicConcept(b, es), 2, 260) +
+      " Use them together like this: " + topicEntry(a).how[0] +
+      " Neither one is permission by itself — boundary, confirmation, agreement and planned risk decide, or WAIT.";
+    return { text: text, reasoning: "compare", engine: "scripted-reasoning-v2",
+      keepFull: true, noOffer: true, label: label, topic: a,
+      followups: reasoningFollowups(a, es),
+      spoken: firstSentences(text, 2, 220) };
+  }
+  function whyAnswer(id, lang) {
+    var es = lang === "es", e = topicEntry(id);
+    if (!e) return null;
+    var text = (es ? "Por qué importa " + topicName(id, es) + ": " + e.why[1] +
+        " En una frase: " + firstSentences(topicConcept(id, es), 1, 200) +
+        " ¿Quieres el ejemplo simulado o cómo usarlo paso a paso?"
+      : "Why " + topicName(id, es) + " matters: " + e.why[0] +
+        " In one line: " + firstSentences(topicConcept(id, es), 1, 200) +
+        " Want the simulated example, or how to use it step by step?");
+    return { text: text, reasoning: "why", engine: "scripted-reasoning-v2",
+      keepFull: true, noOffer: true, label: topicLabel(id), topic: id,
+      followups: reasoningFollowups(id, es), spoken: firstSentences(text, 2, 220) };
+  }
+  function howAnswer(id, lang) {
+    var es = lang === "es", e = topicEntry(id);
+    if (!e) return null;
+    var text = (es ? "Cómo usar " + topicName(id, es) + ", paso a paso: " + e.how[1] +
+        " Ejemplo simulado: " + e.ex[1]
+      : "How to use " + topicName(id, es) + ", step by step: " + e.how[0] +
+        " Simulated example: " + e.ex[0]);
+    return { text: text, reasoning: "how", engine: "scripted-reasoning-v2",
+      keepFull: true, noOffer: true, label: topicLabel(id), topic: id,
+      followups: reasoningFollowups(id, es),
+      spoken: firstSentences(text, 2, 220) };
+  }
+  function practiceAnswer(id, lang) {
+    var es = lang === "es", e = id ? topicEntry(id) : null;
+    var mod = e ? MODULES[e.m - 1] : null;
+    var text = e ? (es ?
+      "Practica " + topicName(id, es) + " así: 1) Relee el Módulo " + e.m + " (" + mod.es + ") buscando solo esta idea. 2) Diez minutos en el Modo de Entrenamiento: en cada ejercicio di en voz alta dónde está el límite, si hay confirmación, si acuerdan 15m/5m/1m y si el riesgo cabe — tú presionas Confirmar, Esperar o Rechazar. 3) Registra cada decisión y el porqué, incluyendo los ESPERA. 4) Vuelve y dime «hazme una pregunta» de este tema. Solo simulación."
+      : "Practice " + topicName(id, es) + " like this: 1) Re-read Module " + e.m + " (" + mod.en + ") hunting only this idea. 2) Ten minutes in Training Mode: on each exercise say out loud where the boundary is, whether confirmation exists, whether 15m/5m/1m agree, and whether risk fits — you press Confirm, Wait, or Reject. 3) Journal every decision and why, including WAITs. 4) Come back and say \"quiz me\" on this topic. Simulation only.")
+      : (es ?
+      "Practica así: 1) Elige un módulo y una sola idea. 2) Diez minutos en el Modo de Entrenamiento diciendo en voz alta límite, confirmación, acuerdo 15m/5m/1m y riesgo — tú presionas la decisión. 3) Registra cada Confirmar/Esperar/Rechazar y el porqué. Solo simulación."
+      : "Practice like this: 1) Pick one module and one idea. 2) Ten minutes in Training Mode saying boundary, confirmation, 15m/5m/1m agreement and risk out loud — you press the decision. 3) Journal every Confirm/Wait/Reject and why. Simulation only.");
+    return { text: text, reasoning: "practice", engine: "scripted-reasoning-v2",
+      keepFull: true, noOffer: true, label: "VERIFIED", topic: id || "curriculum",
+      followups: es ? ["Llévame al simulador", "Hazme una pregunta", "Mi plan de estudio personalizado", "¿Qué debo estudiar después?"]
+                    : ["Take me to the simulator", "Quiz me", "My personalized study plan", "What should I study next?"],
+      spoken: firstSentences(text, 2, 220) };
+  }
+  /* Personalized study plan from the student's local profile only:
+     weak topics first, then the next unseen module in order, level
+     wording, quiz/journal-aware practice. Nothing leaves the browser
+     and no rule changes — $369/$600/1 MNQ are constants here. */
+  function personalizedStudyPlan(profile, lang, pageContext) {
+    var es = lang === "es";
+    var pr = profile || defaultProfile();
+    var weak = weakTopics(pr);
+    var seen = pr.modulesSeen || [];
+    var nextModule = null;
+    for (var i = 0; i < MODULES.length; i++)
+      if (seen.indexOf(MODULES[i].n) < 0) { nextModule = MODULES[i]; break; }
+    if (!nextModule && pageContext && pageContext.module && pageContext.module < 8)
+      nextModule = MODULES[pageContext.module];
+    var hasMemory = !!(pr.asks || pr.quiz.asked || weak.length || seen.length || pr.level);
+    var lines = [], spoken;
+    if (weak.length) {
+      var w0 = weak[0].id, we = topicEntry(w0);
+      lines.push(es ?
+        "1) Refuerza primero tu tema débil: " + topicName(w0, es) +
+          (we ? " (Módulo " + we.m + ")" : "") +
+          ". Pídeme «enséñame " + topicName(w0, es) + " paso a paso», responde la pregunta de comprobación y luego «hazme una pregunta» hasta acertar dos seguidas."
+        : "1) Strengthen your weak topic first: " + topicName(w0, es) +
+          (we ? " (Module " + we.m + ")" : "") +
+          ". Ask me \"teach me " + topicName(w0, es) + " step by step\", answer the check question, then \"quiz me\" until you get two right in a row.");
+      if (weak.length > 1)
+        lines.push(es ? "2) Después, tu segundo tema a reforzar: " +
+            weak.slice(1).map(function (w) { return topicName(w.id, es); }).join(", ") +
+            " — mismo ciclo: concepto, ejemplo simulado, comprobación."
+          : "2) Then your next topic to strengthen: " +
+            weak.slice(1).map(function (w) { return topicName(w.id, es); }).join(", ") +
+            " — same cycle: concept, simulated example, check.");
+    }
+    if (nextModule)
+      lines.push((lines.length + 1) + (es ?
+        ") Sigue el currículo en orden: Módulo " + nextModule.n + " — " + nextModule.es +
+          " (" + nextModule.topicEs + "). Cierra con su evaluación; si fallas, repite el módulo, no solo el examen."
+        : ") Continue the curriculum in order: Module " + nextModule.n + " — " + nextModule.en +
+          " (" + nextModule.topicEn + "). Close with its knowledge check; if you miss, repeat the module, not just the quiz."));
+    else
+      lines.push((lines.length + 1) + (es ?
+        ") Ya viste los 8 módulos: tu siguiente paso es práctica en simulación y diario, con revisión semanal de cumplimiento de reglas."
+        : ") You have seen all 8 modules: your next step is simulation practice and journaling, with a weekly rule-following review."));
+    var journalTotal = (pr.journal.wait || 0) + (pr.journal.confirm || 0) + (pr.journal.reject || 0);
+    lines.push((lines.length + 1) + (es ?
+      ") Práctica: diez minutos de Modo de Entrenamiento por sesión, registrando cada Confirmar/Esperar/Rechazar y el porqué" +
+        (journalTotal ? " — ya llevas " + journalTotal + " decisiones registradas; sigue midiendo proceso, no solo resultado." : ".")
+      : ") Practice: ten minutes of Training Mode per sitting, journaling every Confirm/Wait/Reject and why" +
+        (journalTotal ? " — you already have " + journalTotal + " journaled decisions; keep measuring process, not just outcome." : ".")));
+    if (pr.level === "beginner")
+      lines.push((lines.length + 1) + (es ?
+        ") Nivel principiante guardado: una idea por sesión, en palabras simples; dime «más simple» cuando algo suene técnico."
+        : ") Beginner level saved: one idea per sitting, in simple words; say \"simpler\" whenever something sounds technical."));
+    else if (pr.level === "advanced")
+      lines.push((lines.length + 1) + (es ?
+        ") Nivel avanzado guardado: añade una pregunta «Investiga:» por sesión y exige etiquetas de evidencia en cada respuesta."
+        : ") Advanced level saved: add one \"Research:\" question per sitting and demand evidence labels on every answer."));
+    if (pr.quiz.asked)
+      lines.push((lines.length + 1) + (es ?
+        ") Tu marca en evaluaciones aquí: " + pr.quiz.correct + "/" + pr.quiz.asked +
+          ". La meta no es perfección — es que los temas débiles bajen de la lista."
+        : ") Your quiz mark here: " + pr.quiz.correct + "/" + pr.quiz.asked +
+          ". The goal is not perfection — it is weak topics dropping off the list."));
+    var head = es ?
+      (hasMemory ? "Plan de estudio personalizado (desde tu perfil local en este navegador — modo guiado, nada sale de aquí): "
+                 : "Plan de estudio M&Q (todavía no tengo memoria tuya en este navegador, así que es el plan inicial — pregúntame y responde evaluaciones y lo personalizo): ")
+      : (hasMemory ? "Personalized study plan (from your local profile in this browser — scripted mode, nothing leaves here): "
+                   : "M&Q study plan (I have no memory of you in this browser yet, so this is the starter plan — ask and answer quizzes and I will personalize it): ");
+    var tail = es ? " Práctica antes que rendimiento — el conocimiento es el legado. Di «olvida mi perfil» para borrar tu memoria local."
+                  : " Practice before performance — knowledge is the legacy. Say \"forget my profile\" to erase your local memory.";
+    spoken = weak.length ?
+      (es ? "Tu plan personalizado: primero refuerza " + topicName(weak[0].id, es) +
+              ", luego sigue el currículo en orden, con diez minutos de simulación registrada por sesión. El plan completo está en pantalla."
+          : "Your personalized plan: strengthen " + topicName(weak[0].id, es) +
+              " first, then continue the curriculum in order, with ten minutes of journaled simulation per sitting. The full plan is on screen.")
+      : (es ? "Plan simple: un módulo por sesión, en orden, con su evaluación y diez minutos de simulación registrada. Te dejé el plan en pantalla."
+            : "Simple plan: one module per sitting, in order, with its knowledge check and ten minutes of journaled simulation. I put the plan on screen.");
+    return { text: head + lines.join(" ") + tail, spoken: spoken,
+      reasoning: "personalized-study-plan", engine: "scripted-reasoning-v2",
+      keepFull: true, noOffer: true, label: "VERIFIED", topic: "curriculum",
+      followups: es ? ["Enséñame " + (weak.length ? topicName(weak[0].id, es) : "VWAP") + " paso a paso",
+                       "Hazme una pregunta", "Llévame al simulador", "¿Cuáles son mis temas débiles?"]
+                    : ["Teach me " + (weak.length ? topicName(weak[0].id, es) : "VWAP") + " step by step",
+                       "Quiz me", "Take me to the simulator", "What are my weak topics?"] };
+  }
+  /* Structured gateway request, ready for a future founder-approved
+     server. Carries no key, no corrections text, no journal content:
+     only the question, language, role, thread topic and weak-topic
+     ids, plus the hard constraints any answer must obey. */
+  function buildGatewayRequest(rawQ, ctx, lang) {
+    ctx = ctx || {};
+    return { v: 2, kind: "teacher-open-question",
+      question: String(rawQ || "").slice(0, 500),
+      lang: lang === "es" ? "es" : "en",
+      role: ["lesson", "coach", "research"].indexOf(ctx.role) >= 0 ? ctx.role : "lesson",
+      lastTopic: ctx.lastTopic || null,
+      weakTopics: weakTopics(ctx.profile).map(function (w) { return w.id; }),
+      level: (ctx.profile && ctx.profile.level) || null,
+      structure: ["concept", "example", "check"],
+      constraints: { educationOnly: true, simulationOnly: true, noSignals: true,
+        noProfitPromises: true, conciseFirst: true,
+        label: "AI INTERPRETATION", fallback: "scripted-reasoning-v2" } };
+  }
+  function reasoningAnswer(rawQ, ctx, lang) {
+    var es = lang === "es", q = norm(rawQ);
+    ctx = ctx || {};
+    if (ctx.researchAsk) return null; /* RESEARCH structure owns it */
+    /* Guardrails stay with answerCore: never reason around them. */
+    if (/(should i (buy|sell|long|short|enter|trade)|debo (comprar|vender|entrar|operar)|(buy|sell|enter|exit) (now|here|today)|compra ahora|vende ahora|entra ahora|give me a signal|dame una senal|current price|precio actual|guarantee|garantiz|real money|dinero real)/.test(q))
+      return null;
+    var topics = detectTopics(q);
+    var last = ctx.lastTopic && topicEntry(ctx.lastTopic) ? ctx.lastTopic : null;
+    /* Follow-up: "compare it with RSI" / "compáralo con RSI" */
+    if (/(compare (it|that|this)|compa?ralo|comparalo|y comparado con|compared (to|with) (it|that))/.test(q) &&
+        last && topics.length && topics[0] !== last)
+      return compareAnswer(last, topics[0], lang);
+    /* Generalized compare: any two known topics. */
+    if (/( vs | versus | contra |difference between|diferencia entre|compare|compara|which is better|cual es mejor|or better|o mejor)/.test(q) &&
+        topics.length >= 2)
+      return compareAnswer(topics[0], topics[1], lang);
+    /* Practice follow-up: "how do I practice that?" */
+    if (/(how do i practice|how to practice|como practico|como practicar|practice (that|this|it)|practicar eso)/.test(q))
+      return practiceAnswer(topics[0] || last, lang);
+    /* Why: named topic, or thread follow-up "why does that matter?" */
+    if (/(^why\b|why does|why is|why do|why would|por que|para que)/.test(q) &&
+        !/(why.*(wait|waiting)|por que.*esper|anchor|ancla)/.test(q)) {
+      var whyTopic = topics[0] || ((/(that|it|this|eso|esto)/.test(q) || q.replace(/[^a-z ]/g, "").trim().split(/\s+/).length <= 3) ? last : null);
+      if (whyTopic) return whyAnswer(whyTopic, lang);
+    }
+    /* How: use/read a known topic step by step. */
+    if (/(how do i use|how to use|how does .* work|how do i read|como uso|como se usa|como funciona|como leo)/.test(q) &&
+        !/(training|entrenamiento|simulator|simulador|how many|cuantos)/.test(q) && topics.length)
+      return howAnswer(topics[0], lang);
+    /* Multi-step teach: concept -> simulated example -> check. */
+    if (/(teach me|walk me through|step by step|deeply|deep dive|full lesson|ensename|paso a paso|a fondo|leccion completa|explica.*(completo|a fondo|paso a paso)|guiame por)/.test(q)) {
+      var teachTopic = topics[0] || last;
+      if (teachTopic) return teachAnswer(teachTopic, lang);
+    }
+    return null;
+  }
+
   var LABELS = ["VERIFIED", "ESTIMATED", "DELAYED", "PROPOSED", "UNVERIFIABLE", "AI INTERPRETATION"];
   function labelText(label, es) {
     if (label === "ESTIMATED") return es ? "ESTIMADO" : "ESTIMATED";
@@ -969,6 +1601,7 @@
     ctx = ctx || {};
     r = r || {}; role = ["lesson", "coach", "research"].indexOf(role) >= 0 ? role : "lesson";
     r.role = role; r.label = r.label || "VERIFIED";
+    r.engine = r.engine || "scripted-reasoning-v2";
     var full = String(r.text || "");
     r.full = full;
     var detail = !!ctx.detail;
@@ -1007,7 +1640,7 @@
                    role === "coach" ? (es ? "GUÍA · " : "COACH · ") :
                                       (es ? "LECCIÓN · " : "LESSON · ");
       r.text = prefix + labelText(r.label, es) + " — " + direct +
-        (detail && role === "lesson" ?
+        (detail && role === "lesson" && !r.reasoning ?
           (es ? " Compruébate: ¿puedes explicarlo en una frase y decir qué evidencia lo confirmaría?" :
                 " Check yourself: can you explain it in one sentence and name the evidence that would confirm it?") : "") +
         offer;
@@ -1064,22 +1697,57 @@
     });
     return chunks.filter(Boolean);
   }
+  /* Distinct Teacher voice (advanced v2): warm male professor,
+     measured pace — his own voice EN/ES, not THE ENFORCER's.
+     Pitch below 1.0 warms/deepens device voices; ES runs a touch
+     slower for clarity. Rate multiplier (Slower button) scales it. */
+  var TEACHER_VOICE = {
+    en: { pitch: 0.82, rate: 0.94, langTag: "en-US", character: "warm male professor" },
+    es: { pitch: 0.84, rate: 0.90, langTag: "es-MX", character: "profesor cálido" }
+  };
+  function voiceProfileFor(lang, rateMultiplier) {
+    var p = TEACHER_VOICE[lang === "es" ? "es" : "en"];
+    var rate = p.rate * (rateMultiplier || 1);
+    return { pitch: p.pitch, langTag: p.langTag, character: p.character,
+      rate: Math.min(1.15, Math.max(0.55, rate)) };
+  }
   function pickVoiceFrom(voices, lang) {
     lang = lang === "es" ? "es" : "en";
-    var male = ["david", "christopher", "eric", "guy", "jorge", "raul", "pablo",
-      "diego", "carlos", "daniel", "alex", "fred", "male", "masculino", "hombre"];
-    var female = ["zira", "aria", "jenny", "samantha", "paulina", "lucia",
-      "sabina", "maria", "helena", "female", "femenina", "mujer",
-      "google espanol", "google us english"];
+    /* Warm male teacher preferred in BOTH languages; audibility
+       still beats gender, and a wrong-language voice is never
+       forced (null lets the device choose for u.lang). */
+    var male = ["david", "christopher", "eric", "guy", "ryan", "brian",
+      "matthew", "justin", "joey", "russell", "george", "james", "william",
+      "thomas", "aaron", "arthur", "gordon", "reed", "daniel", "alex",
+      "fred", "jorge", "raul", "pablo", "diego", "carlos", "juan", "miguel",
+      "alejandro", "enrique", "alvaro", "antonio", "male", "masculino",
+      "hombre", "uk english male", "english male"];
+    var female = ["zira", "aria", "jenny", "samantha", "karen", "moira",
+      "tessa", "fiona", "veena", "paulina", "lucia", "sabina", "maria",
+      "helena", "elvira", "dalia", "catalina", "francisca", "female",
+      "femenina", "mujer", "google espanol", "google us english",
+      "uk english female", "english female"];
+    var novelty = ["zarvox", "trinoids", "bells", "cellos", "organ",
+      "whisper", "bad news", "good news", "bahh", "boing", "deranged",
+      "hysterical", "pipe organ", "super star", "wobble", "bubbles",
+      "albert", "junior", "kathy", "ralph", "princess", "vicki", "victoria"];
+    function hintHit(name, hint) {
+      if (hint.indexOf(" ") >= 0) return name.indexOf(hint) >= 0;
+      return new RegExp("\\b" + hint + "\\b").test(name);
+    }
     var best = null, bs = -1e9;
     (voices || []).forEach(function (v) {
       if (!v || !v.lang || v.lang.toLowerCase().indexOf(lang) !== 0) return;
       var s = 0, n = norm(v.name + " " + (v.voiceURI || ""));
-      male.forEach(function (h) { if (n.indexOf(h) >= 0) s += 90; });
-      female.forEach(function (h) { if (n.indexOf(h) >= 0) s -= 110; });
-      var vl = v.lang.toLowerCase();
+      male.forEach(function (h) { if (hintHit(n, h)) s += 90; });
+      female.forEach(function (h) { if (hintHit(n, h)) s -= 110; });
+      novelty.forEach(function (h) { if (hintHit(n, h)) s -= 200; });
+      var vl = v.lang.toLowerCase().replace("_", "-");
       if (lang === "es" && (vl === "es-mx" || vl === "es-us")) s += 25;
+      else if (lang === "es" && vl === "es-es") s += 10;
       if (lang === "en" && vl === "en-us") s += 25;
+      else if (lang === "en" && vl === "en-gb") s += 10;
+      if (/(natural|neural|premium|enhanced|wavenet)/.test(n)) s += 18;
       if (v.localService) s += 8;
       if (v.default) s += 4;
       if (s > bs) { bs = s; best = v; }
@@ -1274,8 +1942,9 @@
     var wasSpeaking = synth.speaking || synth.pending;
     if (wasSpeaking) { try { synth.cancel(); } catch (e) {} }
     try { if (synth.paused) synth.resume(); } catch (e) {}
-    var rate = Math.min(1.15, Math.max(0.55, opts.rate || (lang === "es" ? 0.92 : 0.95)));
-    var pitch = opts.pitch || 0.86;
+    var profile = voiceProfileFor(lang);
+    var rate = Math.min(1.15, Math.max(0.55, opts.rate || profile.rate));
+    var pitch = opts.pitch || profile.pitch;
     var retried = false;
     function queue(usePickedVoice) {
       if (seq !== speakSeq) return;
@@ -1285,7 +1954,7 @@
         var u = new SpeechSynthesisUtterance(chunk);
         u.volume = 1; u.rate = rate; u.pitch = pitch;
         if (picked) { u.voice = picked; u.lang = picked.lang; }
-        else u.lang = lang === "es" ? "es-MX" : "en-US";
+        else u.lang = profile.langTag;
         u.onstart = function () {
           if (seq !== speakSeq) return;
           started = true; voiceUnlocked = true;
@@ -1351,10 +2020,11 @@
     }
     var userOnStart = opts.onStart, userOnEnd = opts.onEnd,
         userOnError = opts.onError, userOnBlocked = opts.onBlocked;
+    var vp = voiceProfileFor(state.lang, state.rate || 1);
     return speakCore(text, {
       lang: state.lang,
-      rate: (state.lang === "es" ? 0.92 : 0.95) * (state.rate || 1),
-      pitch: 0.86,
+      rate: vp.rate,
+      pitch: vp.pitch,
       onStart: function (voice) {
         setStatus(t().speaking + (voice ? " · " + voice.name : ""));
         setFace("speaking");
@@ -1419,7 +2089,8 @@
       setState: setLipState, attach: lipAttach,
       refreshVoices: refreshVoices, pickVoiceFor: pickVoiceFor,
       isUnlocked: function () { return voiceUnlocked; },
-      chunkSpeechText: chunkSpeechText, version: "lipsync-voice-dec20"
+      chunkSpeechText: chunkSpeechText, voiceProfileFor: voiceProfileFor,
+      teacherVoice: TEACHER_VOICE, version: "teacher-advanced-v2-dec20"
     };
   }
 
@@ -1625,7 +2296,13 @@
       if (!fallback.openQuestion || !url || !window.fetch) { say(fallback.text, fallback.spoken); return; }
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
-      fetch(url + "?q=" + encodeURIComponent(q) + "&lang=" + state.lang + "&role=" + state.role,
+      var gw = buildGatewayRequest(q, { role: state.role, lastTopic: state.lastTopic, profile: loadProfile() }, state.lang);
+      fetch(url + "?q=" + encodeURIComponent(gw.question) + "&lang=" + gw.lang + "&role=" + gw.role +
+        "&v=" + gw.v + "&kind=" + encodeURIComponent(gw.kind) +
+        "&structure=" + encodeURIComponent(gw.structure.join(",")) +
+        (gw.lastTopic ? "&lastTopic=" + encodeURIComponent(gw.lastTopic) : "") +
+        (gw.weakTopics.length ? "&weakTopics=" + encodeURIComponent(gw.weakTopics.join(",")) : "") +
+        (gw.level ? "&level=" + encodeURIComponent(gw.level) : ""),
         { method: "GET", signal: ctrl ? ctrl.signal : undefined })
         .then(function (res) { if (!res.ok) throw new Error("gateway"); return res.text(); })
         .then(function (txt) {
@@ -1846,7 +2523,13 @@
     };
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS, chunkSpeechText: chunkSpeechText, pickVoiceFrom: pickVoiceFrom, visemeForWord: visemeForWord, wordSchedule: wordSchedule, topicFollowups: topicFollowups, firstSentences: firstSentences, wantsDetail: wantsDetail, SUGGESTIONS: SUGGESTIONS, rotatingChips: rotatingChips, answerOpen: answerOpen, openFallback: openFallback, ROLE_ACTIONS: ROLE_ACTIONS, defaultProfile: defaultProfile, learnFrom: learnFrom, weakTopics: weakTopics, profileSummary: profileSummary, PROFILE_KEY: PROFILE_KEY };
+    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS, chunkSpeechText: chunkSpeechText, pickVoiceFrom: pickVoiceFrom, visemeForWord: visemeForWord, wordSchedule: wordSchedule, topicFollowups: topicFollowups, firstSentences: firstSentences, wantsDetail: wantsDetail, SUGGESTIONS: SUGGESTIONS, rotatingChips: rotatingChips, answerOpen: answerOpen, openFallback: openFallback, ROLE_ACTIONS: ROLE_ACTIONS, defaultProfile: defaultProfile, learnFrom: learnFrom, weakTopics: weakTopics, profileSummary: profileSummary, PROFILE_KEY: PROFILE_KEY,
+      TOPIC_REASONING: TOPIC_REASONING, detectTopics: detectTopics,
+      reasoningAnswer: reasoningAnswer, teachAnswer: teachAnswer,
+      compareAnswer: compareAnswer, whyAnswer: whyAnswer, howAnswer: howAnswer,
+      practiceAnswer: practiceAnswer, personalizedStudyPlan: personalizedStudyPlan,
+      buildGatewayRequest: buildGatewayRequest,
+      TEACHER_VOICE: TEACHER_VOICE, voiceProfileFor: voiceProfileFor };
     return;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
