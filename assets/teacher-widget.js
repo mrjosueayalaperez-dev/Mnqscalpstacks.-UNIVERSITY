@@ -13,7 +13,8 @@
    ENFORCER): 1 LESSON teaches the curriculum deep, 2 COACH guides the
    simulator/Training Mode step by step (the student presses every
    decision), 3 RESEARCH answers concepts as evidence -> interpretation
-   -> risk -> journal with VERIFIED / ESTIMATED / UNVERIFIABLE labels.
+   -> risk -> journal with VERIFIED / ESTIMATED / DELAYED / PROPOSED /
+   UNVERIFIABLE / AI INTERPRETATION labels (EN/ES).
    The Teacher NEVER gives execution or buy/sell instructions; execution
    belongs to THE ENFORCER. Teacher Intelligence lives here in the
    University (education). THE ENFORCER lives separately in the Command Center
@@ -307,8 +308,20 @@
   /* ---- Expanded local knowledge (beyond Phase I basics, EN/ES) ----
      label: VERIFIED = published curriculum / contract math;
      ESTIMATED = interpretation of supplied/simulated context;
-     UNVERIFIABLE = needs a licensed live feed or data we do not have. */
+     DELAYED = data known to lag real time (state the delay, never call
+     it live); PROPOSED = a setting/idea not approved for use;
+     UNVERIFIABLE = needs a licensed live feed or data we do not have;
+     AI INTERPRETATION = the Teacher's reading of context, not evidence. */
   var KNOWLEDGE = [
+    { id: "delayed-feed", label: "DELAYED", re: /(delayed|delay|lagging|stale (data|tape|feed)|retraso|demora|datos viejos)/,
+      en: "DELAYED means the data lags real time. A delayed tape can teach structure, but it cannot confirm a live entry: state the measured delay, never call delayed data live, and WAIT when freshness cannot be proven. In this University the tape is simulated, so treat every price here as teaching data, not a market quote.",
+      es: "RETRASADO significa que los datos van detrás del tiempo real. Una cinta retrasada puede enseñar estructura, pero no puede confirmar una entrada en vivo: declara el retraso medido, nunca llames en vivo a un dato retrasado, y ESPERA cuando no se pueda probar la frescura. En esta Universidad la cinta es simulada, así que trata cada precio aquí como dato didáctico, no como cotización del mercado." },
+    { id: "proposed-settings", label: "PROPOSED", re: /(proposed|proposal|edge zone|min(imum)? range|propuesto|propuesta|zona de borde|rango minimo)/,
+      en: "PROPOSED means an idea or setting that is NOT APPROVED for use yet — for example placeholder costs, an edge-zone width, or a minimum-range filter. Study it, journal it in simulation, but do not trade on it until the founder approves it and it is labeled VERIFIED. Education only.",
+      es: "PROPUESTO significa una idea o ajuste que aún NO ESTÁ APROBADO para uso — por ejemplo costos de marcador, un ancho de zona de borde o un filtro de rango mínimo. Estúdialo, regístralo en simulación, pero no operes con él hasta que el fundador lo apruebe y se etiquete VERIFICADO. Solo educación." },
+    { id: "ai-interpretation", label: "AI INTERPRETATION", re: /(your opinion|what do you think|interpretation|interpretacion|que opinas|tu opinion)/,
+      en: "AI INTERPRETATION is my reading of the context you described — it is not evidence and not a signal. Evidence is what the chart and rules show; interpretation is one possible story about it. State both separately, name what would prove the story wrong, and let the gates decide: boundary, confirmation, agreement, planned risk — or WAIT.",
+      es: "INTERPRETACIÓN IA es mi lectura del contexto que describiste — no es evidencia ni una señal. La evidencia es lo que muestran el gráfico y las reglas; la interpretación es una historia posible sobre eso. Declara ambas por separado, nombra qué probaría que la historia es falsa, y deja que decidan las compuertas: límite, confirmación, acuerdo, riesgo planificado — o ESPERA." },
     { id: "vwap", label: "VERIFIED", re: /(vwap|volume weighted|precio promedio ponderado)/,
       en: "VWAP is the volume-weighted average price: where the average contract actually traded, not just where price visited. M&Q teaches the 9:30 AM-4:00 PM ET session anchor; a different anchor gives a different line, so always state your anchor. Above VWAP, buyers who traded today are on average in profit; below it, they are underwater — that is context about who is comfortable, never permission to enter. In Strategy B, VWAP is supporting evidence only: boundary plus engulfing confirmation plus 15m/5m/1m agreement decide, or WAIT. Module 4.",
       es: "VWAP es el precio promedio ponderado por volumen: dónde se negoció en promedio cada contrato, no solo dónde visitó el precio. M&Q enseña el ancla de la sesión 9:30 AM-4:00 PM ET; otro ancla da otra línea, así que declara siempre tu ancla. Sobre VWAP, los compradores de hoy están en promedio en ganancia; debajo, están bajo el agua — eso es contexto de quién está cómodo, nunca permiso para entrar. En la Estrategia B, VWAP es solo apoyo: deciden el límite, la confirmación envolvente y el acuerdo 15m/5m/1m, o ESPERA. Módulo 4." },
@@ -350,9 +363,13 @@
     for (var i = 0; i < KNOWLEDGE.length; i++) if (KNOWLEDGE[i].re.test(q)) return KNOWLEDGE[i];
     return null;
   }
+  var LABELS = ["VERIFIED", "ESTIMATED", "DELAYED", "PROPOSED", "UNVERIFIABLE", "AI INTERPRETATION"];
   function labelText(label, es) {
     if (label === "ESTIMATED") return es ? "ESTIMADO" : "ESTIMATED";
+    if (label === "DELAYED") return es ? "RETRASADO" : "DELAYED";
+    if (label === "PROPOSED") return es ? "PROPUESTO" : "PROPOSED";
     if (label === "UNVERIFIABLE") return es ? "NO VERIFICABLE" : "UNVERIFIABLE";
+    if (label === "AI INTERPRETATION") return es ? "INTERPRETACIÓN IA" : "AI INTERPRETATION";
     return es ? "VERIFICADO" : "VERIFIED";
   }
   /* Role framing: same evidence, three jobs. Guardrails pass through. */
@@ -364,8 +381,8 @@
     if (role === "research") {
       r.text = (es ? "INVESTIGA · " : "RESEARCH · ") + labelText(r.label, es) + "\n" +
         (es ? "Evidencia: " : "Evidence: ") + r.text + "\n" +
-        (es ? "Interpretación: esto describe contexto, no una instrucción; la ejecución pertenece a EL EJECUTOR (THE ENFORCER), nunca al Maestro. " :
-              "Interpretation: this describes context, not an instruction; execution belongs to THE ENFORCER, never the Teacher. ") +
+        (es ? "Interpretación IA: esto describe contexto, no una instrucción; la ejecución pertenece a EL EJECUTOR (THE ENFORCER), nunca al Maestro. " :
+              "AI interpretation: this describes context, not an instruction; execution belongs to THE ENFORCER, never the Teacher. ") +
         (es ? "Riesgo: si la evidencia falta o no se puede verificar, la decisión disciplinada es ESPERAR. " :
               "Risk: if evidence is missing or unverifiable, the disciplined decision is WAIT. ") +
         (es ? "Diario: registra la evidencia, la etiqueta y tu decisión — también los ESPERA." :
@@ -570,8 +587,12 @@
         .then(function (txt) {
           clearTimeout(timer);
           if (!txt || txt.length > 4000) throw new Error("gateway");
-          say(txt + (state.lang === "es" ? " [Puerta de enlace de solo lectura; el Maestro nunca da instrucciones de compra/venta.]" :
-                                           " [Read-only gateway; the Teacher never gives buy/sell instructions.]"));
+          /* Guardrail filter: gateway text is AI INTERPRETATION, never an
+             instruction. Execution/profit-promise language = fallback. */
+          if (/(\b(buy|sell|enter|exit) (now|here|at)\b|guaranteed|profit promise|compra ahora|vende ahora|entra ahora|ganancia garantizada)/i.test(txt)) throw new Error("gateway-filtered");
+          say((state.lang === "es" ? "INTERPRETACIÓN IA · " : "AI INTERPRETATION · ") + txt +
+              (state.lang === "es" ? " [Puerta de enlace de solo lectura; el Maestro nunca da instrucciones de compra/venta.]" :
+                                     " [Read-only gateway; the Teacher never gives buy/sell instructions.]"));
         })
         .catch(function () {
           clearTimeout(timer);
@@ -673,7 +694,7 @@
     };
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer };
+    module.exports = { answerQuestion: answerQuestion, detectPageContext: detectPageContext, MODULES: MODULES, twoIntelligences: twoIntelligences, KNOWLEDGE: KNOWLEDGE, frameAnswer: frameAnswer, labelText: labelText, LABELS: LABELS };
     return;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();

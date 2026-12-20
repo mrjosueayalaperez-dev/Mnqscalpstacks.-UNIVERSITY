@@ -4,7 +4,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { answerQuestion, detectPageContext, MODULES, twoIntelligences } =
+const { answerQuestion, detectPageContext, MODULES, twoIntelligences, labelText, LABELS } =
   require("../assets/teacher-widget.js");
 
 test("curriculum has 8 modules EN/ES with files", () => {
@@ -167,4 +167,24 @@ test("voice commands + follow-up memory across roles", () => {
   assert.match(follow.text, /RESEARCH/);
   assert.match(follow.text, /VWAP is the volume-weighted/);
   assert.ok(Array.isArray(follow.followups) && follow.followups.length > 0);
+});
+
+test("label taxonomy complete EN/ES (Dec 20 defects)", () => {
+  assert.deepEqual(LABELS, ["VERIFIED", "ESTIMATED", "DELAYED", "PROPOSED", "UNVERIFIABLE", "AI INTERPRETATION"]);
+  assert.equal(labelText("DELAYED", false), "DELAYED");
+  assert.equal(labelText("DELAYED", true), "RETRASADO");
+  assert.equal(labelText("PROPOSED", true), "PROPUESTO");
+  assert.equal(labelText("AI INTERPRETATION", true), "INTERPRETACIÓN IA");
+  const delayed = answerQuestion("Is this tape delayed?", { role: "research" }, "en");
+  assert.equal(delayed.label, "DELAYED");
+  assert.match(delayed.text, /never call delayed data live/);
+  const retraso = answerQuestion("¿Estos datos tienen retraso?", { role: "research" }, "es");
+  assert.equal(retraso.label, "DELAYED");
+  assert.match(retraso.text, /RETRASADO/);
+  const proposed = answerQuestion("What is the proposed edge zone?", { role: "lesson" }, "en");
+  assert.equal(proposed.label, "PROPOSED");
+  assert.match(proposed.text, /NOT APPROVED/);
+  const interp = answerQuestion("What do you think, your opinion?", { role: "research" }, "en");
+  assert.equal(interp.label, "AI INTERPRETATION");
+  assert.match(interp.text, /not evidence and not a signal/);
 });
