@@ -72,6 +72,13 @@
    founder-approved code changes (docs/TEACHER-LEARNING-LOOP.md). A configured read-only gateway (none
    is configured on any University page today) is consulted only for
    truly open questions; known answers stay instant and scripted.
+   Avatar alive (Dec 21, founder: "avatar frozen/still — needs a
+   little movement matching the character, conversate every talk"):
+   warm, gentle idle breathing/sway, speaking head-nod tied to the
+   lip-sync openness, attentive listening lean, thinking tilt —
+   marker avatar-alive. Visual talk runs on every say(), even when
+   device TTS is muted/blocked/unsupported, so he never talks frozen.
+   prefers-reduced-motion stills all of it. Layout unchanged.
    Free education · simulation only · no broker · no profit promises. */
 (function () {
   "use strict";
@@ -165,7 +172,7 @@
       voiceTap: "Tap the teacher once to enable voice — browsers block autoplay sound.",
       voiceNone: "No voice started on this device — read my answer above, check volume, or press my picture again to retry.",
       mutedNote: "Muted — tap Unmute or tap my picture to wake me with voice.",
-      lipNote: "Lip-sync: word-timed estimate, boundary-synced when your device reports it. Scripted fallback — not live AI.",
+      lipNote: "Alive: gentle breathing and sway; he nods and lip-syncs as he talks, leans in to listen. Lip-sync is a word-timed estimate. Scripted fallback — not live AI.",
       chipsLabel: "Ideas only — or ask anything in your own words:",
       anyQ: "Ask me anything — any lesson, indicator, strategy, risk rule, or study question. The 3 roles above are an optional lens, not a menu.", awake: "Awake — hands-free listening after I speak. Tap my picture again or Stop to sleep.",
       asleep: "Asleep. Tap my picture once to wake me — I greet you and listen hands-free.",
@@ -191,7 +198,7 @@
       voiceTap: "Toca al maestro una vez para activar la voz — el navegador bloquea el sonido automático.",
       voiceNone: "No arrancó la voz en este dispositivo — lee mi respuesta arriba, revisa el volumen o presiona mi foto otra vez para reintentar.",
       mutedNote: "Silenciado — toca Activar voz o toca mi foto para despertarme con voz.",
-      lipNote: "Sincronización labial: estimación por palabras, sincronizada por límites cuando tu dispositivo los reporta. Modo guiado — no es IA en vivo.",
+      lipNote: "Vivo: respiración y balanceo suaves; asiente y mueve los labios al hablar, se inclina para escuchar. Labios: estimación por palabras. Modo guiado — no es IA en vivo.",
       chipsLabel: "Solo ideas — o pregunta lo que sea con tus palabras:",
       anyQ: "Pregúntame lo que sea — cualquier lección, indicador, estrategia, regla de riesgo o duda de estudio. Los 3 roles de arriba son una lente opcional, no un menú.", awake: "Despierto — escucho manos libres después de hablar. Toca mi foto otra vez o Detener para dormir.",
       asleep: "Dormido. Toca mi foto una vez para despertarme — te saludo y escucho manos libres.",
@@ -1789,6 +1796,50 @@
   var lip = { raf: 0, seq: 0, words: [], total: 0, t0: 0, rate: 1,
     boundary: false, cur: -1, wordT0: 0, open: 0, width: 1, round: 0,
     state: "idle", text: "" };
+  /* avatar-alive: pure gentle-motion model (exported for tests).
+     x/y in % of the photo, rot in degrees. Warm and small — a calm
+     teacher breathing, never a cartoon bounce. Speaking nods with
+     the mouth openness so head and lips move together every talk. */
+  function aliveMotion(face, tMs, open) {
+    var t = (tMs || 0) / 1000, o = Math.min(1, Math.max(0, open || 0));
+    var breath = Math.sin(t * 1.31);              /* ~4.8s breath */
+    var sway = Math.sin(t * 0.79);                /* ~8s sway */
+    var m = { x: sway * 1.5, y: breath * -0.85, rot: sway * 1.35,
+              scale: 1.05 + breath * 0.009 };
+    if (face === "speaking") {
+      m.x = sway * 1.1 + Math.sin(t * 2.1) * 0.55;
+      m.y = breath * -0.5 + o * 1.15 + Math.sin(t * 3.4) * 0.35;
+      m.rot = sway * 1.0 + Math.sin(t * 1.7) * 0.85 + o * 0.55;
+      m.scale = 1.055 + breath * 0.007 + o * 0.006;
+    } else if (face === "listening") {            /* attentive lean-in */
+      m.x = sway * 0.7; m.y = -0.9 + breath * -0.55;
+      m.rot = -1.9 + sway * 0.55; m.scale = 1.062 + breath * 0.007;
+    } else if (face === "thinking") {             /* quiet head tilt */
+      m.x = sway * 0.8; m.y = 0.45 + breath * -0.5;
+      m.rot = 2.3 + Math.sin(t * 0.55) * 0.6; m.scale = 1.045 + breath * 0.007;
+    }
+    return m;
+  }
+  var aliveRaf = 0;
+  function aliveReduced() {
+    try { return typeof window !== "undefined" && window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch (e) { return false; }
+  }
+  function aliveTick() {
+    aliveRaf = 0;
+    if (!lipFaces.length || aliveReduced()) return;
+    var m = aliveMotion(lip.state, performance.now(), lip.open);
+    var tr = "translate(" + m.x.toFixed(3) + "%," + m.y.toFixed(3) +
+      "%) rotate(" + m.rot.toFixed(3) + "deg) scale(" + m.scale.toFixed(4) + ")";
+    lipFaces.forEach(function (f) { f.wrap.style.transform = tr; });
+    aliveRaf = requestAnimationFrame(aliveTick);
+  }
+  function aliveStart() {
+    if (aliveRaf || typeof document === "undefined" ||
+        typeof requestAnimationFrame === "undefined" || aliveReduced()) return;
+    aliveRaf = requestAnimationFrame(aliveTick);
+  }
   function lipRender(open, width, round) {
     lipFaces.forEach(function (f) {
       f.jaw.style.transform = "translateY(" + (open * 2.3).toFixed(2) +
@@ -1805,14 +1856,16 @@
       f.wrap.classList.toggle("mq-speaking", s === "speaking");
       f.wrap.classList.toggle("mq-listening", s === "listening");
       f.wrap.classList.toggle("mq-thinking", s === "thinking");
+      f.wrap.classList.toggle("mq-idle", s === "idle");
     });
+    aliveStart();
     if (s !== "speaking") { lip.open = 0; lipRender(0, 1, 0); }
   }
   function lipAttach(img, mx, my) {
     if (!img || img.dataset.mqLip || typeof document === "undefined") return null;
     img.dataset.mqLip = "1";
     var wrap = document.createElement("div");
-    wrap.className = "mq-lipwrap";
+    wrap.className = "mq-lipwrap mq-avatar-alive";
     wrap.dataset.face = lip.state;
     img.parentNode.insertBefore(wrap, img);
     wrap.appendChild(img);
@@ -1831,6 +1884,7 @@
     var face = { wrap: wrap, img: img, jaw: jaw, mouth: mouth, mx: mx, my: my };
     lipFaces.push(face);
     lipRender(lip.open, lip.width, lip.round);
+    aliveStart();
     return face;
   }
   function lipTick(seq) {
@@ -1863,6 +1917,11 @@
     lip.raf = requestAnimationFrame(function () { lipTick(seq); });
   }
   function lipStart(text, rate) {
+    /* A real voice/audio start supersedes any visual-talk timer so
+       it cannot cut the actual utterance's lip-sync short. */
+    if (typeof visualTalkTimer !== "undefined" && visualTalkTimer && !visualStarting) {
+      clearTimeout(visualTalkTimer); visualTalkTimer = null;
+    }
     lip.seq++;
     var sched = wordSchedule(text, rate || 1);
     lip.words = sched.words; lip.total = sched.total;
@@ -2012,11 +2071,26 @@
     else queue(true);
     return true;
   }
+  var visualTalkTimer = null, visualStarting = false;
+  function visualTalk(text, done) {
+    /* avatar-alive: he conversates on every talk — if device voice
+       is muted/blocked/unsupported, lips + head still move for the
+       estimated reading time, then he settles back to idle. */
+    if (visualTalkTimer) clearTimeout(visualTalkTimer);
+    var ms = Math.min(14000, Math.max(1400,
+      wordSchedule(String(text || ""), 1).total + 500));
+    setFace("speaking"); visualStarting = true; lipStart(text, 1); visualStarting = false;
+    visualTalkTimer = setTimeout(function () {
+      visualTalkTimer = null; lipStop(); setFace("idle");
+      if (done) done();
+    }, ms);
+    return false;
+  }
   function speak(text, opts) {
     opts = opts || {};
     if (state.muted && !opts.force) {
       setStatus(t().mutedNote);
-      return false;
+      return visualTalk(text, opts.onEnd);
     }
     var userOnStart = opts.onStart, userOnEnd = opts.onEnd,
         userOnError = opts.onError, userOnBlocked = opts.onBlocked;
@@ -2038,18 +2112,25 @@
       },
       onBlocked: function () {
         setStatus(t().voiceTap);
+        visualTalk(text, userOnEnd);
         if (userOnBlocked) userOnBlocked();
       },
       onError: function (err) {
-        setStatus(t().voiceNone); setFace("idle");
-        if (userOnError) userOnError(err);
-        else if (state.handsFree && !state.muted && window.__mqTeacherListen)
-          setTimeout(window.__mqTeacherListen, 600);
+        setStatus(t().voiceNone);
+        /* Finish the visual talk first, then hand over (listen etc.)
+           so nothing cuts his movement short. */
+        visualTalk(text, function () {
+          if (userOnEnd) userOnEnd();
+          if (userOnError) userOnError(err);
+          else if (state.handsFree && !state.muted && window.__mqTeacherListen)
+            setTimeout(window.__mqTeacherListen, 600);
+        });
       }
     });
   }
   function stopSpeaking() {
     speakSeq++; pendingSpeak = null; clearKeepAlive();
+    if (visualTalkTimer) { clearTimeout(visualTalkTimer); visualTalkTimer = null; }
     try {
       if (typeof window !== "undefined" && "speechSynthesis" in window)
         window.speechSynthesis.cancel();
@@ -2090,7 +2171,7 @@
       refreshVoices: refreshVoices, pickVoiceFor: pickVoiceFor,
       isUnlocked: function () { return voiceUnlocked; },
       chunkSpeechText: chunkSpeechText, voiceProfileFor: voiceProfileFor,
-      teacherVoice: TEACHER_VOICE, version: "teacher-advanced-v2-dec20"
+      teacherVoice: TEACHER_VOICE, version: "teacher-advanced-v2-dec20", avatarAlive: "avatar-alive-dec21", aliveMotion: aliveMotion
     };
   }
 
@@ -2188,7 +2269,21 @@
       "[data-mq-press]{transition:filter .4s ease,box-shadow .4s ease}" +
       ".mq-lipwrap.mq-listening{filter:brightness(1.06) saturate(1.1) drop-shadow(0 0 18px rgba(127,212,255,.35))}" +
       ".mq-lipwrap.mq-speaking{filter:drop-shadow(0 0 18px rgba(212,175,55,.32))}" +
-      "@media (prefers-reduced-motion:reduce){#mq-teacher.listening .tile{animation:none}}";
+      "@media (prefers-reduced-motion:reduce){#mq-teacher.listening .tile{animation:none}}" +
+      /* avatar-alive (Dec 21): JS breathing/sway/nod drives the wrap
+         transform; the old 7s CSS sway read as frozen inside the
+         clipped tile, so it is retired here. Same frames/layout. */
+      ".mq-lipwrap.mq-avatar-alive{animation:none;transform-origin:50% 88%;will-change:transform}" +
+      "#mq-teacher .tile img{animation:none}" +
+      ".mq-lipwrap.mq-idle{filter:brightness(1.02) saturate(1.04)}" +
+      ".mq-lipwrap.mq-thinking{filter:brightness(.95) saturate(.94)}" +
+      ".sidepic .mq-lipwrap{width:144px;height:144px;max-width:100%;border-radius:50%;border:3px solid #d4af37;margin:0 auto}" +
+      "#simulator .sidepic .mq-lipwrap{border-radius:4px;border:1px solid #24272d;margin:0}" +
+      "@media(max-width:760px){#simulator .sidepic .mq-lipwrap{width:96px;height:96px}}" +
+      ".teacher-rail .mq-lipwrap{width:144px;height:144px;max-width:100%;border-radius:4px;margin:0 auto 10px;border:1px solid #24272d}" +
+      "@media(max-width:760px){.teacher-rail .mq-lipwrap{width:96px;height:96px;margin:0}}" +
+      ".sidepic .mq-lipwrap>img,.teacher-rail .mq-lipwrap>img{width:100%!important;height:100%!important;margin:0!important;border:0!important;animation:none!important}" +
+      "@media (prefers-reduced-motion:reduce){.mq-lipwrap.mq-avatar-alive{animation:none!important;transform:none!important}}";
     document.head.appendChild(css);
     var root = document.createElement("div");
     root.id = "mq-teacher"; rootEl = root;
@@ -2490,11 +2585,14 @@
     var studioImg = document.querySelector(".teacher .frame img");
     if (studioImg) lipAttach(studioImg, 48, 66);
     lipAttach(document.getElementById("profAvatar"), 48, 50);
-    var railImg = document.querySelector("#mqSim .teacher-rail img");
+    var railImg = document.querySelector("#mqSim .teacher-rail img") ||
+      document.querySelector(".teacher-rail img");
     if (railImg) lipAttach(railImg, 48, 75);
+    var sideImg = document.querySelector(".sidepic img");
+    if (sideImg) lipAttach(sideImg, 48, 75);
     /* Pressing any Teacher avatar on the page wakes/sleeps him —
        same toggle as the floating tile, no hands-free/mic bar. */
-    [document.getElementById("avatar"), studioImg, document.getElementById("profAvatar"), railImg].forEach(function (el) {
+    [document.getElementById("avatar"), studioImg, document.getElementById("profAvatar"), railImg, sideImg].forEach(function (el) {
       if (!el || el.dataset.mqPress) return;
       el.dataset.mqPress = "1"; el.setAttribute("data-mq-press", "1");
       el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
@@ -2517,7 +2615,7 @@
       isAwake: function () { return !!state.awake; },
       setRole: function (role) { if (["lesson", "coach", "research"].indexOf(role) >= 0) { state.role = role; state.followups = null; persist(); render(); } },
       getRole: function () { return state.role; },
-      mode: "scripted-fallback",
+      mode: "scripted-fallback", avatarAlive: "avatar-alive",
       intelligence: "teacher",
       roles: ["lesson", "coach", "research"]
     };
@@ -2529,7 +2627,8 @@
       compareAnswer: compareAnswer, whyAnswer: whyAnswer, howAnswer: howAnswer,
       practiceAnswer: practiceAnswer, personalizedStudyPlan: personalizedStudyPlan,
       buildGatewayRequest: buildGatewayRequest,
-      TEACHER_VOICE: TEACHER_VOICE, voiceProfileFor: voiceProfileFor };
+      TEACHER_VOICE: TEACHER_VOICE, voiceProfileFor: voiceProfileFor,
+      aliveMotion: aliveMotion, AVATAR_ALIVE: "avatar-alive" };
     return;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
