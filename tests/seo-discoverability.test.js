@@ -10,6 +10,7 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://mrjosueayalaperez-dev.github.io/Mnqscalpstacks.-UNIVERSITY/";
 const ORG_ID = SITE + "about.html#organization";
+const OG_IMAGE = SITE + "gv2-en.jpg";
 const MODULES = [
   "module-1-futures-fundamentals.html", "module-2-candlesticks.html",
   "module-3-ema.html", "module-4-vwap-rsi.html",
@@ -48,20 +49,52 @@ test("homepage title/description carry EN + ES discoverability terms", () => {
 });
 
 test("homepage Open Graph + Twitter metadata complete", () => {
-  for (const prop of ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:locale", "og:locale:alternate"])
+  for (const prop of ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:locale", "og:locale:alternate",
+    "og:image", "og:image:width", "og:image:height", "og:image:type", "og:image:alt"])
     assert.equal(metas("index.html", "property", prop).length, 1, prop);
-  for (const name of ["twitter:card", "twitter:title", "twitter:description"])
+  for (const name of ["twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"])
     assert.equal(metas("index.html", "name", name).length, 1, name);
 });
 
 test("homepage structured data: EducationalOrganization + WebSite + Course, existing org id reused", () => {
   const graph = jsonLd("index.html")[0]["@graph"];
-  const byType = Object.fromEntries(graph.map((n) => [n["@type"], n]));
-  assert.equal(byType.EducationalOrganization["@id"], ORG_ID);
-  assert.equal(byType.WebSite.publisher["@id"], ORG_ID);
-  assert.equal(byType.Course.provider["@id"], ORG_ID);
-  assert.deepEqual(byType.Course.inLanguage, ["en", "es"]);
-  assert.equal(byType.Course.isAccessibleForFree, true);
+  const org = graph.find((n) => n["@type"] === "EducationalOrganization");
+  const site = graph.find((n) => n["@type"] === "WebSite");
+  const courses = graph.filter((n) => n["@type"] === "Course");
+  assert.equal(org["@id"], ORG_ID);
+  assert.equal(site.publisher["@id"], ORG_ID);
+  assert.equal(courses.length, 2, "one Course node per language edition");
+  for (const course of courses) {
+    assert.equal(course.provider["@id"], ORG_ID);
+    assert.equal(course.isAccessibleForFree, true);
+  }
+  assert.deepEqual(courses.map((c) => c.inLanguage).sort(), ["en", "es"]);
+});
+
+test("structured-data identities consistent: same @id, same name/alternateName everywhere", () => {
+  const nodes = [];
+  for (const rel of ["index.html", "about.html", "phase-1/index.html", "phase-1/es/index.html"]) {
+    for (const doc of jsonLd(rel)) for (const n of doc["@graph"] || [doc]) if (n["@id"]) nodes.push([rel, n]);
+  }
+  const byId = new Map();
+  for (const [rel, n] of nodes) {
+    if (!byId.has(n["@id"])) byId.set(n["@id"], []);
+    byId.get(n["@id"]).push([rel, n]);
+  }
+  for (const [id, group] of byId) {
+    const names = new Set(group.map(([, n]) => n.name));
+    assert.equal(names.size, 1, id + " must carry one primary name, got " + [...names].join(" / "));
+    const alternates = new Set(group.map(([, n]) => JSON.stringify([].concat(n.alternateName || []).sort())));
+    assert.equal(alternates.size, 1, id + " alternateName must match on every page");
+  }
+  // Organization: homepage representation matches the existing About node.
+  const orgs = byId.get(ORG_ID).map(([, n]) => n);
+  assert.ok(orgs.length >= 2, "org node on homepage + About");
+  assert.equal(orgs[0].name, "M&Q");
+  assert.ok([].concat(orgs[0].alternateName).includes("M&Q University"));
+  // Courses: distinct @id per language edition, each with its own name/URL/language.
+  const courseIds = [...byId.keys()].filter((id) => id.includes("#course"));
+  assert.deepEqual(courseIds.sort(), [SITE + "phase-1/#course-en", SITE + "phase-1/es/#course-es"]);
 });
 
 test("16 Phase I lesson pages + 2 indexes: canonical, reciprocal hreflang, OG", () => {
@@ -78,6 +111,9 @@ test("16 Phase I lesson pages + 2 indexes: canonical, reciprocal hreflang, OG", 
       assert.equal(metas(rel, "property", "og:url").length, 1, rel + " og:url");
       assert.equal(attr(metas(rel, "property", "og:url")[0], "content"), SITE + selfUrl, rel + " og:url value");
       assert.ok(!/noindex/i.test(head(rel)), rel + " must stay indexable");
+      assert.equal(attr(metas(rel, "property", "og:image")[0], "content"), OG_IMAGE, rel + " og:image");
+      assert.equal(attr(metas(rel, "name", "twitter:image")[0], "content"), OG_IMAGE, rel + " twitter:image");
+      assert.ok(attr(metas(rel, "property", "og:image:alt")[0], "content"), rel + " og:image:alt");
     }
   }
   assert.equal(lessons, 16);
@@ -89,6 +125,7 @@ test("Phase I index pages carry valid Course structured data in their language",
     assert.ok(course, rel + " Course");
     assert.equal(course.provider["@id"], ORG_ID);
     assert.equal(course.inLanguage, lang);
+    assert.equal(course["@id"], SITE + (lang === "en" ? "phase-1/#course-en" : "phase-1/es/#course-es"));
   }
 });
 
@@ -119,4 +156,13 @@ test("no false claims in homepage metadata or structured data", () => {
   const h = head("index.html").toLowerCase();
   for (const banned of ["accredited", "guaranteed profit", "33,699 students enrolled", "endorsed by chatgpt", "endorsed by gemini"])
     assert.ok(!h.includes(banned), banned);
+});
+
+test("social preview image is an existing repo asset with declared dimensions", () => {
+  assert.ok(fs.existsSync(path.join(ROOT, "gv2-en.jpg")), "gv2-en.jpg in repo");
+  assert.equal(attr(metas("index.html", "property", "og:image")[0], "content"), OG_IMAGE);
+  assert.equal(attr(metas("index.html", "property", "og:image:width")[0], "content"), "768");
+  assert.equal(attr(metas("index.html", "property", "og:image:height")[0], "content"), "1152");
+  assert.equal(attr(metas("index.html", "property", "og:image:type")[0], "content"), "image/jpeg");
+  assert.equal(attr(metas("index.html", "name", "twitter:card")[0], "content"), "summary_large_image");
 });
